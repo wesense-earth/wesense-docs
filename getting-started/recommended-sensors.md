@@ -191,7 +191,7 @@ Photoacoustic CO2 sensor. Smaller form factor than SCD30, slightly less stable l
 | Accuracy | +-(40 ppm + 5% of reading) |
 | Stability | 4-star |
 | I2C Address | 0x62 |
-| Power | 3.3V, ~18mA average |
+| Power | 3.3V, ~15mA average |
 | Technology | Photoacoustic Sensing (PAS) |
 | Calibration | 7 days ASC; one-time FRC recommended at install |
 
@@ -234,7 +234,7 @@ Best-in-class accuracy, but requires one-time offset calibration after assembly.
 | Pressure Range | 300-1250 hPa |
 | Stability | 4-star |
 | I2C Address | 0x76 or 0x77 |
-| Power | 3.3V, ~3.4uA |
+| Power | 3.3V, ~3.2uA |
 | Calibration | One-time offset calibration recommended |
 
 > **Note:** Requires one-time offset calibration using local pressure/altitude data to mitigate solder-induced offset. Once calibrated, no further maintenance needed.
@@ -263,7 +263,7 @@ Laser-scattering particulate matter sensor with built-in contamination resistanc
 | Stability | 5-star (contamination resistant) |
 | Interface | I2C or UART |
 | I2C Address | 0x69 |
-| Power | 5V, ~60mA average |
+| Power | 5V, ~55mA average |
 | Lifetime | 10+ years |
 | Calibration | Factory calibrated, no maintenance |
 
@@ -388,6 +388,41 @@ Sensirion offers all-in-one modules that combine multiple sensors into a single 
 | **SEN68** | PM + VOC + NOx + CO2 + T/H | Yes (SCD4x-based) | Premium | $80-100 |
 
 All SEN modules are factory calibrated with no ongoing maintenance. The CO2-equipped modules (SEN66/68) benefit from one-time FRC on installation.
+
+---
+
+## Power Draw
+
+For battery and solar builds. Figures are typical values from the manufacturers' datasheets at 25°C, for the **bare sensor only**. Breakout boards add regulators and LEDs that often draw more than the sensor itself, so measure the finished node.
+
+| Sensor | Supply | While measuring | Asleep / idle | Notes |
+|--------|--------|-----------------|---------------|-------|
+| **TMP117** | 1.8-5.5V | 135 uA (3.5 uA average at 1 reading/s) | 0.15 uA | |
+| **SHT45 / SHT41** | 1.08-3.6V | 320 uA (2.2 uA average at 1 reading/s) | 0.08 uA | Heater off. The heater draws up to 100 mA |
+| **AHT20** | 2.0-5.5V | 23 uA | 0.25 uA max | |
+| **SCD30** | 3.3-5.5V | 19 mA average (1 reading/2s), 75 mA peak | Not specified | |
+| **SCD40 / SCD41** | 2.4-5.5V | 15 mA (every 5s), 3.2 mA (every 30s), 0.45 mA (every 5 min, SCD41 only) | Not specified | At 3.3V. 175 mA peak |
+| **CM1106-C** | 4.5-5.5V | Under 45 mA | Not specified | |
+| **MS5611** | 1.8-3.6V | 0.9-12.5 uA at 1 reading/s (by oversampling) | 0.02 uA | 1.4 mA peak |
+| **BMP390** | 1.65-3.6V | 3.2-46 uA at 1 reading/s (by oversampling) | 1.4 uA | |
+| **BMP280** | 1.71-3.6V | 2.8 uA at 1 reading/s | 0.1 uA | |
+| **BME680** | 1.71-3.6V | 3.7 uA at 1 reading/s without gas. With gas: 0.09 mA (every 300s), 0.9 mA (every 3s), 12 mA (every 1s) | 0.15 uA | |
+| **SPS30** | 4.5-5.5V | 55 mA, 80 mA while the fan starts | 38 uA sleep, 330 uA idle | Needs 8-30s to start; longer in clean air |
+| **PMS5003** | 4.5-5.5V | Up to 100 mA | Up to 200 uA | |
+| **SDS011** | 5V | 70 mA | Under 4 mA | |
+| **SEN54** | 4.5-5.5V | 63 mA (6.5 mA gas and T/H only) | 0.7 mA | |
+| **SEN55** | 4.5-5.5V | 63 mA (6.8 mA gas and T/H only) | 2.6 mA | |
+| **SEN66** | 3.3V | 90 mA | 3.3 mA | |
+| **SEN68** | 3.3V | 75 mA | 3.3 mA | |
+| **SGP40** | 1.7-3.6V | 2.6 mA | 34 uA | |
+| **SGP41** | 1.7-3.6V | 3.0 mA | 34 uA | |
+| **TSL2591** | 2.7-3.6V | 275 uA | 2.3 uA | |
+| **LTR-390UV** | 1.7-3.6V | 110 uA | 1 uA | At 2.8V |
+| **INA226** | 2.7-5.5V | 330 uA | 0.5 uA | |
+| **INA219** | 3.0-5.5V | 0.7 mA | 6 uA | |
+| **INMP441** | 1.62-3.63V | 2.2 mA | 4.5 uA | At 3.3V |
+
+Particulate sensors use far more than anything else because of the fan. On a battery, run one briefly every 10-15 minutes and sleep it in between.
 
 ---
 
