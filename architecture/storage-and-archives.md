@@ -223,6 +223,8 @@ The archive tree is maintained by the storage broker and served over HTTP. Each 
 
 **Offline verification:** A researcher downloading an archive can verify every reading using only the bundled `trust_snapshot.json` — no network access or live infrastructure needed. For stronger guarantees, check `wesense.attestations` in OrbitDB to see how many independent archivers verified the same data (same `readings_hash` = consensus).
 
+**Days that cannot be verified:** if a region-day has signed readings and none of them verify, no archive is written for it. The storage broker records the day in `data/archives/unverifiable.json` with a fingerprint of its signed rows, and does not rebuild it on later cycles. It tries again when the fingerprint changes (rows repaired or new ones arrive) or when verification itself changes (a new canonical signing version). Until this was added, such days were re-read on every cycle, which on one station with about 10,000 of them used a CPU core continuously. Known causes in data from before late November 2026: the broker dropped two signed fields (repairable with `scripts/repair_signed_fields.py`), and the old deployment classifier rewrote `deployment_type` in place on stored rows.
+
 ## Deduplication
 
 Readings include a unique `reading_id` (hash of device_id + timestamp + reading_type) for deduplication. ClickHouse's ReplacingMergeTree engine handles duplicates during background merges.
