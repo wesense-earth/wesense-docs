@@ -68,7 +68,7 @@ In short: at scale you don't "choose one peer out of a million to talk to." You 
 
 ### Current deployment status
 
-- ✅ **`ORBITDB_BOOTSTRAP_PEERS` seed** — supports comma-separated list of multiaddrs / hostnames; used only for cold-start.
+- ✅ **`ORBITDB_BOOTSTRAP_PEERS` seed** — supports comma-separated list of multiaddrs / hostnames; used only for cold-start. An empty value means no seeds (for a station that must not join the public network, such as a CI test stack); only a variable that is not set at all falls back to `bootstrap.wesense.earth`.
 - ✅ **mDNS on LAN** — `@libp2p/mdns` for automatic same-subnet discovery.
 - ✅ **`wesense.nodes` registry** — every station's OrbitDB peer self-registers on startup with its `announce_address` and libp2p peer ID.
 - ✅ **GossipSub Peer Exchange (doPX)** — enabled. Active at large-network scale where PRUNE fires; quiet at our current small scale.
@@ -402,11 +402,17 @@ The distribution layer handles how archive partitions are replicated across the 
 
 The `wesense-archive-replicator` (Rust, port 4400) provides BLAKE3 content-addressed blob storage with iroh-gossip for P2P archive announcements. The storage broker communicates with it via HTTP API. Archives written to the archive replicator are automatically available for P2P replication to other stations running the same service.
 
+### Live readings: ignoring your own
+
+A station's live transport bridges MQTT and Zenoh in both directions, so readings its own ingesters publish come back to it over Zenoh. The bridge drops them by comparing each reading's signing public key with the keys of the ingesters running on that station. Each ingester's key directory is mounted read-only into the live transport at `/app/local-keys`; an ingester's ID is `wsi_` plus the first 8 hex characters of the SHA-256 of its public key.
+
+If an ingester's key directory is not mounted there, its readings return from the network, are stored a second time and are labelled `received_via = 'p2p'`, so the P2P panel on the Network Stats page shows a station's own readings as if another station had sent them. The deployment's `docker-compose.yml` mounts every bundled ingester's keys; a new ingester with its own key directory needs the same mount.
+
 ### Archive Replicator Connectivity Model
 
 Archive replicators form a **closed P2P network** — they do not connect to iroh's public relay infrastructure or any external discovery service. This is a deliberate architectural choice for a system designed to scale to 100 million+ nodes without depending on third-party infrastructure.
 
-**Peer discovery:** Each archive replicator registers its iroh NodeId, QUIC address, and port in OrbitDB (`wesense.nodes`). Periodically (every 60s), archive replicators query OrbitDB for other registered replicators and wire discovered peers into the iroh endpoint's address lookup and gossip mesh. This is fully automatic — no manual bootstrap peers required.
+**Peer discovery:** Each archive replicator registers its iroh NodeId, QUIC address, and port in OrbitDB (`wesense.nodes`). Periodically (every 60s), archive replicators query OrbitDB for other registered replicators and wire discovered peers into the iroh endpoint's address lookup and gossip mesh. This is fully automatic — no manual bootstrap peers required. A replicator's registered address (`iroh_address`) can be an IP address or a DNS name such as `station2.wesense.earth`. Names are resolved on each discovery pass (3-second limit per lookup, at most 4 addresses per peer), and a name that does not resolve is logged and that peer skipped.
 
 **Direct QUIC connections:** Archive replicators connect directly to each other via QUIC on port 4401 (UDP). Operators must:
 
