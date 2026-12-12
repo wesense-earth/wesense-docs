@@ -148,6 +148,19 @@ The table holds about 196,000 rows for 22.5M readings. Its size follows the numb
 - **A station that rebuilds ClickHouse** gets the table back from the migration's backfill.
 - **Rollout.** Migration 012 in `wesense-clickhouse-live` and `wesense/clickhouse/migrations`, applied when ClickHouse starts. Respiro requires it, so update the `wesense` repo and let ClickHouse apply it before pulling the new Respiro image.
 
+## Network Stats page: requests
+
+The page makes 14 requests in parallel and shows each card as its answer arrives; the Refresh button spins until the slowest finishes. Changing the time pill refetches only the two range-dependent requests (overview and contribution). Measured on yoda in December 2026:
+
+| Request | Before | After | What changed |
+|---|---|---|---|
+| overview (any range) | 1.4–2.1 s | 0.13–0.2 s | `stats_daily` rollup (above) |
+| contribution (All) | 1.2 s | 0.13 s | `stats_daily` rollup |
+| storage | 1.2 s | 0.25 s | `stats_daily` rollup |
+| archive | 6.4 s, 1.27 MB | 0.4 s, 0.23 MB | The storage broker asked the archive replicator for each region's dates one request at a time (about 880 requests). The replicator now answers `GET /archived-dates` for all regions at once, and each region returns `gap_count` plus its first 5 gap timestamps instead of all 48 |
+| nodes, stores, replication | 1–1.7 s (7–9 s on a bootstrap) | 0.015–0.025 s | OrbitDB registry no longer grows with heartbeats (see *Re-registrations that change nothing are skipped* in the P2P network page) |
+| containers | 2.1 s | 2.1 s | Docker needs about 2 s to sample CPU for `stats`; unchanged |
+
 ## Background work yields to readers
 
 The archive builder, its scheduler and the signed-field repair run their ClickHouse queries with `priority = 10` and `max_threads = 1`. ClickHouse pauses them while interactive queries run, so a large archive or repair job no longer slows the map and Dashboard.

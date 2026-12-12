@@ -268,6 +268,12 @@ This is intentionally **once per startup** rather than periodic. The reasoning:
 
 The trade-off: a peer running continuously past `NODE_TTL_DAYS` would have its registration aged out of the cleanup loop's view, even though the peer is still actively present. The next mechanism addresses this.
 
+#### Re-registrations that change nothing are skipped
+
+Some services re-register on a timer: each archive replicator re-writes its `wesense.nodes` entry and its `wesense.stores` guardian scope every minute. OrbitDB never deletes log entries, so every one of those writes stayed in every station's log forever. Measured on a two-station network (December 2026): about 4,900 blocks in 19 hours, 64 MB a day per node, and `/nodes` and `/stores` reads that took 1 s on one station and 7–9 s on a bootstrap because each read replays the log.
+
+`PUT /nodes/:id` and `PUT /stores/:id` therefore skip a write whose content is identical to the stored entry (ignoring `updated_at`) when the stored entry is younger than `HEARTBEAT_COALESCE_MINUTES` (default 60). A changed registration is written immediately, and an unchanged one is refreshed once an hour, far inside `NODE_TTL_DAYS`. Trust and attestation writes are not affected. After the change, and a one-off wipe of the old log, the same two stations hold under 1.5 MB each and the same reads take about 5 ms.
+
 #### Presence-aware cleanup
 
 A periodic cleanup loop (`cleanupStaleNodes`, hourly by default) prunes registry entries that we genuinely haven't heard from within `NODE_TTL_DAYS`. "Heard from" means **either**:
