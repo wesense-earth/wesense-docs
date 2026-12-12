@@ -108,6 +108,46 @@ A materialised view only sees inserts made after it is created. Creating it on a
 
 Migration 011 in `wesense-clickhouse-live` and `wesense/clickhouse/migrations`, applied when ClickHouse starts. It requires migration 010 (the classifier no longer rewrites readings), and Respiro requires migration 011.
 
+## Network stats rollup (migration 012)
+
+**Status:** built. The Network Stats page's whole-history figures read `wesense.stats_daily`; none of them scans `sensor_readings` any more.
+
+### What it is
+
+A small ClickHouse table with one row per day and `(received_via, data_source, reading_type, geo_country, geo_subdivision)`: the exact set of devices that reported, the readings received, how many of those are archivable (signed, with a country and subdivision), the newest timestamp and the source's display name. ClickHouse keeps it current as a **materialised view** on every `INSERT` into `sensor_readings`, in the same way as the latest-per-sensor table, and the migration backfilled it once.
+
+### What reads it
+
+| Figure | Source |
+|---|---|
+| Overview: total devices, countries, regions, all-time readings, newest reading, and every figure for the **All** range | `stats_daily` |
+| Contribution by data source and by reading type, **All** range | `stats_daily` |
+| Storage card: devices, countries, regions, earliest and latest | `stats_daily` |
+| Archive card: readings, archivable readings, days covered | `stats_daily` |
+| The list of known reading types | `stats_daily` |
+| Overview and contribution for **1h, 24h and 7d** | `sensor_readings`, filtered to the window (each takes under 0.05 s) |
+
+The windowed queries were never the slow part: they read a small slice of recent data. The slow part was the whole-history figures, which read every row on every request.
+
+### Measured on yoda (22.5M rows, 9,330 devices, December 2026)
+
+| Query | Scanning `sensor_readings` | From `stats_daily` |
+|---|---|---|
+| Overview, whole-history figures | 1.4–2.1 s | 0.15 s |
+| Contribution, All range | 1.2 s | 0.11 s |
+| Archive comparison | 16 s | 0.04 s |
+| Known reading types | 0.4 s | in the figures above |
+
+The table holds about 196,000 rows for 22.5M readings. Its size follows the number of days, sources, reading types and regions, not the number of readings. Totals match a full scan: device, country, region, reading-type and day counts are identical.
+
+### Things to know
+
+- **`reading_count` is readings received.** The backfill counted stored rows once, and afterwards every insert adds to it, so a re-sent duplicate counts twice. The all-time reading count can therefore be slightly higher than the number of rows stored.
+- **It has no expiry.** `sensor_readings` deletes rows after 3 years; `stats_daily` does not, because it is tiny. A station that keeps less history (a Raspberry Pi, say) still reports its full history of devices, regions and days.
+- **Local and derived: never archived, never replicated.** Each station builds its own from what reaches its `sensor_readings`, so it describes what that station received. It is not sent over Zenoh, iroh or OrbitDB and appears in no archive. Summaries from other stations would be unsigned and would double count once the readings themselves arrive.
+- **A station that rebuilds ClickHouse** gets the table back from the migration's backfill.
+- **Rollout.** Migration 012 in `wesense-clickhouse-live` and `wesense/clickhouse/migrations`, applied when ClickHouse starts. Respiro requires it, so update the `wesense` repo and let ClickHouse apply it before pulling the new Respiro image.
+
 ## Background work yields to readers
 
 The archive builder, its scheduler and the signed-field repair run their ClickHouse queries with `priority = 10` and `max_threads = 1`. ClickHouse pauses them while interactive queries run, so a large archive or repair job no longer slows the map and Dashboard.
