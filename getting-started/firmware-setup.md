@@ -19,7 +19,8 @@ Go to **Tools → Board → ESP32 Arduino** and select your board:
 |---------------|------------------------|
 | ESP32 DevKit / WROOM-32 | ESP32 Dev Module |
 | ESP32-C3 Generic | ESP32C3 Dev Module |
-| ESP32-C6 Beetle / Generic | ESP32C6 Dev Module |
+| DFRobot Beetle ESP32-C6 | DFRobot Beetle ESP32-C6 |
+| ESP32-C6 Generic (including the WeSense solar node) | ESP32C6 Dev Module |
 | ESP32-S3 Generic | ESP32S3 Dev Module |
 | T-Beam v1.x | ESP32 Dev Module |
 | T-Beam T3 S3 v1.2 | ESP32S3 Dev Module |
