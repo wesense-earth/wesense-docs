@@ -110,6 +110,37 @@ const bool DISABLE_INMP441 = false;
 
 You only need to change these if you want to explicitly disable a sensor that's connected (e.g., to suppress a malfunctioning sensor without disconnecting it).
 
+### Per-reading temperature and humidity switches
+
+Many sensors measure more than one thing. A CO2 or pressure sensor often has a temperature (and sometimes humidity) sensor built in, but that is a side feature, not what the sensor is for. Each of these readings has its own switch, so you can keep the main reading and drop the side one:
+
+```cpp
+const bool DISABLE_SHT4X_TEMPERATURE = false;
+const bool DISABLE_SCD4X_TEMPERATURE = false;
+const bool DISABLE_SCD30_TEMPERATURE = true;    // off by default
+const bool DISABLE_SCD30_HUMIDITY = true;       // off by default
+const bool DISABLE_MS5611_TEMPERATURE = true;   // off by default
+// ...and similar for the other sensors; see the top of the .ino file
+```
+
+Two sensors have readings **off by default**, because they are not a trustworthy measure of air temperature or humidity:
+
+| Switch | Why it is off |
+|--------|---------------|
+| `DISABLE_MS5611_TEMPERATURE` | The MS5611 is a pressure sensor. Its temperature reading is there so the chip can compensate its own pressure measurement, and it reports how warm the chip is, which depends on what is around it in a given build. Pressure is not affected by turning this off. Use a dedicated sensor such as the SHT45 for air temperature. |
+| `DISABLE_SCD30_TEMPERATURE` and `DISABLE_SCD30_HUMIDITY` | In testing, the SCD30 read **2 °C too high**, consistent with the sensor warming itself. Relative humidity depends on temperature: warmer air holds more water, so the same moisture gives a lower percentage. A temperature that reads high therefore means a humidity that reads low, so both are disabled together. CO2 is not affected. |
+
+If your build places the MS5611 away from any heat and you want its temperature, turn it on and compare it with a reference first.
+
+Things worth knowing:
+
+- **The firmware does not correct for the error.** It applies no temperature offset to the SCD30. The readings are disabled, not adjusted.
+- **A dedicated temperature/humidity sensor wins anyway.** Where several sensors report the same quantity, the firmware picks by priority, and the SHT4x is first. These switches matter most on nodes where the CO2 or pressure sensor would otherwise be the only source.
+- **Switching a reading off only stops it being published.** The sensor keeps working and its main reading (CO2 or pressure) is unchanged.
+- **To turn one back on**, set the switch to `false` and reflash. The firmware comment also notes these can be controlled by MQTT commands for live troubleshooting.
+
+Other sensors' switches default to `false` (published). If you find another sensor's temperature or humidity reads consistently high or low compared with a reference, disable it the same way.
+
 ### Reading Intervals
 
 ```cpp
