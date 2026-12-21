@@ -148,6 +148,7 @@ WiFi 6 board with dual I2C. The Beetle variant is ultra-compact (23x28mm).
 - **Dual I2C controllers** — can isolate pressure sensors on the secondary bus.
 - **Uses UART1** (not UART2) — firmware handles automatically.
 - **Requires USB CDC On Boot** enabled in Arduino IDE.
+- **Select the DFRobot Beetle ESP32-C6 board** in Arduino IDE. Any other C6 selection is treated as a generic C6: same pins, but no built-in status LED or battery sense pin.
 - **Thread/Matter radio** built in (802.15.4) — not used by WeSense currently but future-ready.
 
 ### Boot Button Display Control
@@ -284,8 +285,8 @@ Newer LoRaWAN board with SX1262 radio, LiPo battery socket, solar charge control
 
 | Function | Pin | Notes |
 |----------|-----|-------|
-| I2C SDA (internal) | GPIO 17 | Hardwired to AXP2101 PMU and OLED |
-| I2C SCL (internal) | GPIO 18 | Hardwired to AXP2101 PMU and OLED |
+| I2C SDA (internal) | GPIO 17 | Hardwired to OLED |
+| I2C SCL (internal) | GPIO 18 | Hardwired to OLED |
 | **I2C SDA (external sensors)** | GPIO 45 | Use this for your sensors |
 | **I2C SCL (external sensors)** | GPIO 46 | Use this for your sensors |
 | **UART2 TX** | GPIO 15 | |
@@ -296,13 +297,13 @@ Newer LoRaWAN board with SX1262 radio, LiPo battery socket, solar charge control
 ### Key Features
 
 - **SX1262 LoRa radio** — newer generation, better range and lower power than SX1276 (despite the lower model number)
-- **AXP2101 PMU** — battery charging, solar input, power monitoring
+- **No PMU** — the battery is read through a sense divider on GPIO 1 (see [Battery monitoring](#battery-monitoring))
 - **LiPo battery socket** — more compact than the 18650 holder on the v1.x, and you can connect any LiPo battery
 - **GPS** — auto-detects location
 
 ### Important Notes
 
-- **External sensors must use GPIO 45/46** — the primary I2C bus (17/18) is hardwired to internal components (PMU, OLED) and is not easily accessible for external sensors.
+- **External sensors must use GPIO 45/46** — the primary I2C bus (17/18) is hardwired to internal components (OLED) and is not easily accessible for external sensors.
 - **Requires USB CDC On Boot** enabled in Arduino IDE.
 
 ### Sensor Wiring
@@ -324,6 +325,41 @@ GPIO 15 (TX)     →    RX
 5V/VBUS          →    VCC
 GND              →    GND
 ```
+
+---
+
+## Battery monitoring
+
+The firmware reports the charge of a single lithium cell as a percentage. It picks the method once at startup and prints it to the serial monitor:
+
+1. **PMU** (power management chip) if the board has one.
+2. Otherwise, the **battery sense pin**: a GPIO that reads the cell through two resistors (a voltage divider). The voltage is sent too, unless an INA219 is fitted, whose voltage is sent instead.
+
+| Board | Method | Setup |
+|-------|--------|-------|
+| DFRobot Beetle ESP32-C6 | GPIO 0 | Select the DFRobot Beetle ESP32-C6 board in Arduino |
+| Other ESP32-C6, including the WeSense solar node | None | `BATTERY_ADC_PIN = 0` for the solar node; otherwise the pin your divider uses |
+| T-Beam T3 S3 v1.2 | GPIO 1 | None |
+| T-Beam v1.x with AXP2101 (v1.2) | PMU | None |
+| T-Beam v1.x with AXP192 (v1.0, v1.1) | Not supported | The serial monitor reports that the PMU failed to initialise |
+| ESP32 DevKit, ESP32-C3, ESP32-S3 generic | None | Add your own divider and set the pin |
+
+For your own divider, use two equal resistors (for example 1 MΩ and 1 MΩ) across the cell, connect the middle to an ADC pin, and set this in the firmware's user configuration:
+
+```cpp
+const int BATTERY_ADC_PIN = -1;   // GPIO number, or -1 to use the board's own
+```
+
+Limitations:
+
+- The percentage is a rough estimate from voltage alone.
+- It reads high while charging and low under load.
+- On USB power with no cell fitted, it may read full.
+- A reading below 2 V is ignored, but a wrongly set, unconnected or otherwise used pin may give a false value.
+- A Beetle built as a generic board (such as ESP32C6 Dev Module) is not recognised, so its battery is not read.
+- There is no low-voltage cut-off.
+- There is no "charging" or "full" signal.
+- Pin readings are not shown on the OLED display.
 
 ---
 
