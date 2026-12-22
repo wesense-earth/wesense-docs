@@ -6,12 +6,10 @@ Put the WeSense firmware on a board. You need the board, a USB data cable and a 
 
 1. Connect the board by USB.
 2. Open the [WeSense web flasher](https://wesense-earth.github.io/wesense-sensor-firmware/) in **Chrome or Edge**. Other browsers cannot talk to USB devices.
-3. Press **Install firmware** and pick the board's port. The flasher detects the chip and chooses the matching image.
+3. Choose your board from the list, press **Install firmware** and pick its port. Unplug other boards first: they can look identical in that list.
 4. Close the installer window, press **Connect to the board**, fill in the settings and save. See [Firmware Configuration](/getting-started/firmware-configuration).
 
-::: tip DFRobot Beetle ESP32-C6
-Answer **Yes** to "Board is a DFRobot Beetle ESP32-C6". The firmware cannot tell it apart from other C6 boards.
-:::
+The page remembers what you type and fills it in for your next board. Passwords are remembered only if you tick the box, and **Save to a file** keeps a copy you can load later.
 
 ## If the port does not appear
 
