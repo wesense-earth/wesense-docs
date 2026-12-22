@@ -75,7 +75,7 @@ The tool, `tools/ota.py` in the firmware repository, runs on macOS. It uses the 
    | `// OTA_FQBN:` | Board and options, with two app slots, such as `PartitionScheme=min_spiffs` |
    | `// OTA_TOPIC:` | The sensor's topic, `wesense/v2/wifi/{country}/{subdivision}/{device}`, shown in the serial output on each "Published v2 protobuf to" line |
 
-3. Flash each sensor over USB one last time, with its file as `credentials.h`.
+3. Flash each sensor over USB, with its file as `credentials.h`.
 
 ::: tip Settings in the sketch are shared
 Only `credentials.h` is per sensor. Country, subdivision, disabled sensors and other settings in `wesense-sensor-firmware.ino` come from your copy of the sketch, so every sensor you update from it gets the same ones. Change them to match before updating a sensor that differs.
