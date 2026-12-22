@@ -26,6 +26,7 @@ export default defineConfig({
       { text: 'Vision', link: 'https://wesense.earth/#vision', target: '_self' },
       { text: 'Roadmap', link: 'https://wesense.earth/#roadmap', target: '_self' },
       { text: 'Contribute', link: 'https://wesense.earth/#contribute', target: '_self' },
+      { text: 'Flasher', link: 'https://wesense.earth/flasher/', target: '_self' },
       {
         text: 'Docs',
         items: [
