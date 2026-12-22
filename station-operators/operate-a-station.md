@@ -241,7 +241,7 @@ Certificates are renewed automatically. ESP32 sensors include the ISRG Root X1 C
 TLS_MQTT_ENABLED=true
 ```
 
-Sensors connecting to a self-signed broker need the CA cert replaced in `ca_cert.h` and reflashed once. The self-signed CA is valid for 10 years.
+Sensors connecting to a self-signed broker need the CA cert replaced in `src/ca_cert.h` and [firmware built from source](/getting-started/firmware-setup#building-from-source). The self-signed CA is valid for 10 years.
 
 ## ZFS Storage Tuning
 

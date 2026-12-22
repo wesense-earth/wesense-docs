@@ -65,7 +65,7 @@ A green build alone does not prove a service still works, so every service that 
 | Rust (archive replicator) | Checks the binary is present and all its shared libraries resolve. The compile step in the build covers API breakage. |
 | Website | The `build` check runs `npm ci`, `npm run lint` and `npm run build`, the same steps `deploy-hostinger.yml` uses to publish the site to the `deploy` branch for Hostinger. The website has no Docker image any more. |
 | `wesense-ingester-core` | Runs its pytest suite (the `test` check). |
-| `wesense-sensor-firmware` | The `test` check runs the protobuf round-trip tests with the protobuf version from `requirements.txt`, and regenerates the nanopb C files from the `.proto` and fails if they differ from the committed ones. The Python packages in `requirements.txt` are build tooling only; nothing from them is compiled into the firmware. |
+| `wesense-sensor-firmware` | The `test` check runs the protobuf round-trip tests with the protobuf version from `requirements.txt`, runs the host tests, builds every board, and fails if the committed nanopb C files differ from what the `.proto` generates. The Python packages in `requirements.txt` are build tooling only; nothing from them is compiled into the firmware. Firmware libraries are pinned in `platformio.ini`; a weekly workflow opens an issue when a newer version exists and says whether it builds. |
 
 #### OrbitDB replication test
 
@@ -158,7 +158,7 @@ Dependabot is told to leave **Node.js major versions** alone in the Dockerfiles;
 | Repositories on the private Gitea server | GitHub cannot watch them. |
 | `wesense` | Protected by the full-stack test, but nothing auto-merges: its updates are compose image versions, which a person reviews. |
 | `wesense-docs` | Protected (the `build` check is required), but nothing auto-merges: its Dependabot PRs wait for a person. |
-| `wesense-sensor-firmware` | Protected (the `test` check is required), but nothing auto-merges. The check covers the Python protobuf tooling only (see below); it does not compile the sketch or run on a board, so firmware changes are tested on a device by a person. |
+| `wesense-sensor-firmware` | Protected (the `test` check is required), but nothing auto-merges. The check builds every board but runs nothing on one, so firmware changes are tested on a device by a person. |
 
 ## Adding a new repository
 

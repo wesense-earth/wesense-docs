@@ -6,7 +6,7 @@ WeSense is open source and welcomes contributions across the entire stack.
 
 | Repository | Language | Description |
 |------------|----------|-------------|
-| `wesense-sensor-firmware` | C++ (Arduino) | ESP32 firmware |
+| `wesense-sensor-firmware` | C++ (Arduino libraries, built with PlatformIO) | ESP32 firmware and web flasher |
 | `wesense-ingester-core` | Python | Shared ingester library |
 | `wesense-ingester-*` | Python | Data source adapters |
 | `wesense-respiro` | Node.js | Interactive sensor map |

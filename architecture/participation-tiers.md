@@ -6,19 +6,10 @@
 - **Responsibilities:**
   1. Run a sensor.
   2. Configure the sensor to point to a Public Ingestion Node.
-  3. Set the correct country and subdivision codes in sensor firmware (ISO 3166).
+  3. Set the sensor's country and region (ISO 3166).
 - **Required Infrastructure:** Only the sensor itself. No local ClickHouse, no Iroh, no storage. Their contribution is the data itself — they forward sensor data to a remote hub and can't pin archives. See Phase2Plan.md Section 14.2.1.
 
-**Sensor Configuration:**
-
-```cpp
-// ISO 3166 Geographic Configuration
-#define COUNTRY_CODE "nz"           // ISO 3166-1 alpha-2
-#define SUBDIVISION_CODE "auk"      // ISO 3166-2 subdivision
-#define DEVICE_LOCATION "office"    // User-defined location name
-
-// Publishes to: wesense/v2/nz/auk/office_301274c0e8fc (all readings in one message)
-```
+These are [settings on the sensor](/getting-started/firmware-configuration), such as `country=nz`, `subdivision=auk` and `location=office`.
 
 ## Tier 2: Producer / Public Ingestion Node (Station)
 

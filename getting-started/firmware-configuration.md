@@ -4,7 +4,20 @@ Settings are stored on the board, not built into the firmware. They survive firm
 
 ## Changing settings
 
-Connect the board by USB and use the form on the [web flasher](https://wesense-earth.github.io/wesense-sensor-firmware/). Or type into any serial monitor at 115200 baud:
+Connect the board by USB and use the [web flasher](https://wesense-earth.github.io/wesense-sensor-firmware/) in Chrome or Edge.
+
+### The settings page
+
+Press **Connect to the board**. The form shows what is stored on the board, grouped and explained, with country and region as lists. Passwords and keys cannot be read back: the form shows only whether each is set, and leaving one empty keeps it.
+
+- A field that differs from the board is marked **Not on the board yet**.
+- **Save and restart the board** writes the changes, waits for the board to start and says so. **Messages from the board** shows everything it prints.
+- The browser remembers what you type and fills it in for your next board, apart from the sensor's own name, position and LoRaWAN keys. Passwords and keys are remembered only if you tick the box; they are stored unencrypted on your computer.
+- **Save to a file** keeps a copy, and **Load from a file** fills the form from one. Before a file changes anything that decides where the sensor connects, or who can update or watch it, the page lists the changes and asks. Only load files you made yourself.
+
+### By typing commands
+
+In any serial monitor at 115200 baud:
 
 | Command | Does |
 |---|---|
@@ -23,7 +36,7 @@ A new board waits until the settings it needs are filled in: `country`, `subdivi
 |---|---|
 | `country`, `subdivision` | ISO 3166 codes in lowercase, such as `nz` and `auk` |
 | `location` | Name of this sensor, such as `office` |
-| `name_prefix` | Optional name shared by all your sensors |
+| `name_prefix` | Name shared by all your sensors, such as your household: the sensor appears as `Smith_office` |
 | `deployment` | `1` indoor, `2` outdoor, `3` mixed |
 | `node_info`, `node_info_url` | Optional public description and link |
 | `beetle_c6` | `1` for a DFRobot Beetle ESP32-C6 |
@@ -94,19 +107,14 @@ The firmware does not correct these errors, it leaves the readings out. Where se
 
 The values below are constants at the top of `src/main.cpp`. Changing them means [building the firmware](/getting-started/firmware-setup#building-from-source).
 
-### Reading Intervals
+### Publishing interval
 
 ```cpp
-const unsigned long TEMP_HUMIDITY_INTERVAL_MS = 120000;  // 2 minutes
-const unsigned long CO2_INTERVAL_MS = 60000;             // 1 minute
-const unsigned long VOC_NOX_INTERVAL_MS = 90000;         // 1.5 minutes
-const unsigned long PMS5003_INTERVAL_MS = 60000;         // 1 minute
-const unsigned long PRESSURE_INTERVAL_MS = 180000;       // 3 minutes
-const unsigned long INA219_INTERVAL_MS = 30000;          // 30 seconds
-const unsigned long GPS_BATTERY_INTERVAL_MS = 900000;    // 15 minutes
+const unsigned long MQTT_PUBLISH_INTERVAL_MS = 300000;  // 5 minutes, over WiFi
+const unsigned long LORAWAN_TX_INTERVAL_MS = 300000;    // 5 minutes, over LoRaWAN
 ```
 
-How often each sensor type is read. The defaults are tuned for a good balance of data resolution and power consumption. The MQTT publish interval (every 5 minutes) batches these readings.
+Raise the LoRaWAN interval to save airtime, for instance at the edge of a gateway's range.
 
 ### CO2 Sensor Calibration
 
@@ -137,21 +145,9 @@ const bool SUPPRESS_DATA_DURING_CALIBRATION = true;
 
 When enabled, the firmware tracks which sensors are still in their calibration warmup period and suppresses their data until calibration is complete. This prevents inaccurate readings from reaching the database during sensor warmup.
 
-### I2C Bus Isolation (Advanced)
+### Second I2C bus
 
-```cpp
-const bool ISOLATE_PRESSURE_SENSORS = false;
-```
-
-If pressure sensor readings are stuck or erratic due to I2C bus interference, enable this to move pressure sensors to the secondary I2C bus. Only works on boards with dual I2C controllers (not ESP32-C3).
-
-### LoRaWAN interval
-
-```cpp
-const unsigned long LORAWAN_TX_INTERVAL_MS = 1200000;  // 20 minutes
-```
-
-See the [Quick Start LoRaWAN section](/getting-started/quick-start#lorawan-no-wifi-needed) for adjusting this to your gateway distance.
+If pressure readings are stuck or erratic because of I2C interference, wire the pressure sensor to the board's [second I2C bus](/hardware/board-configurations#i2c-bus-isolation-advanced). The firmware finds it there; nothing needs setting.
 
 #### AU915 data rate compatibility (Australia / New Zealand)
 

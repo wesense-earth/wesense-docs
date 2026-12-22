@@ -333,18 +333,16 @@ The firmware reports the charge of a single lithium cell as a percentage. It pic
 
 | Board | Method | Setup |
 |-------|--------|-------|
-| DFRobot Beetle ESP32-C6 | GPIO 0 | Select the DFRobot Beetle ESP32-C6 board in Arduino |
-| Other ESP32-C6, including the WeSense solar node | None | `BATTERY_ADC_PIN = 0` for the solar node; otherwise the pin your divider uses |
-| T-Beam T3 S3 v1.2 | GPIO 1 | None |
-| T-Beam v1.x with AXP2101 (v1.2) | PMU | None |
+| DFRobot Beetle ESP32-C6 | GPIO 0 | `beetle_c6=1` and `battery=1` |
+| Other ESP32-C6, including the WeSense solar node | GPIO 0 | `battery=1` |
+| T-Beam T3 S3 v1.2 | GPIO 1 | `battery=1` |
+| T-Beam v1.x with AXP2101 (v1.2) | PMU | `battery=1` |
 | T-Beam v1.x with AXP192 (v1.0, v1.1) | Not supported | The serial monitor reports that the PMU failed to initialise |
-| ESP32 DevKit, ESP32-C3, ESP32-S3 generic | None | Add your own divider and set the pin |
+| ESP32 DevKit, ESP32-C3, ESP32-S3 generic | None | Add your own divider, then `battery=1` and `battery_pin` |
 
-For your own divider, use two equal resistors (for example 1 MΩ and 1 MΩ) across the cell, connect the middle to an ADC pin, and set this in the firmware's user configuration:
+Battery reporting is off until `battery=1`, because a board with no battery still reads a voltage (the charger's).
 
-```cpp
-const int BATTERY_ADC_PIN = -1;   // GPIO number, or -1 to use the board's own
-```
+For your own divider, use two equal resistors (for example 1 MΩ and 1 MΩ) across the cell, connect the middle to an ADC pin, and set `battery_pin` to its GPIO number (`-1` uses the board's own).
 
 Limitations:
 
@@ -352,7 +350,7 @@ Limitations:
 - It reads high while charging and low under load.
 - On USB power with no cell fitted, it may read full.
 - A reading below 2 V is ignored, but a wrongly set, unconnected or otherwise used pin may give a false value.
-- A Beetle built as a generic board (such as ESP32C6 Dev Module) is not recognised, so its battery is not read.
+- A Beetle without `beetle_c6=1` is treated as a generic C6.
 - There is no low-voltage cut-off.
 - There is no "charging" or "full" signal.
 - Pin readings are not shown on the OLED display.
@@ -363,18 +361,7 @@ Limitations:
 
 If you experience stuck or erratic pressure sensor readings, you can isolate pressure sensors on the secondary I2C bus. This is supported on all boards with dual I2C controllers (everything except ESP32-C3).
 
-Enable in firmware configuration:
-
-```cpp
-const bool ISOLATE_PRESSURE_SENSORS = true;
-```
-
-When enabled, the following sensors move to the secondary I2C bus:
-- BMP390 (pressure)
-- BMP280 (pressure)
-- AHT20 (temperature/humidity backup)
-
-All other sensors stay on the primary bus. The firmware auto-detects which bus each sensor is connected to.
+Wire the sensor to the secondary bus pins below. The firmware looks on both buses at startup, so nothing needs setting. The BMP390, BMP280, MS5611, BME680 and AHT20 can be used there.
 
 ### Secondary I2C Pin Summary
 
