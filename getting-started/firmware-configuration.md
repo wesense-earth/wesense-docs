@@ -4,7 +4,7 @@ Settings are stored on the board, not built into the firmware. They survive firm
 
 ## Changing settings
 
-Connect the board by USB and use the [web flasher](https://wesense-earth.github.io/wesense-sensor-firmware/) in Chrome or Edge.
+Connect the board by USB and use the [web flasher](https://wesense.earth/flasher/) in Chrome or Edge.
 
 ### The settings page
 

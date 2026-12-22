@@ -6,7 +6,7 @@ Settings and calibration are stored on the board and survive updates.
 
 ## By USB
 
-Open the [web flasher](https://wesense-earth.github.io/wesense-sensor-firmware/), press **Install firmware**, and leave **Erase device** unticked.
+Open the [web flasher](https://wesense.earth/flasher/), press **Install firmware**, and leave **Erase device** unticked.
 
 ## Over the air
 

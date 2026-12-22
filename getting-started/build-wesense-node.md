@@ -111,7 +111,7 @@ PMS5003 and C8 CO2 sensors require 5V power. Connect VCC to the board's VIN or 5
 
 ## Flash and Configure
 
-Use the [web flasher](https://wesense-earth.github.io/wesense-sensor-firmware/) in Chrome or Edge: install the firmware, then fill in the settings form with your country, location, position and WiFi. Details are in [Firmware Setup](/getting-started/firmware-setup) and [Firmware Configuration](/getting-started/firmware-configuration).
+Use the [web flasher](https://wesense.earth/flasher/) in Chrome or Edge: install the firmware, then fill in the settings form with your country, location, position and WiFi. Details are in [Firmware Setup](/getting-started/firmware-setup) and [Firmware Configuration](/getting-started/firmware-configuration).
 
 A position is required: without it the network cannot file your readings under a region. Neighbourhood accuracy is enough. T-Beam boards with GPS find it themselves.
 

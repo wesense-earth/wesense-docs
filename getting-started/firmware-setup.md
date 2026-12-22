@@ -5,7 +5,7 @@ Put the WeSense firmware on a board. You need the board, a USB data cable and a 
 ## Web flasher
 
 1. Connect the board by USB.
-2. Open the [WeSense web flasher](https://wesense-earth.github.io/wesense-sensor-firmware/) in **Chrome or Edge**. Other browsers cannot talk to USB devices.
+2. Open the [WeSense web flasher](https://wesense.earth/flasher/) in **Chrome or Edge**. Other browsers cannot talk to USB devices.
 3. Choose your board from the list, press **Install firmware** and pick its port. Unplug other boards first: they can look identical in that list.
 4. Close the installer window, press **Connect to the board**, fill in the settings and save. See [Firmware Configuration](/getting-started/firmware-configuration).
 
