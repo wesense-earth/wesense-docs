@@ -1,67 +1,47 @@
 # Firmware Update Design
 
-How a WeSense sensor accepts new firmware without a cable. For the steps to follow, see [Firmware Updates](/getting-started/firmware-update#updating-over-the-air).
+How a WeSense sensor accepts new firmware without a cable. For the steps to follow, see [Firmware Updates](/getting-started/firmware-update).
 
 ## Goals
 
-- Run only firmware built by the sensor's owner.
+- The owner decides whether a sensor updates at all. The default is never.
+- Run only firmware signed by the publisher the owner chose.
 - Never leave a sensor unreachable because of a bad update.
-- No central update server. Each owner holds their own key and hosts their own files.
+- No secrets in any image, so every board of a type runs the same file.
 
-The last point follows the project's [principles](/architecture/): WeSense cannot push code to anyone's sensor.
+## Who is trusted
 
-## Two Transports, One Signature
+| Owner's choice | Downloads from | Signature required |
+|---|---|---|
+| `update_mode=0` | nowhere | |
+| Official | GitHub releases of `wesense-sensor-firmware` | WeSense release key, built into the firmware |
+| `update_own=1` | the owner's HTTPS folder | the owner's key, stored on the board |
 
-```mermaid
-flowchart LR
-    T["tools/ota.py<br/>build + sign"]
-    T -->|"push: ArduinoOTA, LAN"| D["Sensor"]
-    T -->|"scp"| W["Owner's HTTPS folder"]
-    T -->|"retained signed command"| B["MQTT broker"]
-    B --> D
-    D -->|"HTTPS + login"| W
-    D --> S["Spare app slot"]
-```
+The release private key is held by the maintainer, not by GitHub. Someone who controls the repository or the download cannot produce firmware a sensor will accept.
 
-Both paths verify an ECDSA P-256 signature over the whole image, using the ESP32 Arduino core's `Update` library. The public key is compiled into the running firmware. The private key stays on the owner's computer.
-
-Push uses the core's `ArduinoOTA` with a password and the signature check installed.
-
-## The Pull Command
-
-Published retained to `<device topic>/command/system/update`:
-
-```
-target|build|size|sha256|url|signature
-```
-
-| Field | Purpose |
-|---|---|
-| `target` | The device's topic prefix, which includes its MAC address. Another sensor's update is refused |
-| `build` | Unix time of signing. Must be newer than the last update, so replays and downgrades are refused |
-| `size`, `sha256` | The exact file expected |
-| `url` | Must be `https://` |
-| `signature` | ECDSA over the five fields before it |
-
-The image signature alone would not be enough: any image you had ever signed, for any of your sensors, would pass it. The signed command ties one file to one device at one time. Someone able to publish to the broker can still send commands, but cannot forge one the sensor will act on.
+## Flow
 
 ```mermaid
 sequenceDiagram
-    participant O as Owner
-    participant W as HTTPS folder
     participant B as MQTT broker
     participant D as Sensor
-    O->>W: upload signed image
-    O->>W: check it is refused without a login
-    O->>B: retained signed command
-    B->>D: command
-    D->>D: verify signature, target, build, slot size, battery
-    D->>W: GET with login
-    W-->>D: image
+    participant S as Release folder (HTTPS)
+    B->>D: command/system/update ("check now")
+    D->>S: manifest-<board>.txt
+    S-->>D: board|build|size|sha256|file|signature
+    D->>D: verify signature, board, newer build, size, battery
+    D->>S: the image
+    S-->>D: signed image
     D->>D: check size, SHA-256, image signature
     D->>D: restart on trial
     D->>B: result on status/command
 ```
+
+In automatic mode the sensor starts the same flow on a daily timer.
+
+`build` is the commit time of the release. Only a higher number is installed, so an old release cannot be replayed to downgrade a sensor, and the signed `board` field stops an image built for another chip. Both signatures are ECDSA P-256; the image signature is checked by the ESP32 Arduino core's `Update` library.
+
+Because the MQTT command carries no data, someone able to publish to the broker can do no more than make a sensor check early.
 
 ## Trial and Rollback
 
@@ -84,24 +64,25 @@ The firmware overrides the Arduino core's `verifyRollbackLater()`, which would o
 - To pass, MQTT must stay connected for 60 seconds, with every sensor detected by the old firmware detected again.
 - No further update is accepted, so the only known good image is safe.
 
+A release that fails its trial is not tried again on that board.
+
 ## Other Guards
 
 | Guard | Rule |
 |---|---|
 | Battery | No update below 3.7 V when battery monitoring is on |
-| Retries | Three downloads per pull command, so a retained command cannot loop |
+| Retries | Three downloads per release |
 | Watchdog | Fed while data arrives; a stalled transfer is abandoned |
-| Passwords | Build fails if the OTA passwords are empty or placeholders |
-| Upload | Tool checks the server answers 401 without a login; file is mode `640` |
+| Push | Available only when the owner sets both a key and a password |
 
 ## Limits
 
-- Images contain the WiFi and MQTT passwords, because settings are compiled in.
 - A broker or WiFi outage during a trial rolls back good firmware.
 - Rollback does not undo changes new firmware made to saved settings or calibration.
 - The bootloader and partition table change only over USB.
-- Signing does not protect a sensor someone can physically open: passwords can be read from flash.
-- Deep-sleep and LoRaWAN-only nodes are not supported. At about 200 bytes a downlink and 10 downlinks a day on The Things Network, a 1.6 MB image would take over two years.
+- WiFi and MQTT passwords are stored unencrypted on the board. Someone who can physically open a sensor can read them.
+- Losing the release key means boards can only be moved to a new key by USB.
+- Deep-sleep and LoRaWAN-only nodes are not supported.
 
 ## Where the Code Is
 
@@ -109,8 +90,9 @@ In `wesense-sensor-firmware`:
 
 | File | Contents |
 |---|---|
-| `ota_update.h` | Device side: both transports, trial and rollback |
-| `ota_manifest.h` | Command parsing and acceptance rules |
-| `tools/ota.py` | Key generation, build, sign, push and pull |
+| `src/ota_update.h` | Device side: checking, downloading, push, trial and rollback |
+| `src/ota_manifest.h` | Release list parsing and acceptance rules |
+| `src/update_key.h` | Public half of the release key |
+| `tools/release.py` | Keys, signing, publishing and push |
+| `.github/workflows/release.yml` | Builds a tag into a draft release |
 | `tests/ota.sh` | Host test for signing, parsing and refusal rules |
-| `build_opt.h` | Turns on signature support in the core |

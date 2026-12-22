@@ -57,10 +57,10 @@ Build a WeSense node using an ESP32 board and environmental sensors. It connects
 
 If your sensor location doesn't have WiFi, you can transmit over LoRaWAN via The Things Network (TTN). This requires a public TTN gateway to be available in your region — check coverage on the [TTN Mapper](https://ttnmapper.org) or the [official TTN map](https://www.thethingsnetwork.org/map).
 
-The simplest option is to use the default WeSense TTN credentials built into the firmware — just flash, and your sensor connects to the WeSense TTN application automatically. If you prefer to run your own TTN application, you can register a free account on [The Things Network](https://www.thethingsnetwork.org/) and configure the firmware with your own credentials.
+Register a free account on [The Things Network](https://www.thethingsnetwork.org/) and create a device in an application.
 
 1. Build a WeSense node with a LoRa-capable board (e.g. T-Beam)
-2. Flash the firmware with LoRaWAN enabled (default WeSense credentials are built in)
+2. Flash it, set `lorawan_off=0`, `lora_region`, `app_eui`, `dev_eui` and `app_key` (see [Firmware Configuration](/getting-started/firmware-configuration#lorawan))
 3. Data is relayed via TTN webhook to the WeSense ingester
 
 ::: info TTN Free Account Limits

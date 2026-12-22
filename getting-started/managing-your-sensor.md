@@ -157,4 +157,4 @@ If you enabled Secure Telnet in the [firmware configuration](/getting-started/fi
 telnet <sensor-ip-address> 23
 ```
 
-This shows the same output as the Arduino IDE Serial Monitor — sensor readings, connection status, errors, and calibration state. Useful for diagnosing issues without physical access.
+This shows the same output as a USB serial monitor — sensor readings, connection status, errors, and calibration state. Useful for diagnosing issues without physical access.

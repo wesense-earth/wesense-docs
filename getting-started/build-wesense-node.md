@@ -109,50 +109,15 @@ GND            →    GND
 PMS5003 and C8 CO2 sensors require 5V power. Connect VCC to the board's VIN or 5V pin, not 3.3V. Note that not all board designs break out a 5V pin — check your specific board's pinout before buying. Whether a board has a 5V output depends on the board manufacturer's design, not the ESP32 chip variant.
 :::
 
-## Flash the Firmware
+## Flash and Configure
 
-See [Firmware Setup](/getting-started/firmware-setup) for the complete guide — Arduino IDE installation, board selection, partition scheme, USB CDC, library installation, and flashing.
+Use the [web flasher](https://wesense-earth.github.io/wesense-sensor-firmware/) in Chrome or Edge: install the firmware, then fill in the settings form with your country, location, position and WiFi. Details are in [Firmware Setup](/getting-started/firmware-setup) and [Firmware Configuration](/getting-started/firmware-configuration).
 
-The short version:
-
-1. Install [Arduino IDE](https://www.arduino.cc/en/software) with ESP32 board support
-2. Select your board, set **Partition Scheme → Minimal SPIFFS**, enable **USB CDC On Boot** (C3/C6/S3 boards)
-3. Install the required libraries (see [Firmware Setup](/getting-started/firmware-setup#install-libraries) for the full list)
-4. Edit your configuration (see below)
-5. Click **Upload**
-
-A web-based flasher with pre-built binaries (no Arduino IDE required) is on the [roadmap](/getting-started/quick-start) — the challenge is handling device-specific configuration without a compile step.
-
-## Configure
-
-At minimum, you need to set two things:
-
-**In `credentials.h`** — your WiFi credentials:
-
-```cpp
-#define WIFI_SSID "YourWiFiNetwork"
-#define WIFI_PASSWORD "YourWiFiPassword"
-```
-
-**In `wesense-sensor-firmware.ino`** — your location:
-
-```cpp
-const bool INCLUDE_LOCATION_IN_MQTT = true;
-const float FIXED_LATITUDE = -36.8485;
-const float FIXED_LONGITUDE = 174.7633;
-```
-
-Location is required — without it, the network can't determine which region your data belongs to and the data won't be ingested. You don't need to provide your exact address; neighbourhood-level accuracy is sufficient. You can enter coordinates slightly offset from your actual position if you prefer.
-
-T-Beam boards with GPS determine location automatically.
-
-Everything else has sensible defaults — the firmware connects to `mqtt.wesense.earth` with TLS encryption automatically.
-
-See [Firmware Configuration](/getting-started/firmware-configuration) for a complete walkthrough of every setting in both files.
+A position is required: without it the network cannot file your readings under a region. Neighbourhood accuracy is enough. T-Beam boards with GPS find it themselves.
 
 ## Verify It's Working
 
-1. Open the **Serial Monitor** in Arduino IDE (115200 baud)
+1. Open a serial monitor at 115200 baud (`pio device monitor`, or the flasher's **Logs**)
 2. You should see:
    - WiFi connection confirmation
    - MQTT connection to `mqtt.wesense.earth`
@@ -174,9 +139,6 @@ See [Firmware Configuration](/getting-started/firmware-configuration) for a comp
 ### MQTT Connection Failed
 - If using default settings, check your internet connection
 - If using your own broker, verify the IP/hostname, port, and credentials
-
-### "Sketch Too Big" Error
-- Change partition scheme: **Tools → Partition Scheme → Minimal SPIFFS (1.9MB APP with OTA/190KB SPIFFS)**
 
 ### Readings Seem Wrong
 - Allow warmup time — CO2 sensors need up to 7 days for full ASC calibration, other sensors are immediate

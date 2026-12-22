@@ -137,7 +137,6 @@ Everything above is built on an open data platform designed so that no single en
 ## What's Coming
 
 See the [Roadmap](https://wesense.earth/#roadmap) for planned features, including:
-- Web-based firmware flasher (no Arduino IDE needed)
 - Direct Ecowitt integration
 - Home Assistant add-on via HACS
 - CGNAT/dynamic IP support via DERP relays

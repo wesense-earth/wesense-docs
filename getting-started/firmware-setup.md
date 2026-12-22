@@ -1,101 +1,48 @@
 # Firmware Setup
 
-One-time setup for compiling and flashing the WeSense firmware to your ESP32 board.
+Put the WeSense firmware on a board. You need the board, a USB data cable and a computer.
 
-## Install Arduino IDE
+## Web flasher
 
-1. Download and install the [Arduino IDE](https://www.arduino.cc/en/software) (version 2.x recommended)
-2. Add ESP32 board support: **File → Preferences → Additional Board Manager URLs**, add:
-   ```
-   https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
-   ```
-3. Install the ESP32 boards package: **Tools → Board → Boards Manager**, search "esp32" and install **esp32 by Espressif Systems**
+1. Connect the board by USB.
+2. Open the [WeSense web flasher](https://wesense-earth.github.io/wesense-sensor-firmware/) in **Chrome or Edge**. Other browsers cannot talk to USB devices.
+3. Press **Install firmware** and pick the board's port. The flasher detects the chip and chooses the matching image.
+4. Close the installer window, press **Connect to the board**, fill in the settings and save. See [Firmware Configuration](/getting-started/firmware-configuration).
 
-## Select Your Board
-
-Go to **Tools → Board → ESP32 Arduino** and select your board:
-
-| Physical Board | Arduino Board Selection |
-|---------------|------------------------|
-| ESP32 DevKit / WROOM-32 | ESP32 Dev Module |
-| ESP32-C3 Generic | ESP32C3 Dev Module |
-| DFRobot Beetle ESP32-C6 | DFRobot Beetle ESP32-C6 |
-| ESP32-C6 Generic (including the WeSense solar node) | ESP32C6 Dev Module |
-| ESP32-S3 Generic | ESP32S3 Dev Module |
-| T-Beam v1.x | ESP32 Dev Module |
-| T-Beam T3 S3 v1.2 | ESP32S3 Dev Module |
-
-### USB CDC On Boot (C3, C6, S3 boards)
-
-ESP32-C3, C6, and S3 boards use native USB (no external USB-Serial chip). You need to enable USB CDC for the serial monitor to work:
-
-**Tools → USB CDC On Boot → Enabled**
-
-Without this, you won't see any output in the serial monitor after flashing. This is one of the most common gotchas with newer ESP32 boards.
-
-## Set Partition Scheme
-
-**Tools → Partition Scheme → Minimal SPIFFS (1.9MB APP with OTA/190KB SPIFFS)**
-
-::: danger Required
-The default partition is too small for the WeSense firmware (which includes WiFi, MQTT, TLS, protobuf, LoRaWAN, and all sensor drivers). If you see "Sketch too big" errors, this is the first thing to check. You must set this every time you change board type — the setting is per-board.
+::: tip DFRobot Beetle ESP32-C6
+Answer **Yes** to "Board is a DFRobot Beetle ESP32-C6". The firmware cannot tell it apart from other C6 boards.
 :::
 
-## Select Port
+## If the port does not appear
 
-**Tools → Port → [Your USB port]**
+- Try another USB cable: some carry power only.
+- On C3, C6 and S3 boards, hold the **BOOT** button while plugging in.
+- Boards with a separate USB-serial chip may need the [CP210x driver](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers).
 
-Connect your board via USB. The port will appear as:
-- **macOS**: `/dev/cu.usbmodem*` or `/dev/cu.SLAB_USBtoUART`
-- **Windows**: `COM3`, `COM4`, etc.
-- **Linux**: `/dev/ttyUSB0` or `/dev/ttyACM0`
+## Flashing with another tool
 
-If the port doesn't appear:
-- Try a different USB cable (some are charge-only with no data lines)
-- On C3/C6/S3 boards, you may need to hold the **BOOT** button while plugging in
-- Install the [CP2102 driver](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers) if using a board with an external USB-Serial chip
+Each [release](https://github.com/wesense-earth/wesense-sensor-firmware/releases) has a `wesense-<board>-factory.bin` for `esp32`, `esp32s3`, `esp32c3` and `esp32c6`. Write it to address `0x0`, for example with [esptool](https://docs.espressif.com/projects/esptool/):
 
-## Install Libraries
+```bash
+esptool --chip esp32c6 write-flash 0x0 wesense-esp32c6-factory.bin
+```
 
-The firmware requires several Arduino libraries. Install them via **Sketch → Include Library → Manage Libraries**:
+The factory image covers the whole start of flash, so it also clears the board's settings.
 
-| Library | Used For |
-|---------|----------|
-| **SensirionI2cSht4x** | SHT40/41/45 temperature & humidity |
-| **Adafruit AHTX0** | AHT20 temperature & humidity |
-| **SparkFun SCD30 Arduino Library** | SCD30 CO2 sensor |
-| **SparkFun SCD4x Arduino Library** | SCD40/41 CO2 sensor |
-| **SensirionI2CSgp41** | SGP41 VOC/NOx sensor |
-| **Adafruit BME680 Library** | BME680 environmental sensor |
-| **Adafruit BMP280 Library** | BMP280 pressure sensor |
-| **Adafruit BMP3XX Library** | BMP390 pressure sensor |
-| **Adafruit INA219** | INA219 power monitor |
-| **Adafruit INA226** | INA226 power monitor |
-| **Adafruit TSL2591 Library** | TSL2591 light sensor |
-| **Adafruit LTR390 Library** | LTR-390UV UV sensor |
-| **Adafruit BH1750** | BH1750 light sensor |
-| **Nanopb** | Protobuf encoding |
-| **PubSubClient** | MQTT client |
-| **ArduinoJson** | JSON parsing for MQTT commands |
-| **RadioLib** | LoRaWAN (only needed for LoRa boards) |
+| Board | Image |
+|---|---|
+| ESP32 DevKit / WROOM-32, T-Beam v0.7 and v1.x | `esp32` |
+| ESP32-S3 DevKit, T-Beam T3 S3 v1.2 | `esp32s3` |
+| ESP32-C3 | `esp32c3` |
+| ESP32-C6, DFRobot Beetle ESP32-C6, WeSense solar node | `esp32c6` |
 
-The Arduino IDE will also prompt you to install dependencies when you first open the firmware sketch.
+## Building from source
 
-## Download and Flash
+Only needed to change the firmware. It uses [PlatformIO](https://platformio.org/), which downloads the compiler and the exact library versions for you:
 
-1. Clone or download the firmware: [github.com/wesense-earth/wesense-sensor-firmware](https://github.com/wesense-earth/wesense-sensor-firmware)
-2. Open `wesense-sensor-firmware.ino` in Arduino IDE
-3. Edit your configuration (see [Firmware Configuration](/getting-started/firmware-configuration))
-4. Click **Upload** (→ button)
-5. Open **Serial Monitor** (115200 baud) to verify it's working
-
-## Summary Checklist
-
-Before uploading, verify these Arduino IDE settings:
-
-- [ ] Board type matches your hardware
-- [ ] **Partition Scheme** set to **Minimal SPIFFS**
-- [ ] **USB CDC On Boot** enabled (C3/C6/S3 boards only)
-- [ ] Port selected
-- [ ] Required libraries installed
-- [ ] Configuration edited (`credentials.h` and `wesense-sensor-firmware.ino`)
+```bash
+git clone https://github.com/wesense-earth/wesense-sensor-firmware
+cd wesense-sensor-firmware
+pio run -e esp32c6 -t upload
+pio device monitor
+```

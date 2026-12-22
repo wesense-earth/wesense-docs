@@ -72,7 +72,6 @@ Compact RISC-V board. Budget-friendly but has a single I2C controller limitation
 
 - **Single I2C controller** — unlike other ESP32 variants, the C3 cannot run two independent I2C buses. The alternative pins (8/9) use the same controller as the primary (4/5).
 - **Uses UART1** (not UART2) — the firmware handles this automatically.
-- **Requires USB CDC On Boot** enabled in Arduino IDE.
 
 ### Sensor Wiring
 
@@ -147,8 +146,7 @@ WiFi 6 board with dual I2C. The Beetle variant is ultra-compact (23x28mm).
 - **WiFi 6** (802.11ax) — more efficient than older WiFi standards.
 - **Dual I2C controllers** — can isolate pressure sensors on the secondary bus.
 - **Uses UART1** (not UART2) — firmware handles automatically.
-- **Requires USB CDC On Boot** enabled in Arduino IDE.
-- **Select the DFRobot Beetle ESP32-C6 board** in Arduino IDE. Any other C6 selection is treated as a generic C6: same pins, but no built-in status LED or battery sense pin.
+- **Set `beetle_c6=1`.** Without it the board is treated as a generic C6: same pins, but no built-in status LED or battery sense pin.
 - **Thread/Matter radio** built in (802.15.4) — not used by WeSense currently but future-ready.
 
 ### Boot Button Display Control
@@ -199,7 +197,6 @@ Higher-performance dual-core board with dual I2C.
 
 - **Dual-core** with enhanced processing power and 2MB+ RAM.
 - **Dual I2C controllers** — can isolate sensors.
-- **Requires USB CDC On Boot** enabled in Arduino IDE.
 
 ### Sensor Wiring
 
@@ -304,7 +301,6 @@ Newer LoRaWAN board with SX1262 radio, LiPo battery socket, solar charge control
 ### Important Notes
 
 - **External sensors must use GPIO 45/46** — the primary I2C bus (17/18) is hardwired to internal components (OLED) and is not easily accessible for external sensors.
-- **Requires USB CDC On Boot** enabled in Arduino IDE.
 
 ### Sensor Wiring
 
