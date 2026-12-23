@@ -4,7 +4,7 @@ Settings are stored on the board, not built into the firmware. They survive firm
 
 ## Changing settings
 
-Connect the board by USB and use the [web flasher](https://wesense.earth/flasher/) in Chrome or Edge.
+Connect the board by USB and use the [web flasher](https://wesense.earth/flasher/) in a [browser with Web Serial](https://caniuse.com/web-serial) such as Brave or Firefox.
 
 ### The settings page
 
