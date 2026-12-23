@@ -11,7 +11,7 @@ Connect the board by USB and use the [web flasher](https://wesense.earth/flasher
 Press **Connect to the board**. The form shows what is stored on the board, grouped and explained, with country and region as lists. Passwords and keys cannot be read back: the form shows only whether each is set, and leaving one empty keeps it.
 
 - A field that differs from the board is marked **Not on the board yet**.
-- **Save and restart the board** writes the changes, waits for the board to start and says so. **Messages from the board** shows everything it prints.
+- **Save and restart the board** writes the changes, waits for the board to start and says so. The **Serial console** shows everything it prints.
 - The browser remembers what you type and fills it in for your next board, apart from the sensor's own name, position and LoRaWAN keys. Passwords and keys are remembered only if you tick the box; they are stored unencrypted on your computer.
 - **Save to a file** keeps a copy, and **Load from a file** fills the form from one. Before a file changes anything that decides where the sensor connects, or who can update or watch it, the page lists the changes and asks. Only load files you made yourself.
 
