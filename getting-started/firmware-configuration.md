@@ -26,7 +26,7 @@ In any serial monitor at 115200 baud:
 | `wesense reboot` | Restarts the board so changes take effect |
 | `wesense erase` | Returns every setting to its default |
 
-A board with `deep_sleep=1` listens only while awake. To start over, reinstall from the web flasher with **Erase device** ticked.
+A board with `deep_sleep=1` listens only while awake. To start over, reinstall from the web flasher with **Erase everything first** ticked.
 
 A new board waits until the settings it needs are filled in: `country`, `subdivision`, `location`, then `wifi_ssid` for WiFi and `lora_region` for LoRaWAN.
 
