@@ -7,7 +7,7 @@ Put the WeSense firmware on a board. You need the board, a USB data cable and a 
 1. Connect the board by USB.
 2. Open the [WeSense web flasher](https://wesense.earth/flasher/) on a computer, in a browser that supports Web Serial: Brave, Firefox (version 151 or newer), Edge, Opera or Chrome. Apple Safari, and browsers on iPhone and iPad, cannot talk to USB devices. [Full list of compatible browsers](https://caniuse.com/web-serial).
 3. **Select device**, then **Select firmware** (production, beta or alpha), then **Flash** and **Flash now**, and pick the board's port. Unplug other boards first: they can look identical in that list.
-4. Press **Connect to the board**, fill in the settings and save. See [Firmware Configuration](/getting-started/firmware-configuration).
+4. When the board has started, the page shows its settings. Fill them in and save. To change them later, press **Connect to the board**. See [Firmware Configuration](/getting-started/firmware-configuration).
 
 The page remembers what you type and fills it in for your next board. Passwords are remembered only if you tick the box, and **Save to a file** keeps a copy you can load later.
 
