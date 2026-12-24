@@ -39,7 +39,7 @@ This needs at least three sensors. With two, the median is the midpoint between 
 
 A reading is **live** while it is younger than its data source's reporting limit, for example 10 minutes for WeSense sensors and 61 minutes for Meshtastic. An offline sensor never mixes into a live figure. The dashboard's time range buttons change the graphs, not the live figures.
 
-The area panel's history graph draws each sensor separately. Up to 24 hours it plots every reading; over 7 days each point is one sensor's 2-hour average, and over 30 days its 6-hour average, which keeps the graph quick on small hardware.
+The area panel's history graph draws each sensor separately. The sensor list under it holds the sensors on the graph, those with the selected reading type in the selected timeframe, in the same colours. Up to 24 hours it plots every reading; over 7 days each point is one sensor's 2-hour average, and over 30 days its 6-hour average, which keeps the graph quick on small hardware.
 
 ## Known Data Quality Challenges
 

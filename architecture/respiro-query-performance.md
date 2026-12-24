@@ -16,7 +16,9 @@ Respiro is meant to run on modest hardware, down to a Raspberry Pi. ClickHouse i
 2. **When the user has chosen sensors, filter by `device_id`.** All-time queries are cheap when they are limited to a few devices, so "show my sensors even if they went quiet months ago" is affordable.
 3. **`'all'` is always bucketed.** For sparklines and history charts, `'all'` uses weekly buckets. Raw points over all time either sort the entire table (network-wide) or ship every reading a sensor ever sent (one sensor's chart: about 80,000 points per reading type for a sensor that has reported every 5 minutes for a year).
 4. **Unknown time ranges are rejected, not defaulted.** A range Respiro does not recognise is an error that names the accepted formats. Units are `m` minutes, `h` hours, `d` days, `w` weeks, `M` months, `y` years.
-5. **Values from requests are passed as query parameters, never pasted into SQL.** Device IDs, reading types and deployment types go in as `{name:Type}` parameters, so a crafted value cannot change the query.
+5. **A bucketed query must not let an alias capture a filter.** ClickHouse resolves a name in `WHERE` to a `SELECT` alias of the same name, so in a query with `avg(value) as value`, filters name the table (`sensor_readings.value`).
+6. **A failed history query is an error.** It is never returned as an empty graph.
+7. **Values from requests are passed as query parameters, never pasted into SQL.** Device IDs, reading types and deployment types go in as `{name:Type}` parameters, so a crafted value cannot change the query.
 
 ## The Dashboard (`/api/sensors?devices=...`)
 
