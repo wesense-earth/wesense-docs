@@ -8,6 +8,8 @@ The primary interface for consuming data. It is a client-side application that u
 - **Queries ClickHouse (historical):** For historical data retrieved from archives via the storage broker.
 - **Topic Selector:** UI for choosing which regions/reading types to display.
 
+Where several sensors cover the same place, Respiro combines them with a median. See [Combining Readings from Several Sensors](/architecture/data-quality#combining-readings-from-several-sensors).
+
 ## The Local Data Stack
 
 The set of services and databases that store sensor data locally and interact with the P2P network. Each participant running their own infrastructure has a Local Data Stack.
