@@ -11,6 +11,36 @@ Readings pass through multiple validation stages:
 | **Deduplication** (ingester + ClickHouse) | Duplicate readings from mesh flooding or multi-path delivery | Skip silently |
 | **Content-based ID** (ClickHouse `ReplacingMergeTree`) | Same reading ingested by multiple stations | Last-write-wins dedup at query time with `FINAL` |
 
+## Combining Readings from Several Sensors
+
+Stations store every reading as it arrives. Sensors are combined only when figures are worked out for display, so combining never alters or discards a sensor's data.
+
+### Why the median
+
+Low-cost sensors fail in ways that produce extreme values: a sensor in direct sun, a CO₂ sensor that has lost its calibration, a loose wire. A mean moves with every such value. The median takes the middle one.
+
+| Three CO₂ sensors in one room | Mean | Median |
+|---|---|---|
+| 610, 625, 640 ppm | 625 ppm | 625 ppm |
+| 610, 625, 1900 ppm (one faulty) | 1045 ppm | 625 ppm |
+
+This needs at least three sensors. With two, the median is the midpoint between them, the same as the mean: nothing can say which of the two is wrong. A third sensor settles it.
+
+### What Respiro's dashboard shows
+
+| Figure | Sensors | How they are combined |
+|---|---|---|
+| Area card and its panel (sensors sharing a name) | Those with a live reading of that type | Median |
+| Indoor and Outdoor Air Quality boxes | All live indoor, or outdoor, sensors | Median |
+| Air quality graphs (CO₂, particulates, VOC, NOx) | As for the graph's box | Median of each sensor's average in each time slot |
+| Headline pressure and its graph | All selected sensors, as pressure is the same indoors and out | Median of each sensor's average in each time slot |
+| Headline temperature and humidity | Outdoor sensors | Mean |
+| Swarm comparison | Nearby sensors in the same map cell | Median |
+
+A reading is **live** while it is younger than its data source's reporting limit, for example 10 minutes for WeSense sensors and 61 minutes for Meshtastic. An offline sensor never mixes into a live figure. The dashboard's time range buttons change the graphs, not the live figures.
+
+The area panel's history graph draws each sensor separately. Up to 24 hours it plots every reading; over 7 days each point is one sensor's 2-hour average, and over 30 days its 6-hour average, which keeps the graph quick on small hardware.
+
 ## Known Data Quality Challenges
 
 **Sensor drift:** Sensors degrade over time. A PM2.5 sensor may read 20% high after a year of outdoor exposure. WeSense stores `calibration_status` per reading (from the sensor firmware) and `sensor_model` to enable post-hoc correction by researchers, but does not currently apply corrections in the pipeline.
