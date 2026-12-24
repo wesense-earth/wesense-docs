@@ -37,6 +37,8 @@ This needs at least three sensors. With two, the median is the midpoint between 
 | Headline temperature and humidity | Outdoor sensors | Mean |
 | Swarm comparison | Nearby sensors in the same map cell | Median |
 
+Voltage and battery level describe one board rather than the place it is in, so they are never combined: they appear against each sensor in the area panel. The battery percentage there is the live reading, shown as `--` when the board is not reporting, and the line beside it covers the selected timeframe.
+
 A reading is **live** while it is younger than its data source's reporting limit, for example 10 minutes for WeSense sensors and 61 minutes for Meshtastic. An offline sensor never mixes into a live figure. The dashboard's time range buttons change the graphs, not the live figures.
 
 The area panel's history graph draws each sensor separately. The sensor list under it holds the sensors on the graph, those with the selected reading type in the selected timeframe, in the same colours. Up to 24 hours it plots every reading; over 7 days each point is one sensor's 2-hour average, and over 30 days its 6-hour average, which keeps the graph quick on small hardware.
