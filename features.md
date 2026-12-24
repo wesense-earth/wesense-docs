@@ -112,7 +112,7 @@ Every node running the Guardian profile includes [Respiro](https://map.wesense.e
 Put more than one sensor in a place and Respiro shows the **median** of what they are reading now. The median is the middle value, so with three or more sensors one faulty or badly placed unit cannot drag the figure the way it drags an average. This is how inexpensive sensors become trustworthy together.
 
 - **Area cards and Air Quality boxes** show the median of the sensors that are currently reporting. A sensor that has gone quiet is left out.
-- **The area panel** lists each sensor's own readings and draws one line per sensor, so a sensor that disagrees with the others is easy to spot.
+- **The area panel** draws one line per sensor and lists the sensors on the graph with their live readings, so a sensor that disagrees with the others is easy to spot.
 
 [How Respiro combines readings](/architecture/data-quality#combining-readings-from-several-sensors) has the details.
 
