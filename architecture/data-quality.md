@@ -37,7 +37,7 @@ This needs at least three sensors. With two, the median is the midpoint between 
 | Headline temperature and humidity | Outdoor sensors | Mean |
 | Swarm comparison | Nearby sensors in the same map cell | Median |
 
-Voltage and battery level describe one board rather than the place it is in, so they are never combined: they appear against each sensor in the area panel. The battery percentage there is the live reading, shown as `--` when the board is not reporting, and the line beside it covers the selected timeframe.
+Voltage and battery level describe one board rather than the place it is in, so they are never combined: they appear against each sensor in the area panel. The battery percentage there is the live reading, and the line beside it covers the selected timeframe. A sensor that is reporting is shown with a mains plug and **PWR** when it sends no battery level, or sends a level over 100, which is how Meshtastic marks a node on external power or charging. A board that is not reporting shows `--` beside its battery history. Meshtastic battery level and voltage are stored for nodes that also send environmental readings.
 
 A reading is **live** while it is younger than its data source's reporting limit, for example 10 minutes for WeSense sensors and 61 minutes for Meshtastic. An offline sensor never mixes into a live figure. The dashboard's time range buttons change the graphs, not the live figures.
 
