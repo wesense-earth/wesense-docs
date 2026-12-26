@@ -19,6 +19,7 @@ export default defineConfig({
       { text: 'Dashboard', link: 'https://map.wesense.earth/#dashboard', target: '_self' },
       { text: 'Map', link: 'https://map.wesense.earth/#map', target: '_self' },
       { text: 'Stats', link: 'https://map.wesense.earth/#stats', target: '_self' },
+      { text: 'Visualisations', link: 'https://map.wesense.earth/#visualisations', target: '_self' },
       { text: 'Home', link: 'https://wesense.earth/', target: '_self' },
       { text: 'Mission', link: 'https://wesense.earth/#mission', target: '_self' },
       { text: 'The Why', link: 'https://wesense.earth/#why', target: '_self' },
