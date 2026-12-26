@@ -296,9 +296,18 @@
   margin: 0 14px 0 4px;
 }
 
-/* Not enough room for the website's section links beside search below
-   1280 px: keep the app views, Home and Docs (as on the map) */
-@media (max-width: 1279px) {
+/* Search shrinks to its icon where the full box would push the theme switch
+   off the bar */
+@media (min-width: 960px) and (max-width: 1499px) {
+  .VPNavBarSearch .DocSearch-Button-Placeholder,
+  .VPNavBarSearch .DocSearch-Button-Keys {
+    display: none;
+  }
+}
+
+/* Not enough room for the website's section links below 1400 px: keep the app
+   views, Home, Flasher and Docs */
+@media (max-width: 1399px) {
   .VPNavBar .VPNavBarMenu .VPNavBarMenuLink[href^="https://wesense.earth/#"] {
     display: none;
   }
