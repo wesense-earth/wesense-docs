@@ -4,6 +4,8 @@ A WeSense sensor keeps the firmware it has until you change it. You can update i
 
 Settings and calibration are stored on the board and survive updates.
 
+Each reading carries the firmware version of the sensor that sent it, and the `system/status` command replies with it.
+
 ## By USB
 
 Open the [web flasher](https://wesense.earth/flasher/), select your device and the new version, press **Flash**, leave **Erase everything first** unticked and press **Flash now**.
@@ -34,11 +36,12 @@ The sensor reports on `<sensor topic>/status/command`. New firmware runs on tria
 
 | Message | What to do |
 |---|---|
+| Installing build … | Wait; the sensor restarts when the download finishes |
 | passed its trial | Nothing |
 | rolled back | Check WiFi and the broker were up, or find the fault over USB |
 | Updates are off | Set `update_mode` |
 | battery too low or unreadable | Charge it; the limit is 3.7 V |
-| Could not read the release list, Download failed | Check the sensor's internet access, or your server |
+| Could not read the release list, Download failed | The message gives the connection error. Check the sensor's internet access, or your server |
 | signature is wrong | Check `update_key` matches the key you signed with |
 
 How the protections work is described in [Firmware Update Design](/architecture/firmware-updates).
