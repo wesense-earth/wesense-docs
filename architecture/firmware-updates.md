@@ -78,6 +78,7 @@ A release that fails its trial is not tried again on that board.
 ## Limits
 
 - A broker or WiFi outage during a trial rolls back good firmware.
+- A push accepts any build signed with your key, older ones included.
 - Rollback does not undo changes new firmware made to saved settings or calibration.
 - The bootloader and partition table change only over USB.
 - WiFi and MQTT passwords are stored unencrypted on the board. Someone who can physically open a sensor can read them.
