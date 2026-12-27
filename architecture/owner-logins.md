@@ -16,6 +16,12 @@ You make one **owner key**: 32 random characters, on the map's [My sensors](/get
 
 The owner ID is the first 16 hex digits of an HMAC of your key. It is not secret. A board never holds your key, so a lost board gives away only its own login.
 
+## The broker holds no accounts for them
+
+Making a key or flashing a board creates nothing on any server. The web flasher or My sensors calculates the board's login and writes it into the board's settings, the same two settings that hold any MQTT login.
+
+When the board connects, the broker asks the **claims service** over HTTP whether to let it in. The claims service is a small program of WeSense's own, beside the broker. It keeps one row per claimed board in a SQLite file, `data/claims/claims.db`: the board's MAC, the owner ID and a salted hash of the password. The broker's own user database holds only the station's login and the public one.
+
 ## What happens when a board connects
 
 ```mermaid
@@ -45,6 +51,15 @@ The first login for a board **claims** it, and the claim does not expire. A boar
 Over USB, the web flasher writes the login into the board's MQTT settings.
 
 Over the network, My sensors publishes `system/login` to the board, using a login that can already command it. The board accepts only a login made for its own MAC, tries it against the broker, and keeps it only if the broker accepts it. Otherwise it carries on with the login it had.
+
+## Changing the broker
+
+Claims, and the logins on your boards, do not depend on which broker a station runs. A broker needs to:
+
+- ask an HTTP service whether a login is allowed
+- ask it again whether that login may publish or subscribe to a topic
+
+With EMQX, the settings for this are in `emqx/scripts/init-auth.sh`, `emqx/etc/acl.conf` and `emqx/etc/emqx.conf`, and the claims service answers in EMQX's reply format. Another broker needs its own version of both.
 
 ## What each login can do
 
