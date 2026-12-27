@@ -116,6 +116,7 @@ export default defineConfig({
           { text: 'Scale & Partitioning', link: '/architecture/scale-and-partitioning' },
           { text: 'Participation Tiers', link: '/architecture/participation-tiers' },
           { text: 'Sensor Workflow', link: '/architecture/sensor-workflow' },
+          { text: 'LoRaWAN', link: '/architecture/lorawan' },
           { text: 'Firmware Update Design', link: '/architecture/firmware-updates' },
           { text: 'Failure Modes', link: '/architecture/failure-modes' },
           { text: 'Monitoring', link: '/architecture/monitoring' },
