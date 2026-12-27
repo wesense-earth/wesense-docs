@@ -101,7 +101,7 @@ The screen's LoRa page shows the speed in use, and the sensor's popup on the map
 
 | Setting | Meaning |
 |---|---|
-| `battery`, `battery_pin` | Battery monitoring, and the ADC pin if the board has no power chip |
+| `battery`, `battery_pin` | Battery monitoring, and the ADC pin if the board has no power chip. `battery` can also be changed [over MQTT](/getting-started/managing-your-sensor) with `system/power` |
 | `deep_sleep` | Sleep between readings |
 | `update_mode`, `update_own`, `update_url`, `update_key`, `push_password` | See [Firmware Updates](/getting-started/firmware-update) |
 | `telnet_on`, `telnet_pass`, `telnet_ip` | Remote serial monitor over your network. It starts only when `telnet_pass` is set; `telnet_ip` limits it to one computer |
