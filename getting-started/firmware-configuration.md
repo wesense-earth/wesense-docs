@@ -71,7 +71,7 @@ For a broker with a self-signed certificate, replace the CA in `src/ca_cert.h` a
 
 ### Owning your boards
 
-An owner key makes a board yours on a station that has owner logins turned on, `mqtt.wesense.earth` included. The board sends readings only as itself, takes commands only from you, and nobody else can take its place. There is no account and no personal details.
+An owner key makes a board yours on a station that has owner logins turned on, `mqtt.wesense.earth` included. The board sends readings only as itself, takes commands only from you, and nobody else can take its place. There is no account and no personal details. [Owner Logins](/architecture/owner-logins) explains how it works.
 
 In the [web flasher](https://wesense.earth/flasher/), connect the board and go to **Own this board**:
 
