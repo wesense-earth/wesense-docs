@@ -79,6 +79,9 @@ The same commands are available for `scd30` (replace `scd4x` with `scd30` in the
 | Command | Action | Payload |
 |---------|--------|---------|
 | `device/led/set` | Control status LED | `ON`, `OFF`, `BLINK_FAST`, `BLINK_SLOW` |
+| `device/display/on` | Turn the screen on | — |
+| `device/display/off` | Turn the screen off | — |
+| `device/display/status` | Check the screen | — |
 
 ### Location
 
@@ -95,7 +98,8 @@ This lets you move a sensor to a new location without reflashing the firmware.
 | Command | Action | Payload |
 |---------|--------|---------|
 | `system/restart` | Restart the device | — (3-second delay for safety) |
-| `system/power` | Set whether the sensor runs from a battery, then restart. Turns battery monitoring on or off | `battery` or `mains` |
+| `system/update` | Check for a firmware update now, if [updates](/getting-started/firmware-update) are turned on | Any |
+| `system/power` | Set whether the sensor runs from a battery. Turns battery monitoring on or off, without a restart | `battery` or `mains` |
 | `system/status` | Get firmware version, power source, uptime, memory, connectivity and LoRaWAN speed | — |
 | `system/syslog_enable` | Enable remote syslog | — |
 | `system/syslog_disable` | Disable remote syslog | — |

@@ -119,6 +119,17 @@ MQTT_USER=mqttuser
 MQTT_PASSWORD=               # Leave empty for anonymous (fine for LAN)
 ```
 
+### Receiving LoRaWAN through The Things Network
+
+LoRaWAN sensors reach your station through a webhook from The Things Network (TTN).
+
+1. Give the ingester a public HTTPS address, for example with a Cloudflare tunnel (see `docker-compose.override.yml.sample`) pointing at port 5000.
+2. In `.env`, set `TTN_WEBHOOK_ENABLED=true` and `TTN_WEBHOOK_SECRET` to a long random value (`openssl rand -hex 32`). The station will not start with the webhook enabled and no secret.
+3. In the TTN console, add a custom webhook to your application. Set the base URL to your address, the format to JSON, and enable *Uplink message* with path `/ttn/uplink` and *Join accept* with path `/ttn/join`.
+4. Turn on *Request authentication*: any username, and the value of `TTN_WEBHOOK_SECRET`, on its own, as the password.
+
+A refused request appears in the `ingester-wesense` log with the reason. See [LoRaWAN](/architecture/lorawan) for how readings travel.
+
 ### Data Directory
 
 ```bash
@@ -266,7 +277,7 @@ docker compose pull
 docker compose --profile guardian up -d
 ```
 
-This pulls the latest container images and restarts services. Data is preserved in the `DATA_DIR`.
+Run all three commands. `git pull` brings the compose file, configuration and database upgrades that match the new images, so pulling images alone can leave a station that does not work. Database upgrades are applied when ClickHouse starts, and the applied versions are recorded in the `wesense.schema_migrations` table. Data is preserved in the `DATA_DIR`.
 
 ## Common Issues
 
