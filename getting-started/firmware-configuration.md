@@ -79,14 +79,14 @@ LoRaWAN is off by default. Set `lorawan_off=0`, then:
 
 A higher spreading factor (SF) is slower and reaches further, and each packet holds less.
 
-**Automatic** (`lora_sf=0`) suits most places. The sensor starts at SF9, the network speeds it up when the signal is good, and it slows down when it stops hearing from the network. Slowing down takes about 8 hours for each step.
+**Automatic** (`lora_sf=0`) suits most places. The sensor starts at SF9, the network speeds it up when the signal is good, and it slows down, over several hours, when it stops hearing from the network. It joins the network at SF9 (SF10 in `AU915`), so a sensor too far away to join needs a fixed speed.
 
 **Fixed** (`lora_sf=7` to `12`) is your choice to make for your site: too fast and the gateway does not hear the sensor.
 
 | Region | Usable speeds |
 |---|---|
 | `US915` (North America) | SF7 to SF9 |
-| `AU915` (Australia, New Zealand) | SF7 to SF9; SF10 to SF12 only if your network allows transmissions longer than 0.4 seconds |
+| `AU915` (Australia, New Zealand) and `AS923` | SF7 to SF9; SF10 to SF12 only if your network allows transmissions longer than 0.4 seconds |
 | `EU868` and other regions | SF7 to SF12 |
 
 If a fixed speed cannot carry a reading, nothing is sent and the screen and serial log say so.
