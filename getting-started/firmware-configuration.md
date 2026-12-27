@@ -79,7 +79,7 @@ LoRaWAN is off by default. Set `lorawan_off=0`, then:
 
 A higher spreading factor (SF) is slower and reaches further, and each packet holds less.
 
-**Automatic** (`lora_sf=0`) suits most places. The sensor starts at SF9, the network speeds it up when the signal is good, and it slows down, over several hours, when it stops hearing from the network. It joins the network at SF9 (SF10 in `AU915`), so a sensor too far away to join needs a fixed speed.
+**Automatic** (`lora_sf=0`) suits most places. The sensor starts at SF9, the network speeds it up when the signal is good, and it slows down, over several hours, when it stops hearing from the network. To join the network it starts at SF9 and tries one step slower after each attempt that fails, then carries on at the speed that worked.
 
 **Fixed** (`lora_sf=7` to `12`) is your choice to make for your site: too fast and the gateway does not hear the sensor.
 
@@ -93,7 +93,7 @@ If a fixed speed cannot carry a reading, nothing is sent and the screen and seri
 
 Readings are split over several packets at slow speeds. Every packet carries the sensor's ID and the time the readings were taken, so a lost packet loses only its own readings. In Europe at SF12, the legal limit on airtime means a set goes out about every 9 minutes rather than every 5.
 
-A very long `node_info` or `node_info_url` is not sent at slow speeds. A name or note you clear on the sensor stays on the map for up to 3 days.
+A very long `node_info` or `node_info_url` is not sent at slow speeds. A name can be up to 24 characters; keep it to 18 or fewer so that it travels with the location at SF9. A name or note you clear on the sensor stays on the map for up to 3 days.
 
 The screen's LoRa page shows the speed in use, and the sensor's popup on the map shows the speed and signal strength your network reports.
 
