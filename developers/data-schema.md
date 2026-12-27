@@ -69,6 +69,7 @@ Primary analytical table. Canonical SQL lives in [`wesense-clickhouse-live/creat
 | `transport_type` | `LowCardinality(String)` | `mqtt`, `lora`, `webhook`, … |
 | `location_source` | `LowCardinality(String)` | How the lat/lon was established |
 | `firmware_version` | `Nullable(String)` | Reporting firmware version |
+| `lora_spreading_factor`, `lora_rssi`, `lora_snr` | `Nullable(UInt8)`, `Nullable(Int16)`, `Nullable(Float32)` | LoRaWAN speed, signal strength (dBm) and signal-to-noise ratio at the best gateway, from The Things Network. Empty otherwise; not signed |
 | `deployment_location`, `node_name` | `Nullable(String)` | Owner-set labels |
 | `node_info`, `node_info_url` | `Nullable(String)` | Optional owner metadata |
 | `signature` | `String` | Ed25519 signature (hex) — see [Data Integrity](../architecture/data-integrity.md) |

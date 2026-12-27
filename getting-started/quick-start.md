@@ -63,12 +63,20 @@ Register a free account on [The Things Network](https://www.thethingsnetwork.org
 2. Flash it, set `lorawan_off=0`, `lora_region`, `app_eui`, `dev_eui` and `app_key` (see [Firmware Configuration](/getting-started/firmware-configuration#lorawan))
 3. Data is relayed via TTN webhook to the WeSense ingester
 
-::: warning Range
-WeSense sends every uplink at spreading factor 7, the fastest rate with the shortest range, and does not slow down for a weak signal. A node needs a gateway close enough to receive SF7; beyond that, nothing arrives.
+::: info Range and speed
+A LoRaWAN sensor slows its radio down to reach a gateway that is further away, and splits its readings over as many packets as that needs. It does this by itself; you can also [fix the speed](/getting-started/firmware-configuration#lorawan-speed).
 :::
 
 ::: info TTN Free Account Limits
-The Things Stack Sandbox (free) allows 30 seconds of uplink airtime per day per node, and 10 downlink messages per day. WeSense reports every 5 minutes (288 uplinks a day), so a node with several sensors goes over this: six readings use roughly 45 seconds a day.
+The Things Stack Sandbox (free) allows 30 seconds of uplink airtime per day per node, and 10 downlink messages per day. WeSense sends a set of readings every 5 minutes, which is more than that. For six readings a day's airtime is roughly:
+
+| Speed | Airtime a day |
+|---|---|
+| SF7 | 47 seconds |
+| SF9 | 3.5 minutes |
+| SF12 | 25 minutes |
+
+A private network has no such allowance. Legal limits on transmitting apply everywhere, and the sensor keeps to them.
 :::
 
 ### Meshtastic (mesh network)
