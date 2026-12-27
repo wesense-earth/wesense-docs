@@ -39,9 +39,27 @@ This needs at least three sensors. With two, the median is the midpoint between 
 
 Voltage and battery level describe one board rather than the place it is in, so they are never combined: they appear against each sensor in the area panel. The battery percentage there is the live reading, and the line beside it covers the selected timeframe. A sensor that is reporting is shown with a mains plug and **PWR** when it sends no battery level, or sends a level over 100, which is how Meshtastic marks a node on external power or charging. A board that is not reporting shows `--` beside its battery history. Meshtastic battery level and voltage are stored for nodes that also send environmental readings.
 
-A reading is **live** while it is younger than its data source's reporting limit, for example 10 minutes for WeSense sensors and 61 minutes for Meshtastic. An offline sensor never mixes into a live figure. The dashboard's time range buttons change the graphs, not the live figures.
+A reading is **live** while it is younger than its data source's reporting limit, for example 10 minutes for WeSense sensors and 61 minutes for Meshtastic. An offline sensor never mixes into a live figure. The dashboard's time range buttons change the graphs and the sensor count on each area card, which counts the sensors that sent one of the card's readings in the selected timeframe. They do not change the live figures.
 
-The area panel's history graph draws each sensor separately. The sensor list under it holds the sensors on the graph, those with the selected reading type in the selected timeframe, in the same colours. Up to 24 hours it plots every reading; over 7 days each point is one sensor's 2-hour average, and over 30 days its 6-hour average, which keeps the graph quick on small hardware.
+The area panel's history graph draws each sensor separately. The sensor list under it holds the sensors on the graph, those with the selected reading type in the selected timeframe, in the same colours.
+
+The panels behind the headline figures and the Air Quality boxes list sensors and nearby peers the same way: those with the selected reading in the selected timeframe. The Air Quality panel's selector offers every reading your selected indoor, or outdoor, sensors have sent in that timeframe. Up to 24 hours it plots every reading; over 7 days each point is one sensor's 2-hour average, and over 30 days its 6-hour average, which keeps the graph quick on small hardware.
+
+## Peer Verification
+
+A single sensor cannot show that it is right. Several independent sensors close together can, so Respiro compares each sensor with the others in the same map cell: a hexagon of about 36 km² (H3 resolution 6).
+
+| Live sensors in the cell | Status |
+|---|---|
+| Fewer than 5 | Unverified |
+| 5 or 6 | Peer Verified |
+| 7 or more | Super Swarm |
+
+Only live sensors count, anyone's as well as yours, so the status reflects who is reporting now and does not follow the time range buttons. Temperature and humidity are compared between outdoor sensors only. Pressure is compared between indoor and outdoor sensors, as it is the same in both.
+
+In a verified cell, a reading further than 1.5 times the interquartile range outside the middle half of its peers is flagged as an outlier. It is flagged, never altered or discarded.
+
+To verify your area, add sensors near yours: your own, or a neighbour's.
 
 ## Known Data Quality Challenges
 
