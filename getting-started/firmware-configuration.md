@@ -83,7 +83,9 @@ The board gets a login made from the key, not the key itself, so a lost board do
 
 The first board login to connect claims the board. A board that is already on the map can be claimed only after the station's operator approves it: send them the ID the flasher shows. Until then the station refuses its login and it sends nothing. If you lose your key, the operator can release the claim so you can set the board up again.
 
-A claim lives on the station the board connects to. LoRaWAN uplinks do not use it.
+A board that already takes your commands over the network can be given its owner login without a cable, from the map's [My sensors](/getting-started/managing-your-sensor#my-sensors) page.
+
+A claim lives on the station the board connects to. It covers what a board sends over WiFi, and LoRaWAN uplinks that arrive through [its owner's webhook](/getting-started/managing-your-sensor#lorawan).
 
 ## LoRaWAN
 

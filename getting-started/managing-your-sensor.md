@@ -101,6 +101,7 @@ This lets you move a sensor to a new location without reflashing the firmware.
 | `system/update` | Check for a firmware update now, if [updates](/getting-started/firmware-update) are turned on | Any |
 | `system/power` | Set whether the sensor runs from a battery. Turns battery monitoring on or off, without a restart | `battery` or `mains` |
 | `system/status` | Get firmware version, power source, uptime, memory, connectivity and LoRaWAN speed | — |
+| `system/login` | Give a board its owner login. It tries the login and keeps it only if the broker accepts it | The board's owner user name and password, separated by a space. [My sensors](#my-sensors) fills this in |
 | `system/syslog_enable` | Enable remote syslog | — |
 | `system/syslog_disable` | Disable remote syslog | — |
 | `system/syslog_status` | Check syslog status | — |
@@ -124,6 +125,19 @@ Commands travel through the broker, so both the sensor and the sender need a log
 For a board you [own](/getting-started/firmware-configuration#owning-your-boards), log in as its owner to command it. The user name is `owner-` followed by the 16 characters that also appear after `own-` in the board's MQTT user, and the password is your owner key in lower case without the dashes or spaces. That login can send commands to your boards and read their replies, and nothing else.
 
 LoRaWAN sensors without WiFi take no commands; see [LoRaWAN](/architecture/lorawan#commands-and-updates).
+
+## My sensors
+
+A station's map has a **My sensors** page in its menu (`/my-sensors.html`), where the operator has turned it on. `map.wesense.earth` has it. Enter your owner key, or create one and save it somewhere safe: it cannot be recovered.
+
+- **Show my sensors** lists the boards your key owns that are online or have been, with their firmware version, and sends them commands.
+- **Add a sensor** gives your owner login to a board that already takes your commands over the network, without a USB cable. Enter the board's topic and the MQTT user and password you command it with now. A board already on the map needs the station operator's approval first.
+
+Your key, and that password, go to the map server for each request and are not stored there. If you would rather they did not, set the board up with the [web flasher](/getting-started/firmware-configuration#owning-your-boards) over USB and send commands with your own MQTT client.
+
+### LoRaWAN
+
+The page also shows a webhook user name and password made from your key. In your own [The Things Network](https://www.thethingsnetwork.org/) application, set them as the webhook's basic authentication to have the station take readings from your boards through it.
 
 ## Sending Commands
 
