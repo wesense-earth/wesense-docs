@@ -251,20 +251,51 @@ Each Parquet archive's manifest records `parquet_schema_version` (e.g., `"v1"`).
 
 ### Signing Payload Versioning
 
-Every reading carries `signing_payload_version` recording which canonical schema was used to build the signed bytes. The verifier uses this value to select the correct builder:
+Every reading carries `signing_payload_version`, which records the canonical schema used to build the signed bytes. A verifier uses it to pick the builder that reconstructs exactly what was signed.
 
-- Reading signed with `v1` → verifier calls `build_canonical_v1()` to reconstruct the exact bytes that were signed
-- Reading signed with `v2` → verifier calls `build_canonical_v2()`
+| Version | Signed fields | Builder |
+|---|---|---|
+| 1 | The base reading | `build_canonical_v1()` |
+| 2 | Version 1 plus `firmware_version` | `build_canonical_v2()` |
 
-**The v1 canonical schema is frozen.** `CANONICAL_FIELDS_V1` and `build_canonical_v1()` in `wesense-ingester-core` must never change — they produce byte-identical output forever so that signatures created today remain verifiable in 2225. A CI test enforces this (`tests/test_pipeline.py::test_canonical_fields_v1_is_frozen`).
+The builders live in `wesense_ingester/pipeline.py`. **A published version is frozen.** Its field list, types and defaults never change, so signatures stay verifiable for as long as the data exists. Readings of every version sit side by side in ClickHouse and in Parquet archives.
 
-**Adding canonical fields** (or changing their types/defaults) requires a new version:
+Two numbers control what a station does:
 
-1. Define `CANONICAL_FIELDS_V2` and `build_canonical_v2()` in `pipeline.py`
-2. Register it in `CANONICAL_BUILDERS`
-3. Bump `CURRENT_CANONICAL_VERSION = 2`
-4. New readings are signed with v2; old readings continue to verify against v1
-5. Both versions coexist in ClickHouse and in Parquet archives — `signing_payload_version` tells anyone looking which one to use
+| Constant | Meaning |
+|---|---|
+| `NEWEST_CANONICAL_VERSION` | The newest version the station can read. It follows from the registered builders. |
+| `CURRENT_CANONICAL_VERSION` | The version the station's ingesters sign new readings with. |
+
+Between stations, a reading travels as a `SignedReading`: the signed bytes, the signature and the public key. No version number travels beside them. The receiver identifies the version from the set of fields in the signed bytes, so **every version must have a different set of fields**. A set the receiver does not know is a newer version, and the reading is refused.
+
+In an archive, a row holds only what its own version signs. Later fields are empty on older rows. A day containing only version 1 readings is written with the version 1 columns, so every station produces the same bytes for it.
+
+### Adding a Signing Version
+
+A station refuses versions it cannot read, so reading support reaches every station before anything signs the new version.
+
+**Release 1: every station learns to read it**
+
+1. In `wesense-ingester-core`, add `CANONICAL_FIELDS_VN` and `build_canonical_vN()`, register the builder in `CANONICAL_BUILDERS`, and point `CANONICAL_FIELDS` at the new list. Leave `CURRENT_CANONICAL_VERSION` alone. Add tests for the new builder.
+2. For each new field, add a ClickHouse migration (in `wesense` and `wesense-clickhouse-live`), then add the field to the storage broker's reading model and columns, and to `BRIDGE_COLUMNS` in `wesense-live-transport`.
+3. In the storage broker's `archive/builder.py`, give the new version its own column set: days holding only older readings must export exactly as before, and older rows must leave the new fields empty.
+4. Deploy the database migration, storage broker and live transport to every station.
+
+**Release 2: ingesters start signing it**
+
+1. Raise `CURRENT_CANONICAL_VERSION` in `wesense-ingester-core`. Merging it rebuilds the ingester images.
+2. Update the ingesters.
+3. Check on a station that receives the readings over P2P, not only on the one that signed them:
+
+```sql
+SELECT received_via, signing_payload_version, count()
+FROM wesense.sensor_readings
+WHERE timestamp > now() - INTERVAL 5 MINUTE
+GROUP BY received_via, signing_payload_version
+```
+
+The new version should appear for `local` rows on the signing station and for `p2p` rows elsewhere.
 
 **Archive manifest** also records `current_signing_payload_version` — the version this archiver was writing when the archive was built. Useful context for consumers trying to understand a mixed batch.
 
@@ -287,7 +318,7 @@ Both paths produce the same Parquet row. This is what makes the "archive sync up
 
 Older versions understand newer versions' data — **no.** Older versions don't know what new fields mean or how they affect signing. Guessing is worse than refusing.
 
-Therefore: **a station REJECTS any reading whose `signing_payload_version` is newer than the station's `CURRENT_CANONICAL_VERSION`.** The reading is not written to ClickHouse, not archived, not displayed on the map. A warning is logged so operators know to upgrade.
+Therefore: **a station REJECTS any reading signed with a version newer than its `NEWEST_CANONICAL_VERSION`.** The reading is not written to ClickHouse, not archived, not displayed on the map. A warning is logged so operators know to upgrade.
 
 Conversely, newer versions DO understand older versions' data, because older canonical builders are frozen (`build_canonical_v1()` never changes). A v1.5 station handles v1 readings correctly forever.
 
@@ -319,23 +350,7 @@ Forward rejection sidesteps this entirely: if B can't produce the canonical byte
 
 ### Canonical Schema Versioning
 
-Every reading carries `signing_payload_version` recording which canonical schema was used to build the signed bytes. The verifier uses this value to select the correct builder:
-
-- Reading with `signing_payload_version = 1` → verifier calls `build_canonical_v1()` to reconstruct exactly what was signed
-- Reading with `signing_payload_version = 2` → verifier calls `build_canonical_v2()`
-
-**The v1 canonical schema is frozen.** `CANONICAL_FIELDS_V1` and `build_canonical_v1()` in `wesense-ingester-core` must never change — they produce byte-identical output forever so that signatures created today remain verifiable in 2225. A CI test enforces this (`tests/test_pipeline.py::test_canonical_fields_v1_is_frozen`).
-
-**Adding canonical fields** (or changing their types/defaults) requires a new version:
-
-1. Define `CANONICAL_FIELDS_V2` and `build_canonical_v2()` in `pipeline.py`
-2. Register it in `CANONICAL_BUILDERS`
-3. Bump `CURRENT_CANONICAL_VERSION = 2`
-4. New readings are signed with v2; old readings continue to verify against v1
-5. Both versions coexist in ClickHouse and in Parquet archives — `signing_payload_version` tells anyone looking which one to use
-6. Older stations on the network reject v2 readings until upgraded
-
-**Archive manifest** also records `current_signing_payload_version` — the version this archiver was writing when the archive was built. Useful context for consumers trying to understand a mixed batch.
+See [Signing Payload Versioning](#signing-payload-versioning) for the versions, how a station identifies them, and [how to add one](#adding-a-signing-version).
 
 ### Archive Schema Versioning
 
