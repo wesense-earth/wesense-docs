@@ -86,7 +86,7 @@ A higher spreading factor (SF) is slower and reaches further, and each packet ho
 | Region | Usable speeds |
 |---|---|
 | `US915` (North America) | SF7 to SF9 |
-| `AU915` (Australia, New Zealand) and `AS923` | SF7 to SF9; SF10 to SF12 only if your network allows transmissions longer than 0.4 seconds |
+| `AU915` (Australia, New Zealand) and `AS923` | SF7 to SF9; SF10 to SF12 only if your network allows transmissions longer than 0.4 seconds (The Things Network does not) |
 | `EU868` and other regions | SF7 to SF12 |
 
 If a fixed speed cannot carry a reading, nothing is sent and the screen and serial log say so.
