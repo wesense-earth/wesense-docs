@@ -40,7 +40,7 @@ The sensor reports on `<sensor topic>/status/command`. New firmware runs on tria
 | passed its trial | Nothing |
 | rolled back | Check WiFi and the broker were up, or find the fault over USB |
 | Updates are off | Set `update_mode` |
-| battery too low or unreadable | Charge it; the limit is 3.7 V |
+| battery too low | Charge it; the limit is 3.7 V. A sensor that no longer has a battery: send `mains` to [`system/power`](/getting-started/managing-your-sensor) |
 | Could not read the release list, Download failed | The message gives the connection error. Check the sensor's internet access, or your server |
 | signature is wrong | Check `update_key` matches the key you signed with |
 

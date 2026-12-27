@@ -95,7 +95,8 @@ This lets you move a sensor to a new location without reflashing the firmware.
 | Command | Action | Payload |
 |---------|--------|---------|
 | `system/restart` | Restart the device | — (3-second delay for safety) |
-| `system/status` | Get firmware version, uptime, memory, connectivity and LoRaWAN speed | — |
+| `system/power` | Set whether the sensor runs from a battery, then restart. Turns battery monitoring on or off | `battery` or `mains` |
+| `system/status` | Get firmware version, power source, uptime, memory, connectivity and LoRaWAN speed | — |
 | `system/syslog_enable` | Enable remote syslog | — |
 | `system/syslog_disable` | Disable remote syslog | — |
 | `system/syslog_status` | Check syslog status | — |
