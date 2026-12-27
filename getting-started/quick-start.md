@@ -49,7 +49,7 @@ Build a WeSense node using an ESP32 board and environmental sensors. It connects
 
 1. Choose your hardware — see [Recommended Sensors](/getting-started/recommended-sensors)
 2. Wire and flash — see [Build a WeSense Node](/getting-started/build-wesense-node)
-3. Configure WiFi and MQTT, power it on — data flows automatically
+3. Configure WiFi and power it on. The [web flasher](https://wesense.earth/flasher/) fills in the public login for `mqtt.wesense.earth`, and data flows automatically
 
 **Cost:** From ~$15 (basic temp/humidity) to ~$120 (full environmental suite)
 
@@ -61,7 +61,7 @@ Register a free account on [The Things Network](https://www.thethingsnetwork.org
 
 1. Build a WeSense node with a LoRa-capable board (e.g. T-Beam)
 2. Flash it, set `lorawan_off=0`, `lora_region`, `app_eui`, `dev_eui` and `app_key` (see [Firmware Configuration](/getting-started/firmware-configuration#lorawan))
-3. Data is relayed via TTN webhook to the WeSense ingester
+3. In your TTN application, add a webhook to the station that is to receive the readings, with that station's password. See [Receiving LoRaWAN through The Things Network](/station-operators/operate-a-station#receiving-lorawan-through-the-things-network)
 
 ::: info Range and speed
 A LoRaWAN sensor slows its radio down to reach a gateway that is further away, and splits its readings over as many packets as that needs. It does this by itself; you can also [fix the speed](/getting-started/firmware-configuration#lorawan-speed).

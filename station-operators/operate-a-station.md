@@ -114,6 +114,8 @@ PORT_ORBITDB_P2P=4002        # OrbitDB P2P discovery
 
 ### MQTT Authentication (optional)
 
+For a public hub, `MQTT_PUBLIC_SENSORS=true` also accepts the published login `public-sensor` / `wesense-public`, so that anyone's sensors can send you readings. It may publish to `wesense/v2/wifi/{country}/{subdivision}/{device}` and nothing else, and each connection is given its own client ID. It needs `MQTT_USER` and `MQTT_PASSWORD` to be set. Anyone using it can send readings under any device name.
+
 ```bash
 MQTT_USER=mqttuser
 MQTT_PASSWORD=               # Leave empty for anonymous (fine for LAN)

@@ -32,6 +32,12 @@ A higher spreading factor (SF) reaches further, takes longer on air and holds fe
 
 The speed, signal strength and signal-to-noise ratio that TTN reports for each uplink are stored with the reading and shown in the sensor's popup on the map.
 
+## Commands and updates
+
+A sensor takes no commands and no firmware updates over LoRaWAN. The Things Network can queue a small message for a device and deliver it after the device next transmits (10 a day on the free service), but the firmware does not act on these, and a firmware image is far too large to send this way. A board that also has WiFi takes commands and updates over WiFi; otherwise update it over USB.
+
+Running your own gateway does not change this: it carries the radio traffic, while the device belongs to whoever owns the application it is registered in.
+
 ## The webhook
 
 TTN delivers to `/ttn/uplink` on the ingester. The address is public, so every request must carry the station's password, sent as HTTP basic authentication; anything else is refused. To set it up, see [Receiving LoRaWAN through The Things Network](/station-operators/operate-a-station#receiving-lorawan-through-the-things-network).
