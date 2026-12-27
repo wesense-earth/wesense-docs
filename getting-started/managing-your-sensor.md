@@ -117,6 +117,12 @@ This lets you move a sensor to a new location without reflashing the firmware.
 | `system/testing_enable` | Suppress ALL data (testing mode) | — |
 | `system/testing_disable` | Resume normal publishing | — |
 
+## Who Can Send Commands
+
+Commands travel through the broker, so both the sensor and the sender need a login that allows them. A sensor using the [public login](/getting-started/firmware-configuration#public-login) receives no commands. A sensor on your own station, or with its own login, does.
+
+LoRaWAN sensors without WiFi take no commands; see [LoRaWAN](/architecture/lorawan#commands-and-updates).
+
 ## Sending Commands
 
 You can send commands using any MQTT client. Here's an example using `mosquitto_pub`:

@@ -50,7 +50,7 @@ A new board waits until the settings it needs are filled in: `country`, `subdivi
 | `mqtt_server` | `mqtt.wesense.earth` | Broker. Use your own station's address to send there |
 | `mqtt_port` | `8883` | 8883 encrypted, 1883 unencrypted |
 | `mqtt_tls` | `1` | Encrypts the connection, trusting Let's Encrypt (ISRG Root X1) certificates |
-| `mqtt_user`, `mqtt_password` | | Broker login |
+| `mqtt_user`, `mqtt_password` | | Broker login. For `mqtt.wesense.earth` use the [public login](#public-login), or your own |
 | `wifi_on`, `mqtt_on` | `1` | Turn either off |
 | `wifi_time_only` | `0` | Use WiFi only to set the clock |
 
@@ -64,6 +64,10 @@ For a broker with a self-signed certificate, replace the CA in `src/ca_cert.h` a
 | `gps_privacy` | Published accuracy: `2` about 100 m (default), `1` about 1 km, `0` exact |
 | `gps_time` | `1` takes the time from GPS |
 | `gmt_offset`, `dst_offset` | Local time offset in seconds. Stored data is always UTC |
+
+### Public login
+
+`mqtt.wesense.earth` accepts `public-sensor` with password `wesense-public` from anyone. It can send sensor readings and nothing else: it cannot read anything or send commands. A sensor using it does not receive [MQTT commands](/getting-started/managing-your-sensor), and can still [update itself](/getting-started/firmware-update) on its daily check.
 
 ## LoRaWAN
 
