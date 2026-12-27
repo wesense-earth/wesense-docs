@@ -38,7 +38,7 @@ The sensor reports on `<sensor topic>/status/command`. New firmware runs on tria
 |---|---|
 | Installing build … | Wait; the sensor restarts when the download finishes |
 | passed its trial | Nothing |
-| rolled back | Check WiFi and the broker were up, or find the fault over USB |
+| rolled back | The message says how long the new firmware ran, whether it reached MQTT, any sensor it did not find and what ended it: `crash`, `watchdog`, `brownout (power dipped)`, `restart by the firmware` (including the 10-minute limit) or `power cycle`. `system/status` repeats it until an update passes |
 | Updates are off | Set `update_mode` |
 | battery too low | Charge it; the limit is 3.7 V. A sensor that no longer has a battery: send `mains` to [`system/power`](/getting-started/managing-your-sensor) |
 | Could not read the release list, Download failed | The message gives the connection error. Check the sensor's internet access, or your server |
