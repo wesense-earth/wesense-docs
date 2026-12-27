@@ -121,6 +121,8 @@ This lets you move a sensor to a new location without reflashing the firmware.
 
 Commands travel through the broker, so both the sensor and the sender need a login that allows them. A sensor using the [public login](/getting-started/firmware-configuration#public-login) receives no commands. A sensor on your own station, or with its own login, does.
 
+For a board you [own](/getting-started/firmware-configuration#owning-your-boards), log in as its owner to command it. The user name is `owner-` followed by the 16 characters that also appear after `own-` in the board's MQTT user, and the password is your owner key in lower case without the dashes or spaces. That login can send commands to your boards and read their replies, and nothing else.
+
 LoRaWAN sensors without WiFi take no commands; see [LoRaWAN](/architecture/lorawan#commands-and-updates).
 
 ## Sending Commands

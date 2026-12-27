@@ -114,7 +114,15 @@ PORT_ORBITDB_P2P=4002        # OrbitDB P2P discovery
 
 ### MQTT Authentication (optional)
 
-For a public hub, `MQTT_PUBLIC_SENSORS=true` also accepts the published login `public-sensor` / `wesense-public`, so that anyone's sensors can send you readings. It may publish to `wesense/v2/wifi/{country}/{subdivision}/{device}` and nothing else, and each connection is given its own client ID. It needs `MQTT_USER` and `MQTT_PASSWORD` to be set. Anyone using it can send readings under any device name.
+For a public hub, `MQTT_PUBLIC_SENSORS=true` also accepts the published login `public-sensor` / `wesense-public`, so that anyone's sensors can send you readings. It may publish to `wesense/v2/wifi/{country}/{subdivision}/{device}` and nothing else, and each connection is given its own client ID. It needs `MQTT_USER` and `MQTT_PASSWORD` to be set. Anyone using it can send readings under the name of any board that has no owner.
+
+`MQTT_OWNER_LOGINS=true` lets people [own their boards](/getting-started/firmware-configuration#owning-your-boards). It needs the `guardian` profile, `MQTT_USER` and `MQTT_PASSWORD`. A board already in your database is claimed only after you approve it, using the ID its owner sends you:
+
+```bash
+docker compose exec claims python /app/claims.py approve <id>
+```
+
+`claims.py list` shows who owns what, and `claims.py release <id>` removes a claim. Claims are kept in `data/claims/`; include it in your backups. While the `claims` service is down, owner logins can do nothing and the public login is not held back from claimed boards.
 
 ```bash
 MQTT_USER=mqttuser
