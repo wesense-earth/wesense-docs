@@ -4,17 +4,17 @@ Topics are the routing mechanism for both sensor-to-ingester (MQTT) and ingester
 
 ## Sensor → Ingester (MQTT Topics)
 
-All sensors (WiFi and LoRaWAN) publish using the **v2 consolidated protobuf format**. This unified approach simplifies code and maximises bandwidth efficiency.
+All sensors send the **v2 consolidated protobuf format**. WiFi sensors publish it to MQTT on the topic below. LoRaWAN sensors send it over radio through [The Things Network](/architecture/lorawan), not over MQTT.
 
 **Topic Format:**
 
 ```
-wesense/v2/{country}/{subdivision}/{device_id}
+wesense/v2/wifi/{country}/{subdivision}/{device_id}
 ```
 
 **Components:**
 
-- `wesense/v2` - Protocol identifier and version
+- `wesense/v2/wifi` - Protocol identifier, version and transport
 - `{country}` - ISO 3166-1 alpha-2 country code, lowercase (e.g., `nz`, `au`, `us`, `gb`)
 - `{subdivision}` - ISO 3166-2 subdivision code, lowercase (e.g., `auk`, `qld`, `ca`, `sct`)
 - `{device_id}` - Unique device identifier: `{location}_{mac_address}` (e.g., `office_301274c0e8fc`)
@@ -42,10 +42,10 @@ Full reference: https://en.wikipedia.org/wiki/ISO_3166-2
 **Examples:**
 
 ```
-wesense/v2/nz/auk/office_301274c0e8fc
-wesense/v2/au/qld/brisbane_a1b2c3d4e5f6
-wesense/v2/us/ca/sf_downtown_x9y8z7w6
-wesense/v2/gb/sct/edinburgh_123456abcdef
+wesense/v2/wifi/nz/auk/office_301274c0e8fc
+wesense/v2/wifi/au/qld/brisbane_a1b2c3d4e5f6
+wesense/v2/wifi/us/ca/sf_downtown_x9y8z7w6
+wesense/v2/wifi/gb/sct/edinburgh_123456abcdef
 ```
 
 **Payload (v2 Protobuf):**

@@ -169,26 +169,34 @@ A local node can be as simple as a Meshtastic device with WiFi connectivity and 
 
 ## Step-by-Step Flow
 
-### Step 1: Sensor Publishes Reading
+### Step 1: Sensor Sends a Reading
 
 ```
-Sensor (ESP32 or LoRaWAN) publishes to MQTT:
-  Topic: wesense/v2/nz/auk/office_301274c0e8fc
+WiFi sensor publishes to MQTT:
+  Topic: wesense/v2/wifi/nz/auk/office_301274c0e8fc
   Payload: <binary protobuf - SensorReadingV2 with all measurements>
+
+LoRaWAN sensor sends over radio:
+  Sensor → gateway → The Things Network → HTTPS webhook to the ingester
+  Payload: the same SensorReadingV2, split over several packets when needed
 ```
 
-### Step 2: Decoder Converts to JSON
+See [LoRaWAN](/architecture/lorawan) for the radio path.
+
+### Step 2: The Ingester Decodes It
 
 ```
-Protobuf Decoder receives message:
-  → Decodes binary protobuf
-  → Publishes JSON to: wesense/decoded/nz/auk/office_301274c0e8fc
+Ingester receives the message:
+  → Decodes the protobuf, one reading per measurement
+  → Adds the stored position and name to LoRaWAN readings
+  → Looks up country and subdivision from the position
+  → Publishes JSON to: wesense/decoded/wesense/nz/auk/{device_id}
 ```
 
 ### Step 3: Ingester Signs and Distributes
 
 ```
-Ingester receives decoded reading:
+For each reading:
   → Signs with Ed25519 (signature of JSON payload)
   → POST signed reading to storage broker (POST /readings)
     Storage broker handles: ClickHouse write, dedup, geocoding (if needed)
