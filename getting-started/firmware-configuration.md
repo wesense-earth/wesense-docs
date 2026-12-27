@@ -69,6 +69,22 @@ For a broker with a self-signed certificate, replace the CA in `src/ca_cert.h` a
 
 `mqtt.wesense.earth` accepts `public-sensor` with password `wesense-public` from anyone. It can send sensor readings and nothing else: it cannot read anything or send commands. A sensor using it does not receive [MQTT commands](/getting-started/managing-your-sensor), and can still [update itself](/getting-started/firmware-update) on its daily check.
 
+### Owning your boards
+
+An owner key makes a board yours on a station that has owner logins turned on, `mqtt.wesense.earth` included. The board sends readings only as itself, takes commands only from you, and nobody else can take its place. There is no account and no personal details.
+
+In the [web flasher](https://wesense.earth/flasher/), connect the board and go to **Own this board**:
+
+1. Create an owner key, or paste the one you already have. One key covers all your boards.
+2. Write it down or save it to a file. It is not stored anywhere and cannot be recovered.
+3. Press **Use this key for this board**, then save the settings.
+
+The board gets a login made from the key, not the key itself, so a lost board does not give away your others.
+
+The first board login to connect claims the board. A board that is already on the map can be claimed only after the station's operator approves it: send them the ID the flasher shows. Until then the station refuses its login and it sends nothing. If you lose your key, the operator can release the claim so you can set the board up again.
+
+A claim lives on the station the board connects to. LoRaWAN uplinks do not use it.
+
 ## LoRaWAN
 
 LoRaWAN is off by default. Set `lorawan_off=0`, then:
