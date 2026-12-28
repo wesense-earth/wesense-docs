@@ -153,7 +153,7 @@ All service-to-service connections support TLS encryption, controlled by a singl
 
 **Opt-in TLS (activated via environment variables):**
 
-- **MQTT (EMQX):** Native MQTTS on port 8883 and WSS on port 8084. Sensors, ingesters, and Respiro connect via TLS when enabled.
+- **MQTT (EMQX):** Native MQTTS on port 8883 and WSS on port 8084, for sensors and other clients outside the station. The station's own services reach the broker on port 1883 over Docker's private network. See [MQTT Ports and Encryption](./mqtt-connections).
 - **HTTP services (Storage broker, archive replicator, ClickHouse, OrbitDB HTTP API, Zenoh API, Respiro):** Each service accepts TLS certificate and key paths via environment variables. Uvicorn (Python), axum/rustls (Rust), and Node.js all have native TLS support.
 - **Zenoh (live data transport):** Native TLS support for router and peer connections.
 

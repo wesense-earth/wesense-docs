@@ -62,12 +62,12 @@ A simple, community-run web server that acts as a bridge for resource-constraine
 {
   "ingesters": [
     {
-      "endpoint": "mqtt://nz1.wesense.io:1883",
+      "endpoint": "mqtts://nz1.wesense.io:8883",
       "region": "nz",
       "sensor_count": 1250
     },
     {
-      "endpoint": "mqtt://nz2.wesense.io:1883",
+      "endpoint": "mqtts://nz2.wesense.io:8883",
       "region": "nz",
       "sensor_count": 890
     }
@@ -87,7 +87,7 @@ The MQTT Hub is the unified entry point for sensor data into the WeSense network
 
 **Functions:**
 
-1. **MQTT Broker** - Sensors connect via `mqtt.wesense.earth:1883` (or local broker)
+1. **MQTT Broker** - Sensors connect to `mqtt.wesense.earth:8883`, encrypted (or to a local broker; see [MQTT Ports and Encryption](./mqtt-connections))
 2. **Authentication** - Salted SHA-256 password hashing, per-device credentials via bootstrap CSV
 3. **Routing** - Forwards raw data to appropriate ingester(s) via topic subscriptions
 4. **Meshtastic Multiplexing** - Bridges forward packets to external Meshtastic services automatically

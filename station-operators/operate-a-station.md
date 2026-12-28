@@ -104,8 +104,8 @@ ANNOUNCE_ADDRESS=203.0.113.1
 ### Ports
 
 ```bash
-PORT_MQTT=1883               # MQTT (plain)
-PORT_MQTT_TLS=8883           # MQTTS (encrypted)
+PORT_MQTT=1883               # insecure MQTT, unencrypted: your own network only
+PORT_MQTT_TLS=8883           # secure MQTT, encrypted: the one to forward for outside sensors
 PORT_RESPIRO=3001            # Respiro web dashboard
 PORT_ZENOH=7447              # Zenoh P2P live data
 PORT_IROH_QUIC=4401          # Iroh archive replication
@@ -216,6 +216,7 @@ sudo ufw allow 22/tcp       # SSH
 sudo ufw allow 4002/tcp     # OrbitDB (P2P discovery)
 sudo ufw allow 4401/udp     # Iroh (archive replication)
 sudo ufw allow 7447/tcp     # Zenoh (live P2P)
+sudo ufw allow 8883/tcp     # Secure MQTT (only if sensors connect from outside)
 sudo ufw allow 3001/tcp     # Respiro (optional, if you want remote access)
 sudo ufw enable
 ```
@@ -226,10 +227,13 @@ Port-forward these from your router to your station's LAN IP:
 - 4002/TCP — OrbitDB
 - 4401/UDP — Iroh
 - 7447/TCP — Zenoh
+- 8883/TCP — secure MQTT, only if sensors outside your network send to this station
+
+Do not forward 1883 (unencrypted MQTT) or 18083 (the broker's admin page). See [MQTT Ports and Encryption](/architecture/mqtt-connections).
 
 ## TLS / Encrypted MQTT
 
-For internet-facing stations, enable TLS so sensor data is encrypted in transit.
+For internet-facing stations, enable TLS so sensor data is encrypted in transit. [MQTT Ports and Encryption](/architecture/mqtt-connections) shows how the connection and the certificate work.
 
 ### Let's Encrypt (recommended for public-facing)
 
@@ -244,7 +248,7 @@ CLOUDFLARE_API_TOKEN=<your-cloudflare-token>
 CERTBOT_EMAIL=you@example.com
 ```
 
-Certificates are renewed automatically. ESP32 sensors include the ISRG Root X1 CA certificate, so they verify Let's Encrypt certificates without any additional configuration.
+The `certbot` container renews the certificate. ESP32 sensors include the ISRG Root X1 CA certificate, so they verify Let's Encrypt certificates without any additional configuration.
 
 ### Self-Signed (LAN only)
 
