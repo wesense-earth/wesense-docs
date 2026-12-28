@@ -36,6 +36,8 @@ sequenceDiagram
 
 [My sensors](/getting-started/managing-your-sensor#my-sensors) signs each command in your browser and hands the station only the command and its signature.
 
+If you ask it to remember a key, the browser stores it in a form that can sign commands but cannot be read back or copied. Anyone using that browser, and any script served from the same site as the page, can command your boards with it until you press **Forget**.
+
 The board obeys a command only if:
 
 - the signature was made with its owner's key,

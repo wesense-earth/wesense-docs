@@ -8,7 +8,7 @@ Once your sensor is deployed, you can manage it remotely: calibrate sensors, che
 
 [Give your board an owner key](/getting-started/firmware-configuration#owning-your-boards), then send commands from [My sensors](#my-sensors). A command is a name, such as `sensor/scd4x/calibrate`, and sometimes a value, such as `400`. The tables below list them.
 
-The board replies with a status (`SUCCESS`, `ERROR`, or `INFO`), a message and a timestamp, on `{deviceTopicPrefix}/status/command`.
+The board replies to every command it accepts, and says why it refused one signed by its owner, with a status (`SUCCESS`, `ERROR`, or `INFO`), a message and a timestamp, on `{deviceTopicPrefix}/status/command`.
 
 ## Sensor Commands
 
@@ -109,11 +109,14 @@ This lets you move a sensor to a new location without reflashing the firmware.
 
 **My sensors** is a page published with the [web flasher](https://wesense.earth/flasher/my-sensors.html). A station's map links to it from its dashboard.
 
-1. Check that **Station** is the map of the station your boards report to.
-2. Enter your owner key and press **Show my sensors**.
-3. Press a button on a board, or open **Other command** and type a command and value from the tables above.
+1. Add your owner key. Tick **Remember this key on this computer** to have it ready next time, and give each key a name if you have more than one. All the boards of all your keys appear in one list.
+2. Tick the boards you want. Each shows its type, the end of its MAC address, its firmware version and when it was last heard from.
+3. Choose what you want to do (check on it, restart, calibrate, set the location and so on), then press **Send** beside a command. Commands for a sensor appear only if a ticked board has that sensor, and go only to those boards.
+4. Read each board's answer under its name. A board whose clock is wrong, or that has already obeyed the command, says why it refused. No answer means the board is asleep or offline, or your key is not the one on it.
 
-Your key stays in the browser: it signs each command there. [Owner Keys](/architecture/owner-keys) explains how, and what that protects against. The page and the station's map must both be served over HTTPS.
+**Advanced** holds calibration housekeeping and a box for typing any command from the tables above.
+
+If the boards report to another station than the one shown under **Station**, change it there.
 
 A board that runs from a battery and sleeps between readings receives commands only while it is awake. LoRaWAN sensors without WiFi take no commands; see [LoRaWAN](/architecture/lorawan#commands-and-updates).
 
