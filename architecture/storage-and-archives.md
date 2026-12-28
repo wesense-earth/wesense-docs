@@ -223,7 +223,64 @@ The archive tree is maintained by the storage broker and served over HTTP. Each 
 
 **Offline verification:** A researcher downloading an archive can verify every reading using only the bundled `trust_snapshot.json` — no network access or live infrastructure needed. For stronger guarantees, check `wesense.attestations` in OrbitDB to see how many independent archivers verified the same data (same `readings_hash` = consensus).
 
-**Days that cannot be verified:** if a region-day has signed readings and none of them verify, no archive is written for it. The storage broker records the day in `data/archives/unverifiable.json` with a fingerprint of its signed rows, and does not rebuild it on later cycles. It tries again when the fingerprint changes (rows repaired or new ones arrive) or when verification itself changes (a new canonical signing version). Until this was added, such days were re-read on every cycle, which on one station with about 10,000 of them used a CPU core continuously. Known causes in data from before late November 2026: the broker dropped two signed fields (repairable with `scripts/repair_signed_fields.py`), and the old deployment classifier rewrote `deployment_type` in place on stored rows.
+## Keeping Archives Complete
+
+Every station builds its own archive files from the readings it holds. Two stations covering the same area can hold slightly different readings for a day: one was restarted, or a government source delivered late. They close that gap by exchanging **signed readings**, and each builds the file itself. Files are never merged by copying them.
+
+**The rule:** a `readings.parquet` is only ever replaced by one that holds all of its rows and more. A row is one signed copy of a reading, identified by its signature.
+
+### How a file is built
+
+A file for one region-day is:
+
+1. every row it already holds, plus
+2. every verified reading in ClickHouse that it lacks, plus
+3. every verified row from a peer that it lacks.
+
+Rows are written in a fixed order (reading ID, then signature), so stations holding the same rows write the same bytes and the same BLAKE3 hash. If there is nothing to add, nothing is written. A row that leaves the database, through the 3-year TTL or any other change, stays in the file.
+
+### Late readings
+
+The archive scheduler looks at every region-day with signed readings and keeps a fingerprint of each day's rows in `data/archives/built.json`. A day is brought up to date whenever its fingerprint differs, newest days first, however old the day is. Today is left until it is over.
+
+### Exchanging readings with peers
+
+```mermaid
+sequenceDiagram
+    participant BA as Broker A
+    participant RA as Replicator A
+    participant RB as Replicator B
+    participant BB as Broker B
+    RB->>RA: announcement or index: nz/auk/.../readings.parquet has hash X
+    Note over RA: A holds that path with another hash
+    BA->>RA: GET /differing (every 15 minutes)
+    BA->>RA: POST /delta/{path}?peer=B with hashes of A's rows
+    RA->>RB: QUIC, protocol wesense/delta/1
+    RB->>BB: POST /archive/delta/{path}
+    BB-->>RA: the rows A lacks, as Parquet
+    RA-->>BA: the same rows
+    Note over BA: verify, merge, write, announce
+```
+
+- The hash sent for each row is the SHA-256 of its signature, 32 bytes.
+- A file the station does not hold at all is downloaded whole.
+- Each station only takes rows. The peer takes what it lacks on its own cycle.
+- A given pair of file versions is asked about once, so a peer that is merely behind costs one request.
+- Rows from a peer are accepted only if the signature verifies against the row's own public key and the row belongs to that region and day.
+- Received rows go into the archive file, not into ClickHouse.
+
+With many stations there is still one file per region-day: stations that hold the same rows hold the same bytes. Each reading a station lacks reaches it once.
+
+### Limits
+
+- `manifest.json` and `trust_snapshot.json` describe the file as written by the station that holds them. They differ between stations.
+- A station leaves a file unchanged if it has columns that station does not know (written by a newer version), or lacks signed columns (an earlier file format).
+- Verification shows that a row is what its key signed. It does not show that the key should be trusted, the same as for live readings.
+- The hashes for one region-day are sent as a single list: 32 bytes per row held.
+
+### Days that cannot be verified
+
+If a region-day has signed readings and none of them verify, no archive is written from them. The storage broker records the day in `data/archives/unverifiable.json` with the same fingerprint, and tries again when the rows change (repaired or new ones arrive) or when verification itself changes (a new canonical signing version). One known cause is rows that are missing signed fields, repairable with `scripts/repair_signed_fields.py`.
 
 ## Deduplication
 
@@ -314,7 +371,9 @@ When the storage broker archives a new batch of readings:
 
 7. If in scope and missing: download the blob from the announcing peer via iroh-blobs Downloader (QUIC, verified streaming, resumable)
 
-8. Update local path-index
+8. Tag the blob (untagged blobs are garbage collected) and update the local path-index
+
+9. If the path is a `readings.parquet` already held with a different hash: note the difference for the storage broker (see [Keeping Archives Complete](#keeping-archives-complete))
 
 This handles the steady-state case — all online peers get new archives within seconds of creation. The gossip message is ~200 bytes. The actual blob transfer uses iroh's efficient QUIC streaming protocol.
 
@@ -338,7 +397,7 @@ Flow:
 4. The existing peer responds with a single gossip message: `{ type: "catchup_index", node_id: "...", hash: "<BLAKE3 of path_index.json>", size: 5000000 }`
 5. The new node downloads the index blob via iroh-blobs Downloader (single QUIC transfer, ~5MB for 80K entries, verified streaming, resumable)
 6. The new node parses the peer's index, diffs against its own local index
-7. For each missing archive (matching store scope): download the blob via Downloader from the peer
+7. For each missing archive (matching store scope): download the blob via Downloader from the peer. A `readings.parquet` held with a different hash is noted, as above
 
 This uses iroh the way it was designed:
 
@@ -347,22 +406,11 @@ This uses iroh the way it was designed:
 - **The diff is local** — no network traffic for archives already held
 - **Downloads are parallel** — the Downloader can fetch multiple blobs concurrently
 
-**Status:** Implemented (2026-04-01). Index-as-a-blob exchange with `send().await` backpressure. Catch-up runs on `NeighborUp` AND every 15 minutes periodically. Single-threaded replicator currently processes ~12,800 archives/hour (~307K/day).
+Catch-up runs on `NeighborUp` and every 15 minutes. `send().await` provides backpressure. The replicator downloads one blob at a time.
 
-> **RESOLVED (2026-04-12): Iroh blob store garbage collection**
-> 
-> The index-as-a-blob catch-up mechanism was creating a new ~12 MB blob (the serialised path index) on every sync exchange. With `named_tag`, the tag reassigns to the new blob each time, but without garbage collection enabled on the FsStore, old untagged blobs accumulated indefinitely. Over months of operation, this resulted in ~26,000 orphaned index copies consuming 41+ GB per node — while actual archive data was only ~1 GB.
-> 
-> **Fix:** Enabled iroh's built-in garbage collection via `FsStore::load_with_opts` with `GcConfig { interval: 600s }`. GC runs every 10 minutes, identifies blobs not referenced by any tag (mark phase), and deletes them in batches (sweep phase). After deployment, storage dropped from 43 GB to 324 MB — a 99% reduction.
-> 
-> **Storage profile (with GC, 98K archives, scope `*/*`):**
-> 
-> - Actual Parquet archive data: ~1 GB (ZSTD-compressed internally)
-> - Iroh metadata + active sync blobs: ~300 MB
-> - ClickHouse sensor readings: ~370 MB (columnar compression)
-> - ClickHouse system logs (with 3-day TTL): ~20 MB
-> 
-> The iroh FsStore uses a SQLite database (`blobs.db`) internally for blob metadata indexing. This is an implementation detail — operators don't interact with it directly.
+The path-index is written to disk every few seconds when it has changed, and on shutdown. When the replicator starts, it drops index entries whose data it does not hold, so that they are replicated again.
+
+**Garbage collection:** every 10 minutes the blob store deletes blobs that no tag refers to. Every indexed path has a tag; superseded file versions and old index blobs lose theirs and are removed.
 
 **Why this scales to 10M+ nodes:**
 
@@ -395,6 +443,7 @@ At 10M nodes with 1M archives each:
 | Peer disconnects mid-download      | Downloader transfer interrupted          | iroh resumes at 1KiB granularity on reconnect                                         |
 | Gossip message lost (network blip) | Node doesn't know about one archive      | Catches up on next peer reconnect via index diff                                      |
 | Two archivers create same archive  | Same BLAKE3 hash (deterministic Parquet) | Second copy is a no-op — already in local store                                       |
+| Two archivers hold different rows  | Same path, different hash                | Each fetches the rows it lacks and rebuilds; both arrive at the same hash             |
 
 **Future: Increasing catch-up throughput**
 
@@ -422,12 +471,6 @@ Improvements in priority order:
 6. **Range-based blob batching** — Instead of downloading each archive file individually (readings.parquet, manifest.json, trust_snapshot.json = 3 downloads per archive day), batch all files for a date range into a single transfer. iroh supports collections (groups of blobs transferred as one unit).
 
 None of these require architectural changes — the index-as-a-blob + backpressure design supports all of them as incremental improvements.
-
-**What this replaces:**
-
-1. OrbitDB attestations (removed — grew unbounded, caused sync timeouts and OOM)
-2. HTTP reconciliation (removed — required exposed port, polled every 15 minutes)
-3. Gossip re-announce flood (removed — overwhelmed gossip buffer at scale)
 
 ## Storage Broker Architecture
 
@@ -479,10 +522,10 @@ flowchart TB
     end
 
     subgraph archive["Archive Path — runs every 4 hours"]
-        SCHED["Archive Scheduler\ngap detection"]
+        SCHED["Archive Scheduler\ndays whose rows changed"]
         QUERY["Query ClickHouse\nsigned readings per\ncountry/subdivision/day"]
         VERIFY["Verify Ed25519\nsignatures"]
-        PARQUET["Build deterministic\nParquet + manifest\n+ trust snapshot\nZSTD compression\nsorted by reading_id"]
+        PARQUET["Build deterministic\nParquet + manifest\n+ trust snapshot\nZSTD compression\nsorted by reading_id, signature"]
         IROH["Archive Replicator\nBLAKE3 blob store"]
         GOSSIP["Gossip announce\narchive_available"]
     end
@@ -495,7 +538,7 @@ flowchart TB
     end
 
     subgraph consume["Consumer Access"]
-        RECONCILE["Reconciliation\nquery peer /path-index\nevery 15 min"]
+        RECONCILE["Exchange readings\nfor files a peer holds\nin another version"]
         HTTP_SERVE["HTTP GET\n/blobs/nz/wgn/2026/03/01/\nreadings.parquet"]
         CONSUMER["ClickHouse url\nDuckDB / Pandas\noffline verification"]
     end
@@ -507,7 +550,7 @@ flowchart TB
     MQTT --> ZB
     ZB --> ZENOH
 
-    SCHED -->|"Every 4h\nfind unarchived dates"| QUERY
+    SCHED -->|"Every 4h"| QUERY
     QUERY --> VERIFY
     VERIFY --> PARQUET
     PARQUET -->|"PUT /blobs/path"| IROH
@@ -518,24 +561,10 @@ flowchart TB
     SCOPE -->|"In scope"| DOWNLOAD
     DOWNLOAD --> REMOTE_STORE
 
-    RECONCILE -->|"Catch-up for\nmissed gossip"| REMOTE_STORE
+    RECONCILE -->|"Every 15 min"| REMOTE_STORE
     REMOTE_STORE --> HTTP_SERVE
     HTTP_SERVE --> CONSUMER
 ```
-
-**Current status (2026-03-31):**
-
-| Component                    | Status                           | Notes                                                               |
-| ---------------------------- | -------------------------------- | ------------------------------------------------------------------- |
-| Live ingestion to ClickHouse | Working                          | All ingesters via storage broker                                    |
-| Archive scheduler (4h cycle) | Working                          | Gap detection, deterministic Parquet, ZSTD                          |
-| Signature verification       | Working                          | Ed25519, trust snapshot bundled                                     |
-| Iroh blob storage            | Working                          | BLAKE3 content-addressing, path index                               |
-| Gossip announcements         | Working                          | Real-time archive_available broadcasts                              |
-| P2P blob replication         | Not tested since OrbitDB changes | Reconciliation rewritten to use peer path-index, needs verification |
-| ClickHouse url() integration | Not built                        | Would allow querying archived Parquet directly from ClickHouse      |
-| Summarisation                | Not built                        | Raw data only. Planned as community decision on rollup granularity  |
-| Parquet optimisation         | Not built                        | Binary signatures, dictionary encoding, sidecar separation planned  |
 
 **Deduplication across the archive pipeline:**
 
@@ -543,9 +572,9 @@ Dedup happens at three levels:
 
 1. **ClickHouse** — `ReplacingMergeTree(timestamp)` with `FINAL` in archive queries. Same reading from multiple ingesters (via P2P) produces the same `reading_id` (SHA-256 of device_id + timestamp + reading_type + value). Only one row survives.
 
-2. **Parquet determinism** — archive sorted by `reading_id`, ZSTD compressed, no dictionary encoding. Same input data always produces the same Parquet bytes. Two archivers independently processing the same day/region produce byte-identical files.
+2. **Parquet determinism** — archive sorted by `reading_id` then signature, ZSTD compressed, no dictionary encoding. The same rows always produce the same Parquet bytes, so stations holding the same rows hold byte-identical files.
 
-3. **BLAKE3 content-addressing** — identical Parquet files produce the same BLAKE3 hash. Iroh stores one blob per hash. If a second archiver uploads the same content, it's the same blob. During replication, the path-index check (`exists in local index?`) skips already-held archives.
+3. **BLAKE3 content-addressing** — identical Parquet files produce the same BLAKE3 hash, and iroh stores one blob per hash. Files that differ are reconciled row by row, not copied (see [Keeping Archives Complete](#keeping-archives-complete)).
 
 **Scale considerations:**
 

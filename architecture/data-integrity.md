@@ -138,7 +138,7 @@ Archive (both stations):
 
 1. **Signature preservation:** Ed25519 signatures are stored in ClickHouse alongside every reading (`signature`, `ingester_id`, `key_version` columns) and carried through to Parquet archives. This is the primary defence against bad data injection — every reading can be traced back to the ingester that signed it.
 2. **Self-contained archives:** Each archive bundles a trust snapshot (public keys) and signed manifest, enabling offline verification without live infrastructure. A researcher can download an archive and verify every reading's signature using only the bundled trust data.
-3. **Content-addressing (BLAKE3):** Archives stored in the archive replicator are content-addressed. Identical data always produces the same hash. This provides immutability — once archived, data cannot be modified without changing the hash. If a second archiver independently processes the same readings and produces the same BLAKE3 hash, the data is verified by definition. No separate consensus protocol is needed.
+3. **Content-addressing (BLAKE3):** Archives stored in the archive replicator are content-addressed. Identical data always produces the same hash. A file cannot be modified without changing its hash. A station replaces a file only with one holding all of its rows and more ([Keeping Archives Complete](./storage-and-archives#keeping-archives-complete)). Stations holding the same rows produce the same hash, so no consensus protocol is needed.
 4. **Deterministic content hash:** `readings_hash` = SHA-256 of sorted reading IDs. Because reading IDs are content-based hashes, independent archivers processing the same data produce the same `readings_hash`. This enables implicit verification in the rare case where multiple archivers process overlapping data.
 5. **Trust model:** In practice, most data paths have a single ingester and a single archiver. The signing chain (ingester signs reading → signature stored in ClickHouse → signature in Parquet → trust snapshot in archive) provides end-to-end verifiability for the common case. Multi-archiver verification is a bonus when it happens (e.g. overlapping regional archivers), not a requirement.
 
@@ -247,7 +247,7 @@ Once all pieces are in place, `docker compose pull && docker compose restart` on
 
 ### Archive Schema Versioning
 
-Each Parquet archive's manifest records `parquet_schema_version` (e.g., `"v1"`). Schema-aware consumers check the version before importing. Archives are append-only — old archives with old schemas coexist with new archives indefinitely. Adding a new column doesn't invalidate old archives; they just lack that column, which consumers handle by filling with defaults. **Archives are never rebuilt to backfill a new column** — that doesn't scale to millions of nodes.
+Each Parquet archive's manifest records `parquet_schema_version` (e.g., `"v1"`). Schema-aware consumers check the version before importing. Archives only gain rows — old archives with old schemas coexist with new archives indefinitely. Adding a new column doesn't invalidate old archives; they just lack that column, which consumers handle by filling with defaults. **Archives are never rewritten just to backfill a new column** — that doesn't scale to millions of nodes.
 
 ### Signing Payload Versioning
 
@@ -305,14 +305,14 @@ Stations across the P2P network will inevitably run different software versions.
 
 ### The Core Guarantee
 
-**Every station that accepts a given reading produces a byte-identical archive row for it.** Same canonical bytes, same signature, same Parquet row, same BLAKE3 hash. Iroh gossip then deduplicates across the network — the same reading becomes the same blob everywhere, no matter how many stations received it.
+**Every station that accepts a given reading produces a byte-identical archive row for it.** Same canonical bytes, same signature, same Parquet row, same BLAKE3 hash. Stations holding the same readings for a region-day therefore hold the same file, and stations that do not [exchange the missing rows](./storage-and-archives#keeping-archives-complete) until they do.
 
 This must hold across the two paths a reading can take into any station's archive:
 
 1. **Local ingestion** — station ingests from a sensor, writes to its own ClickHouse, archives.
 2. **Live P2P ingestion** — station receives via Zenoh from another station's live transport, writes to its own ClickHouse, archives.
 
-Both paths produce the same Parquet row. This is what makes the "archive sync up" work: if station A goes offline, station B already has the same readings in its ClickHouse (received via live P2P), and B's archive of those readings is identical to A's. When A comes back, iroh gossip detects the BLAKE3 hashes match and dedup is automatic.
+Both paths produce the same Parquet row. If station A goes offline, station B still receives readings over live P2P and archives them. When A comes back, it fetches from B the rows it missed.
 
 ### How Version Skew Is Handled: Forward Rejection
 
@@ -333,12 +333,12 @@ Consider three stations:
 What happens:
 
 - A writes to its ClickHouse, archives to its iroh blob store
-- C is at the same version as A. C writes to its ClickHouse. C archives identically. C's blob has the same BLAKE3 hash as A's blob. Iroh gossip deduplicates.
+- C is at the same version as A. C writes to its ClickHouse. C archives identically. C's blob has the same BLAKE3 hash as A's blob.
 - B is older. B sees `signing_payload_version = 2 > 1`. **B rejects the reading.** B doesn't write to ClickHouse, doesn't archive, doesn't produce a divergent blob.
 
 When B eventually upgrades to v1.5:
 - B starts accepting v2 readings from that moment forward
-- B cannot retroactively process the v2 readings it rejected — but it doesn't need to, because A's and C's archives already contain them, and iroh gossip replicates those blobs to B's blob store
+- B's ClickHouse lacks the v2 readings it rejected, but A's and C's archive files hold them, and B's archive fetches those rows
 
 The network stays whole. Every reading is archived. Every archive is identical across the stations that accept it. No divergent blobs for the same reading.
 
@@ -354,11 +354,11 @@ See [Signing Payload Versioning](#signing-payload-versioning) for the versions, 
 
 ### Archive Schema Versioning
 
-Each Parquet archive's manifest records `parquet_schema_version` (e.g., `"v1"`). Schema-aware consumers check the version before importing. Archives are append-only — old archives with old schemas coexist with new archives indefinitely. Adding a new column doesn't invalidate old archives; they just lack that column, which consumers handle by filling with defaults.
+Each Parquet archive's manifest records `parquet_schema_version` (e.g., `"v1"`). Schema-aware consumers check the version before importing. Archives only gain rows — old archives with old schemas coexist with new archives indefinitely. Adding a new column doesn't invalidate old archives; they just lack that column, which consumers handle by filling with defaults.
 
-**Archives are never rebuilt to backfill a new column.** At scale this doesn't work. Instead:
+**Archives are never rewritten just to backfill a new column.** At scale this doesn't work. Instead:
 
-- Old archives stay exactly as they were
+- Old archives stay as they were; if one gains rows, its earlier rows have the new column empty
 - New archives (built after the column was added) include the new column
 - Consumers querying across both get the new column filled with defaults for old archives, and actual values for new archives
 
