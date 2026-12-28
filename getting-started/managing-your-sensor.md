@@ -112,13 +112,13 @@ This lets you move a sensor to a new location without reflashing the firmware.
 1. Add your owner key. Tick **Remember this key on this computer** to have it ready next time, and give each key a name if you have more than one. All the boards of all your keys appear in one list.
 2. Tick the boards you want. Each shows its type, the end of its MAC address, its firmware version and when it was last heard from.
 3. Choose what you want to do (check on it, restart, calibrate, set the location and so on), then press **Send** beside a command. Commands for a sensor appear only if a ticked board has that sensor, and go only to those boards.
-4. Read each board's answer under its name. A board whose clock is wrong, or that has already obeyed the command, says why it refused. No answer means the board is asleep or offline, or your key is not the one on it.
+4. Read each board's answer under its name, in a timed log. A board whose clock is wrong, or that has already obeyed the command, says why it refused. No answer means the board is asleep or offline, or your key is not the one on it.
 
 **Advanced** holds calibration housekeeping and a box for typing any command from the tables above.
 
 If the boards report to another station than the one shown under **Station**, change it there.
 
-A board that runs from a battery and sleeps between readings receives commands only while it is awake. LoRaWAN sensors without WiFi take no commands; see [LoRaWAN](/architecture/lorawan#commands-and-updates).
+A board that sleeps between readings (`deep_sleep=1`, over WiFi) gets a command when it next wakes, within about 5 minutes; My sensors says when to look again. On the [public login](/getting-started/firmware-configuration#public-login) it takes commands only while awake, which includes 10 minutes after a reset. See [Owner keys](/architecture/owner-keys#sleeping-boards). LoRaWAN sensors without WiFi take no commands; see [LoRaWAN](/architecture/lorawan#commands-and-updates).
 
 ## CO2 Calibration Tips
 

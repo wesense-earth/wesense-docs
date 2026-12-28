@@ -26,12 +26,14 @@ sequenceDiagram
     participant B as Your board
     Y->>Y: sign the command with your owner key
     Y->>S: command and signature
+    M->>S: the board's owner note
+    S->>S: check the signature against the note
     S->>M: publish to <board topic>/signed
-    M->>B: deliver
+    M->>B: deliver (held while the board sleeps)
     B->>B: check signature and that it is new
     B->>M: reply on <board topic>/status/command
     M->>S: reply
-    S->>Y: reply
+    S->>Y: reply, or a ticket to ask for it by
 ```
 
 [My sensors](/getting-started/managing-your-sensor#my-sensors) signs each command in your browser and hands the station only the command and its signature.
@@ -47,6 +49,33 @@ The board obeys a command only if:
 
 The signatures are Ed25519, the scheme [reading signatures](/architecture/data-integrity) use. The two are separate: a reading's signature is added by the ingester and says nothing about who owns the sensor.
 
+## Two checks, two purposes
+
+| Where | Checks | Protects |
+|---|---|---|
+| The board | the signature, against the key put on it over USB | **the board**: what it will do |
+| The station | the signature, against the key in the board's owner note | **the replies**: who is told the answer |
+
+Only the board's check decides what a board does, and it trusts nothing a station or broker says. A reply is not signed, so the station has its own check on who gets one.
+
+## Which replies the station passes on
+
+1. **The sender must be the owner.** The station takes the board's MAC from its topic, reads the owner note or notes for that MAC, and requires the command's signature to verify against one of them. Otherwise nothing is published and nothing is listened for.
+2. **A command is taken once, and only while fresh.** A signed command crosses the broker where others can see it. The station refuses one it has taken before, one signed more than ten minutes from its own clock and one signed before it started, so watching the broker does not let someone send it again to collect its answer.
+3. **The reply must come from the board's own reply topic,** `<board topic>/status/command`. A message on any other topic, or a retained one, is not a reply.
+4. **The reply must name the command.** Replies are matched by command name (a refusal is named `refused`), so two of the same command outstanding at once get the same answer.
+5. **Only the ticket collects a late reply.** The ticket is random, is given only to the sender over HTTPS and never goes over the broker.
+
+## Sleeping boards
+
+A WiFi board with `deep_sleep=1` is offline between readings. It connects with a persistent MQTT session and subscribes to its `signed` topic at QoS 1, and commands are published at QoS 1, so the broker holds them until the board next connects. It wakes every 5 minutes, inside the 10 minutes a command stays valid.
+
+The station answers the request after at most 15 seconds. If the board has not replied, the answer is `{"reply": null, "ticket": "..."}`, and the station keeps listening for 6 minutes. `POST /api/owner/reply` with `{"ticket": "..."}` returns `{"reply", "waiting", "at"}`, and a reply can be collected for an hour. These are held in memory, so restarting the station forgets them.
+
+My sensors shows when the board last sent readings and roughly when to look again, and keeps a timed log of commands and replies under each board. The log is saved in the browser for remembered keys only, and **Forget** removes it.
+
+A board on the shared [public login](/getting-started/firmware-configuration#public-login) cannot have commands held: the broker gives each of its connections a new client ID, so there is no session to return to. Such a board takes commands only while it is awake, which includes 10 minutes after a reset or power-on.
+
 ## What protects you, and what does not
 
 Protected against:
@@ -59,6 +88,7 @@ Not protected against:
 
 - **Someone who gets your owner key.**
 - **Someone holding the board.** Anything on it can be changed over USB.
+- **A forged owner note, for replies.** On a station with the public login on, anyone using that login can publish an owner note for your board with their own key, then ask the station for the same command. The board ignores their command, but the station can show them its reply to yours, which may include the board's location. The station cannot tell the two notes apart. With the public login off, only those with your broker passwords can do this.
 - **A tampered signing page.** You type your key into a web page, so use one you trust. The page is published with the flasher from the [firmware repository](https://github.com/wesense-earth/wesense-sensor-firmware/tree/main/web).
 - **Whoever signs your firmware updates.** An update over the air replaces the program and leaves your settings and owner key in place, but the new program could change them. A station's operator cannot sign official releases. [Automatic updates](/getting-started/firmware-update) are off unless you turn them on, and you can require your own signature instead.
 
@@ -66,7 +96,7 @@ Commands and replies are not encrypted from others who can use the same broker: 
 
 ## What a station does
 
-The station keeps no list of owners and no secrets for them. A board with an owner key publishes a retained note, `wesense/own/<public key>/<board MAC>`, holding its topic, name and firmware version. That note is how My sensors lists your boards on a station.
+The station keeps no list of owners and no secrets for them; commands and replies it is waiting on are held in memory only. A board with an owner key publishes a retained note, `wesense/own/<public key>/<board MAC>`, holding its topic, name and firmware version. That note is how My sensors lists your boards on a station.
 
 A broker needs only ordinary rules for the public login, so any MQTT broker can do this:
 
@@ -136,6 +166,12 @@ echo
 sh owner-command.sh https://map.wesense.earth wesense/v2/wifi/nz/auk/office_1c20d962f8b8 system/status
 ```
 
-The board's topic appears in its serial output each time it publishes. The script prints the board's reply. Send no more than one command a second: each must be newer than the last.
+The board's topic appears in its serial output each time it publishes. The script prints the board's reply, or a `ticket` if it has not answered within 15 seconds; collect it with:
+
+```bash
+curl -sS -H 'Content-Type: application/json' -d '{"ticket":"<ticket>"}' https://map.wesense.earth/api/owner/reply
+```
+
+ Send no more than one command a second: each must be newer than the last.
 
 My sensors works only with keys in its own format, so use this script for a key made this way. If you run the station, you can publish the signed line to `<board topic>/signed` with your own MQTT client instead.

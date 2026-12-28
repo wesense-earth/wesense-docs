@@ -26,7 +26,7 @@ In any serial monitor at 115200 baud:
 | `wesense reboot` | Restarts the board so changes take effect |
 | `wesense erase` | Returns every setting to its default |
 
-A board with `deep_sleep=1` listens only while awake. To start over, reinstall from the web flasher with **Erase everything first** ticked.
+A board with `deep_sleep=1` can be reached over USB only while awake, which includes 10 minutes after a reset. To start over, reinstall from the web flasher with **Erase everything first** ticked.
 
 A new board waits until the settings it needs are filled in: `country`, `subdivision`, `location`, then `wifi_ssid` for WiFi and `lora_region` for LoRaWAN.
 
@@ -118,7 +118,7 @@ The screen's LoRa page shows the speed in use, and the sensor's popup on the map
 | Setting | Meaning |
 |---|---|
 | `battery`, `battery_pin` | Battery monitoring, and the ADC pin if the board has no power chip. `battery` can also be changed [over MQTT](/getting-started/managing-your-sensor) with `system/power` |
-| `deep_sleep` | Sleep between readings |
+| `deep_sleep` | Sleep between readings. A WiFi sensor sleeps only if it has no SCD4x, CM1106-C, SGP41, PMS5003 or GPS, and sends no gas readings while sleeping |
 | `update_mode`, `update_own`, `update_url`, `update_key`, `push_password` | See [Firmware Updates](/getting-started/firmware-update) |
 | `telnet_on`, `telnet_pass`, `telnet_ip` | Remote serial monitor over your network. It starts only when `telnet_pass` is set; `telnet_ip` limits it to one computer |
 | `syslog_on`, `syslog_host`, `syslog_port` | Send logs to a syslog server |

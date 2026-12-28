@@ -24,7 +24,7 @@ The command is `system/update`, sent from [My sensors](/getting-started/managing
 
 Releases are downloaded from GitHub and must be signed with the WeSense release key. Turning updates on means trusting WeSense to publish firmware for your sensor. If you would rather not, leave them off, or use your own server.
 
-The sensor needs WiFi and MQTT on and deep sleep off. LoRaWAN-only sensors update by USB: firmware is far too big to send over LoRa.
+The sensor needs WiFi and MQTT on. A sensor that sleeps between readings updates while it is awake, and with automatic updates on it checks once a day. LoRaWAN-only sensors update by USB: firmware is far too big to send over LoRa.
 
 ## Your own server
 
