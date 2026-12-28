@@ -39,7 +39,7 @@ The board obeys a command only if:
 - the signature was made with its owner's key,
 - it was signed for this board, so it is no use on another,
 - it is newer than the last command the board obeyed, so nobody can send it again,
-- it was signed within ten minutes of the board's clock, once the board has set its clock.
+- it was signed within ten minutes of the board's clock. A board that has not set its clock from the internet or GPS obeys nothing until it has.
 
 The signatures are Ed25519, the scheme [reading signatures](/architecture/data-integrity) use. The two are separate: a reading's signature is added by the ingester and says nothing about who owns the sensor.
 

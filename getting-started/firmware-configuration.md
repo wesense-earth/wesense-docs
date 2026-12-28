@@ -79,7 +79,7 @@ In the [web flasher](https://wesense.earth/flasher/), connect the board and go t
 2. Write it down or save it to a file. No station stores it and it cannot be recovered.
 3. Press **Use this key for this board**, then save the settings.
 
-Only the public key made from your owner key goes on the board. Then command it from [My sensors](/getting-started/managing-your-sensor#my-sensors). To hand a board on, or to replace a lost key, put a different key on it over USB, or clear the setting. [Owner Keys](/architecture/owner-keys) explains how it works.
+Only the public key made from your owner key goes on the board. Then command it from [My sensors](/getting-started/managing-your-sensor#my-sensors). To hand a board on, or to replace a lost key, put a different key on it over USB. Flashing with **Erase everything** removes the key. [Owner Keys](/architecture/owner-keys) explains how it works.
 
 ## LoRaWAN
 
