@@ -202,9 +202,9 @@
   .VPNavBar .content-body {
     justify-content: flex-start;
   }
+  .VPNavBar .content-body .wesense-nav,
   .VPNavBar .content-body .VPNavBarMenu {
     order: 1;
-    margin-left: 13px;
   }
   .VPNavBar .content-body .VPNavBarSearch {
     order: 2;
@@ -212,7 +212,7 @@
     margin-left: auto;
     padding-left: 16px;
   }
-  .VPNavBar .content-body > :not(.VPNavBarMenu):not(.VPNavBarSearch) {
+  .VPNavBar .content-body > :not(.wesense-nav):not(.VPNavBarMenu):not(.VPNavBarSearch) {
     order: 3;
   }
 
@@ -260,16 +260,33 @@
   align-items: center;
 }
 
-/* No external-link arrows: the WeSense sites are one product */
-.VPNavBar .VPNavBarMenu .VPNavBarMenuLink.vp-external-link-icon::after {
+/* The shared menu, before the docs' own "Docs" menu */
+.wesense-nav {
   display: none;
+  align-items: center;
+  margin-left: 13px;
+  white-space: nowrap;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
 }
 
-.VPNavBar .VPNavBarMenu .VPNavBarMenuLink {
+@media (min-width: 768px) {
+  .wesense-nav {
+    display: flex;
+  }
+}
+
+.wesense-nav a {
   padding: 0 9px;
+  color: var(--vp-c-text-1);
 }
 
-.VPNavBar .VPNavBarMenu .VPNavBarMenuLink[href^="https://map.wesense.earth"] {
+.wesense-nav a:hover {
+  color: var(--vp-c-brand-1);
+}
+
+.wesense-nav .nav-app-link {
   height: 32px;
   line-height: 32px;
   margin: 0 3px;
@@ -280,20 +297,32 @@
   color: var(--vp-c-brand-1);
 }
 
-.VPNavBar .VPNavBarMenu .VPNavBarMenuLink[href^="https://map.wesense.earth"]:hover {
+.wesense-nav .nav-app-link:hover {
   background-color: rgba(45, 106, 79, 0.16);
 }
 
-.dark .VPNavBar .VPNavBarMenu .VPNavBarMenuLink[href^="https://map.wesense.earth"] {
+.dark .wesense-nav .nav-app-link {
   background-color: rgba(82, 183, 136, 0.12);
 }
 
-.VPNavBar .VPNavBarMenu .VPNavBarMenuLink[href="https://wesense.earth/"]::before {
-  content: "|";
+.wesense-nav .nav-site-separator {
   color: var(--vp-c-divider);
   font-size: 20px;
   font-weight: 300;
-  margin: 0 14px 0 4px;
+  margin: 0 8px 0 10px;
+}
+
+/* In the phone menu, one link to a line */
+.wesense-screen a {
+  display: block;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--vp-c-divider);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.wesense-screen .nav-site-separator {
+  display: none;
 }
 
 /* Search shrinks to its icon where the full box would push the theme switch
@@ -308,7 +337,7 @@
 /* Not enough room for the website's section links below 1400 px: keep the app
    views, Home, Flasher and Docs */
 @media (max-width: 1399px) {
-  .VPNavBar .VPNavBarMenu .VPNavBarMenuLink[href^="https://wesense.earth/#"] {
+  .wesense-nav a[href^="https://wesense.earth/#"] {
     display: none;
   }
 }

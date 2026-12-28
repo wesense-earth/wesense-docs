@@ -37,6 +37,16 @@ function watchFrames() {
   window.addEventListener('resize', sizeFrames)
 }
 
+// The menu every WeSense site shows comes from wesense.earth. It is added once the page has
+// loaded, so that it fills elements Vue has already made.
+if (typeof window !== 'undefined') {
+  window.addEventListener('load', () => {
+    document.head.append(Object.assign(document.createElement('script'), { src: 'https://wesense.earth/menu.js' }))
+  })
+}
+
+const menu = (place) => () => h('div', { class: place }, [h('wesense-menu', { skip: 'Docs' })])
+
 export default {
   extends: DefaultTheme,
   Layout: () => {
@@ -61,6 +71,9 @@ export default {
     })
     watch(() => isDark.value, () => initMermaid())
 
-    return h(DefaultTheme.Layout)
+    return h(DefaultTheme.Layout, null, {
+      'nav-bar-content-before': menu('wesense-nav'),
+      'nav-screen-content-before': menu('wesense-screen'),
+    })
   },
 }
