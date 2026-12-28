@@ -26,7 +26,7 @@ sequenceDiagram
     participant B as MQTT broker
     participant D as Sensor
     participant S as Release folder (HTTPS)
-    B->>D: command/system/update ("check now")
+    B->>D: signed system/update ("check now")
     D->>S: manifest-<board>.txt
     S-->>D: board|build|size|sha256|file|signature
     D->>D: verify signature, board, newer build, size, battery
@@ -41,7 +41,7 @@ In automatic mode the sensor starts the same flow on a daily timer.
 
 `build` is the commit time of the release. Only a higher number is installed, so an old release cannot be replayed to downgrade a sensor, and the signed `board` field stops an image built for another chip. Both signatures are ECDSA P-256; the image signature is checked by the ESP32 Arduino core's `Update` library.
 
-Because the MQTT command carries no data, someone able to publish to the broker can do no more than make a sensor check early.
+Only the sensor's [owner](/architecture/owner-keys) can send the command, and it carries no data: it can do no more than make the sensor check early.
 
 ## Trial and Rollback
 

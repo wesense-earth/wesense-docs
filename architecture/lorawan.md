@@ -40,4 +40,4 @@ Running your own gateway does not change this: it carries the radio traffic, whi
 
 ## The webhook
 
-TTN delivers to `/ttn/uplink` on the ingester. The address is public, so every request must carry the station's password, sent as HTTP basic authentication; anything else is refused. A station with [owner logins](/getting-started/firmware-configuration#owning-your-boards) also accepts an [owner's webhook login](/getting-started/managing-your-sensor#lorawan), for that owner's boards only. To set it up, see [Receiving LoRaWAN through The Things Network](/station-operators/operate-a-station#receiving-lorawan-through-the-things-network).
+TTN delivers to `/ttn/uplink` on the ingester. The address is public, so every request must carry the station's password, sent as HTTP basic authentication; anything else is refused. To set it up, see [Receiving LoRaWAN through The Things Network](/station-operators/operate-a-station#receiving-lorawan-through-the-things-network).

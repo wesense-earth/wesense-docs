@@ -114,17 +114,9 @@ PORT_ORBITDB_P2P=4002        # OrbitDB P2P discovery
 
 ### MQTT Authentication (optional)
 
-For a public hub, `MQTT_PUBLIC_SENSORS=true` also accepts the published login `public-sensor` / `wesense-public`, so that anyone's sensors can send you readings. It may publish to `wesense/v2/wifi/{country}/{subdivision}/{device}` and nothing else, and each connection is given its own client ID. It needs `MQTT_USER` and `MQTT_PASSWORD` to be set. Anyone using it can send readings under the name of any board that has no owner.
+For a public hub, `MQTT_PUBLIC_SENSORS=true` also accepts the published login `public-sensor` / `wesense-public`, so that anyone's sensors can send you readings. It may publish readings, command replies and [owner notes](/architecture/owner-keys#what-a-station-does), and receive the commands a board's owner signed. It can send no commands and read no readings, and each connection is given its own client ID. It needs `MQTT_USER` and `MQTT_PASSWORD` to be set. Anyone using it can send readings under any board's name.
 
-`MQTT_OWNER_LOGINS=true` lets people [own their boards](/getting-started/firmware-configuration#owning-your-boards). It needs the `guardian` profile, `MQTT_USER` and `MQTT_PASSWORD`. A board already in your database is claimed only after you approve it, using the ID its owner sends you:
-
-```bash
-docker compose exec claims python /app/claims.py approve <id>
-```
-
-`claims.py list` shows who owns what, and `claims.py release <id>` removes a claim, for an owner who has lost their key (follow it with `claims.py approve <id>` so they can claim it again). Owners release their own boards from My sensors. Claims are kept in `data/claims/`; include it in your backups. While the `claims` service is down, owner logins can do nothing and the public login is not held back from claimed boards.
-
-`OWNER_MQTT_URL` turns on the map's [My sensors](/getting-started/managing-your-sensor#my-sensors) page. Set it to the broker that holds the owner logins, this station's or another's, at an address the map service can reach, for example `mqtts://mqtt.wesense.earth:8883`. The page sends people's owner keys to your map server, so serve it over HTTPS.
+Owners command their boards from [My sensors](/getting-started/managing-your-sensor#my-sensors), which your map links to. Your station only passes their signed commands on, so there is nothing to approve or back up. The map must be served over HTTPS. `FLASHER_URL` chooses where the flasher and My sensors pages come from.
 
 ```bash
 MQTT_USER=mqttuser
@@ -139,8 +131,6 @@ LoRaWAN sensors reach your station through a webhook from The Things Network (TT
 2. In `.env`, set `TTN_WEBHOOK_ENABLED=true` and `TTN_WEBHOOK_SECRET` to a long random value (`openssl rand -hex 32`). The station will not start with the webhook enabled and no secret.
 3. In the TTN console, add a custom webhook to your application. Set the base URL to your address, the format to JSON, and enable *Uplink message* with path `/ttn/uplink` and *Join accept* with path `/ttn/join`.
 4. Turn on *Request authentication*: any username, and the value of `TTN_WEBHOOK_SECRET`, on its own, as the password.
-
-With `MQTT_OWNER_LOGINS=true`, the webhook also accepts an owner's own user name and password, and takes only that owner's boards from it.
 
 A refused request appears in the `ingester-wesense` log with the reason. See [LoRaWAN](/architecture/lorawan) for how readings travel.
 
