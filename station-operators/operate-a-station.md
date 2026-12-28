@@ -123,7 +123,7 @@ MQTT_USER=mqttuser
 MQTT_PASSWORD=               # Leave empty for anonymous (fine for LAN)
 ```
 
-When you change `MQTT_USER` and restart, the station removes the login it previously made from `.env`. Logins you add in the EMQX dashboard stay. If you expected an old station login to be gone and the dashboard still lists it under Authentication, delete it there.
+When you change `MQTT_USER` and restart, the station removes the logins it previously made from `.env` and disconnects anyone using them. Logins you add in the EMQX dashboard stay. If you expected an old station login to be gone and the dashboard still lists it under Authentication, delete it there.
 
 Use a username without spaces, `?` or `#`: the broker cannot load a username with some of these characters.
 
