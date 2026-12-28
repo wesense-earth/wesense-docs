@@ -39,7 +39,7 @@ With `tls` in `COMPOSE_PROFILES`, the `certbot` container on the station gets a 
 
 1. It proves that you control the domain by adding a DNS record through the Cloudflare API, using `CLOUDFLARE_API_TOKEN`. No web port has to be open.
 2. It writes the certificate and key to `data/certs/mqtt/`, which the EMQX container mounts read-only.
-3. It checks every 12 hours whether the certificate is due for renewal, and writes a renewed one to the same files.
+3. It checks every 12 hours whether the certificate is due for renewal, and writes a renewed one to the same files. EMQX notices the changed files within a few minutes and uses them for new connections, without a restart.
 
 Sensors verify the certificate against the Let's Encrypt root built into the firmware, and connect by the domain name on the certificate. On your own network that name has to resolve to the station's local address, or your router has to route it back in.
 
