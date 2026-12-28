@@ -122,7 +122,7 @@ For a public hub, `MQTT_PUBLIC_SENSORS=true` also accepts the published login `p
 docker compose exec claims python /app/claims.py approve <id>
 ```
 
-`claims.py list` shows who owns what, and `claims.py release <id>` removes a claim. Claims are kept in `data/claims/`; include it in your backups. While the `claims` service is down, owner logins can do nothing and the public login is not held back from claimed boards.
+`claims.py list` shows who owns what, and `claims.py release <id>` removes a claim, for an owner who has lost their key (follow it with `claims.py approve <id>` so they can claim it again). Owners release their own boards from My sensors. Claims are kept in `data/claims/`; include it in your backups. While the `claims` service is down, owner logins can do nothing and the public login is not held back from claimed boards.
 
 `OWNER_MQTT_URL` turns on the map's [My sensors](/getting-started/managing-your-sensor#my-sensors) page. Set it to the broker that holds the owner logins, this station's or another's, at an address the map service can reach, for example `mqtts://mqtt.wesense.earth:8883`. The page sends people's owner keys to your map server, so serve it over HTTPS.
 

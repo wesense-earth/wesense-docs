@@ -130,6 +130,7 @@ LoRaWAN sensors without WiFi take no commands; see [LoRaWAN](/architecture/loraw
 
 A station's map links to a **My sensors** page from its dashboard (`/my-sensors.html`), where the operator has turned it on. `map.wesense.earth` has it. [Owner Logins](/architecture/owner-logins) explains what it does and what it protects. Enter your owner key, or create one and save it somewhere safe: it cannot be recovered.
 
+- **Release** gives up a board so that someone else can own it. See [releasing a board](/architecture/owner-logins#releasing-a-board).
 - **Show my sensors** lists the boards your key owns that are online or have been, with their firmware version, and sends them commands.
 - **Add a sensor** gives your owner login to a board that already takes your commands over the network, without a USB cable. Enter the board's topic and the MQTT user and password you command it with now. A board already on the map needs the station operator's approval first.
 
