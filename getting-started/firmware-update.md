@@ -17,10 +17,10 @@ Choose with the `update_mode` setting:
 | `update_mode` | Behaviour |
 |---|---|
 | `0` (default) | Never updates over the air |
-| `1` | Looks for a new release when you send the MQTT command |
+| `1` | Looks for a new release when you send the command |
 | `2` | Also checks by itself, five minutes after starting and then daily |
 
-The command is any message published to `<sensor topic>/command/system/update`. The sensor's topic, `wesense/v2/wifi/{country}/{subdivision}/{device}`, appears in its serial output on each publish. The command only means "check now": it cannot choose what gets installed.
+The command is `system/update`, sent from [My sensors](/getting-started/managing-your-sensor#my-sensors), so it needs an [owner key](/getting-started/firmware-configuration#owning-your-boards) on the board. It only means "check now": it cannot choose what gets installed.
 
 Releases are downloaded from GitHub and must be signed with the WeSense release key. Turning updates on means trusting WeSense to publish firmware for your sensor. If you would rather not, leave them off, or use your own server.
 

@@ -1,26 +1,14 @@
 # Managing Your Sensor
 
-Once your sensor is deployed, you can manage it remotely via MQTT commands — calibrate sensors, check status, update location, and restart the device without physical access.
+Once your sensor is deployed, you can manage it remotely: calibrate sensors, check status, update its location and restart it without physical access.
 
-## Command Topic Structure
+::: warning Who can command a sensor
+**A board with an owner key obeys its owner and nobody else: not the station it reports to, and not anyone holding an MQTT password. A board without one takes no commands over the network from anyone.** Either can be set up over USB.
+:::
 
-Commands are sent to your device's MQTT topic:
+[Give your board an owner key](/getting-started/firmware-configuration#owning-your-boards), then send commands from [My sensors](#my-sensors). A command is a name, such as `sensor/scd4x/calibrate`, and sometimes a value, such as `400`. The tables below list them.
 
-```
-{deviceTopicPrefix}/command/{category}/{target}/{action}
-```
-
-For example:
-```
-wesense/v2/wifi/nz/wko/device123/command/sensor/scd4x/calibrate
-```
-
-All command responses are published to:
-```
-{deviceTopicPrefix}/status/command
-```
-
-Responses include a status (`SUCCESS`, `ERROR`, or `INFO`), a message, and a timestamp.
+The board replies with a status (`SUCCESS`, `ERROR`, or `INFO`), a message and a timestamp, on `{deviceTopicPrefix}/status/command`.
 
 ## Sensor Commands
 
@@ -101,7 +89,6 @@ This lets you move a sensor to a new location without reflashing the firmware.
 | `system/update` | Check for a firmware update now, if [updates](/getting-started/firmware-update) are turned on | Any |
 | `system/power` | Set whether the sensor runs from a battery. Turns battery monitoring on or off, without a restart | `battery` or `mains` |
 | `system/status` | Get firmware version, power source, uptime, memory, connectivity and LoRaWAN speed | — |
-| `system/login` | Give a board its owner login. It tries the login and keeps it only if the broker accepts it | The board's owner user name and password, separated by a space. [My sensors](#my-sensors) fills this in |
 | `system/syslog_enable` | Enable remote syslog | — |
 | `system/syslog_disable` | Disable remote syslog | — |
 | `system/syslog_status` | Check syslog status | — |
@@ -118,49 +105,17 @@ This lets you move a sensor to a new location without reflashing the firmware.
 | `system/testing_enable` | Suppress ALL data (testing mode) | — |
 | `system/testing_disable` | Resume normal publishing | — |
 
-## Who Can Send Commands
-
-Commands travel through the broker, so both the sensor and the sender need a login that allows them. A sensor using the [public login](/getting-started/firmware-configuration#public-login) receives no commands. A sensor on your own station, or with its own login, does.
-
-For a board you [own](/getting-started/firmware-configuration#owning-your-boards), log in as its owner to command it. The user name is `owner-` followed by the 16 characters that also appear after `own-` in the board's MQTT user, and the password is your owner key in lower case without the dashes or spaces. That login can send commands to your boards and read their replies, and nothing else.
-
-LoRaWAN sensors without WiFi take no commands; see [LoRaWAN](/architecture/lorawan#commands-and-updates).
-
 ## My sensors
 
-A station's map links to a **My sensors** page from its dashboard (`/my-sensors.html`), where the operator has turned it on. `map.wesense.earth` has it. [Owner Logins](/architecture/owner-logins) explains what it does and what it protects. Enter your owner key, or create one and save it somewhere safe: it cannot be recovered.
+**My sensors** is a page published with the [web flasher](https://wesense.earth/flasher/my-sensors.html). A station's map links to it from its dashboard.
 
-- **Release** gives up a board so that someone else can own it. See [releasing a board](/architecture/owner-logins#releasing-a-board).
-- **Show my sensors** lists the boards your key owns that are online or have been, with their firmware version, and sends them commands.
-- **Add a sensor** gives your owner login to a board that already takes your commands over the network, without a USB cable. Enter the board's topic and the MQTT user and password you command it with now. A board already on the map needs the station operator's approval first.
+1. Check that **Station** is the map of the station your boards report to.
+2. Enter your owner key and press **Show my sensors**.
+3. Press a button on a board, or open **Other command** and type a command and value from the tables above.
 
-Your key, and that password, go to the map server for each request and are not stored there. If you would rather they did not, set the board up with the [web flasher](/getting-started/firmware-configuration#owning-your-boards) over USB and send commands with your own MQTT client.
+Your key stays in the browser: it signs each command there. [Owner Keys](/architecture/owner-keys) explains how, and what that protects against. The page and the station's map must both be served over HTTPS.
 
-### LoRaWAN
-
-The page also shows a webhook user name and password made from your key. In your own [The Things Network](https://www.thethingsnetwork.org/) application, set them as the webhook's basic authentication to have the station take readings from your boards through it.
-
-## Sending Commands
-
-You can send commands using any MQTT client. Here's an example using `mosquitto_pub`:
-
-```bash
-# Calibrate SCD4x to outdoor air (400 ppm)
-mosquitto_pub -h mqtt.wesense.earth -p 8883 \
-  --capath /etc/ssl/certs \
-  -u "your_user" -P "your_password" \
-  -t "wesense/v2/wifi/nz/wko/device123/command/sensor/scd4x/calibrate" \
-  -m "400"
-
-# Check system status
-mosquitto_pub -h mqtt.wesense.earth -p 8883 \
-  --capath /etc/ssl/certs \
-  -u "your_user" -P "your_password" \
-  -t "wesense/v2/wifi/nz/wko/device123/command/system/status" \
-  -m ""
-```
-
-You can also use a GUI like [MQTT Explorer](https://mqtt-explorer.com), Home Assistant's MQTT integration, or any MQTT dashboard to send commands and view responses.
+A board that runs from a battery and sleeps between readings receives commands only while it is awake. LoRaWAN sensors without WiFi take no commands; see [LoRaWAN](/architecture/lorawan#commands-and-updates).
 
 ## CO2 Calibration Tips
 
