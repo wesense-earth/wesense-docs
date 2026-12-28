@@ -81,7 +81,7 @@ In the [web flasher](https://wesense.earth/flasher/), connect the board and go t
 
 The board gets a login made from the key, not the key itself, so a lost board does not give away your others.
 
-The first board login to connect claims the board. A board that is already on the map can be claimed only after the station's operator approves it: send them the ID the flasher shows. Until then the station refuses its login and it sends nothing. If you lose your key, the operator can release the claim so you can set the board up again.
+The first board login to connect claims the board. A board that is already on the map can be claimed only after the station's operator approves it: send them the ID the flasher shows. Until then the station refuses its login and it sends nothing. You can release a board from My sensors to hand it on. If you lose your key, the operator can release the claim so you can set the board up again.
 
 A board that already takes your commands over the network can be given its owner login without a cable, from the map's [My sensors](/getting-started/managing-your-sensor#my-sensors) page.
 

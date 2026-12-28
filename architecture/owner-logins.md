@@ -52,12 +52,24 @@ Over USB, the web flasher writes the login into the board's MQTT settings.
 
 Over the network, My sensors publishes `system/login` to the board, using a login that can already command it. The board accepts only a login made for its own MAC, tries it against the broker, and keeps it only if the broker accepts it. Otherwise it carries on with the login it had.
 
+## Releasing a board
+
+Release a board to hand it to someone else, or to stop owning it. Press **Release** on it in My sensors; a board heard only over LoRaWAN is released there by its hardware address. Its past readings stay on the map.
+
+The next owner login that connects with the board claims it, with no approval from the operator. Release it just before you hand it over: until someone claims it, anyone who knows its ID can.
+
+A released board that keeps your login stops being heard once the broker's cached permission runs out, within an hour. If it restarts before then, or before someone else claims it, it becomes yours again. A LoRaWAN board still on your webhook is claimed again by its next uplink, so remove it from the webhook first.
+
+Releasing is a publish to `wesense/own/<owner ID>/<board MAC>/release` with your owner login.
+
 ## Changing the broker
 
 Claims, and the logins on your boards, do not depend on which broker a station runs. A broker needs to:
 
 - ask an HTTP service whether a login is allowed
 - ask it again whether that login may publish or subscribe to a topic
+
+The broker remembers each answer about a topic for an hour, so a board is not asked about at every report. A claim that changes reaches an already connected client within that time.
 
 With EMQX, the settings for this are in `emqx/scripts/init-auth.sh`, `emqx/etc/acl.conf` and `emqx/etc/emqx.conf`, and the claims service answers in EMQX's reply format. Another broker needs its own version of both.
 
@@ -75,7 +87,7 @@ With EMQX, the settings for this are in `emqx/scripts/init-auth.sh`, `emqx/etc/a
 - **The station's own login.** It has full access, claimed boards included. Keep it secret and use it for the station's services and administration only.
 - **Unclaimed boards.** Anyone using the public login can send readings under the name of a board nobody has claimed.
 - **The station's LoRaWAN webhook password.** Uplinks arriving with it are accepted for any board. Keep it secret too.
-- **A lost key.** It cannot be recovered. The operator releases the claim, and you set the board up again with a new key.
+- **A lost key.** It cannot be recovered. The operator releases the claim and approves the board, and you set it up again with a new key.
 - **The map server.** My sensors sends your key to the map server for each request. It is not stored there. To avoid this, use the web flasher and your own MQTT client.
 - **Someone holding the board.** Its settings, including its own login, are in its flash memory.
 
