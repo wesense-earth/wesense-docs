@@ -61,7 +61,7 @@ Only the board's check decides what a board does, and it trusts nothing a statio
 ## Which replies the station passes on
 
 1. **The sender must be the owner.** The station takes the board's MAC from its topic, reads the owner note or notes for that MAC, and requires the command's signature to verify against one of them. Otherwise nothing is published and nothing is listened for.
-2. **A command is taken once.** A signed command crosses the broker where others can see it. Sending the same one to the station again is refused, so watching the broker does not let someone collect its answer.
+2. **A command is taken once, and only while fresh.** A signed command crosses the broker where others can see it. The station refuses one it has taken before, one signed more than ten minutes from its own clock and one signed before it started, so watching the broker does not let someone send it again to collect its answer.
 3. **The reply must come from the board's own reply topic,** `<board topic>/status/command`. A message on any other topic, or a retained one, is not a reply.
 4. **The reply must name the command.** Replies are matched by command name (a refusal is named `refused`), so two of the same command outstanding at once get the same answer.
 5. **Only the ticket collects a late reply.** The ticket is random, is given only to the sender over HTTPS and never goes over the broker.
