@@ -12,6 +12,8 @@ You make one **owner key**: a long random secret that you keep. The web flasher 
 
 It works like an SSH key: the public half can sit anywhere, and only the holder of the private half can act. One owner key covers all your boards. There is no account.
 
+The flasher can save it to a file, and both the flasher and My sensors can load it from one. To keep it away from web pages altogether, [make and use a key yourself](#making-and-using-a-key-without-this-site).
+
 Keep it safe. It cannot be recovered. If you lose it, connect each board by USB and put a new one on it.
 
 ## Sending a command
@@ -84,3 +86,54 @@ It cannot publish commands or read anything else.
 ```
 
 The signature covers `wesense-command`, the board's MAC and the rest of the line, each on its own line: `wesense-command\n<mac>\n<time> <command> <value>`. The Ed25519 private key's 32-byte seed is SHA-256 of `wesense-owner-key\n` followed by the owner key in lower case without dashes or spaces.
+
+## Making and using a key without this site
+
+You do not have to give a private key to any web page. Make an Ed25519 key pair on your own computer, put the public key on the board, and sign commands with the script below. It needs OpenSSL 3, `curl` and `jq`. The `openssl` that comes with macOS is not OpenSSL 3; `brew install openssl` provides it.
+
+**1. Make the key.** `owner.pem` is your private key: keep it safe and private.
+
+```bash
+openssl genpkey -algorithm ed25519 -out owner.pem
+```
+
+**2. Print the public key,** 64 hex digits:
+
+```bash
+openssl pkey -in owner.pem -pubout -outform DER | tail -c 32 | od -An -v -tx1 | tr -d ' \n'
+```
+
+**3. Put the public key on the board** over USB, either in the web flasher's **Owner's public key** setting (under **Remote access and your own update server**), or in any serial terminal at 115200 baud:
+
+```
+wesense set owner_key=<public key>
+wesense reboot
+```
+
+**4. Send commands.** Save this as `owner-command.sh`, in the folder with `owner.pem`:
+
+```bash
+#!/bin/sh
+# Sends one command to your board: owner-command.sh <station> <board topic> <command> [value]
+# Needs OpenSSL 3, curl and jq. The private key, owner.pem, is read here and goes nowhere.
+set -eu
+station=$1 topic=$2 command=$3 value=${4:-}
+# The board's MAC is the ID at the end of its topic with the bytes reversed (and fffe dropped).
+mac=$(printf %s "${topic##*_}" | fold -w2 | awk '{mac = $0 mac} END {print mac}' | sed 's/^\(......\)fffe\(......\)$/\1\2/')
+body="$(date +%s)000 $command $value"
+message=$(mktemp)
+trap 'rm -f "$message"' EXIT
+printf 'wesense-command\n%s\n%s' "$mac" "$body" > "$message"
+signature=$(openssl pkeyutl -sign -inkey owner.pem -rawin -in "$message" | od -An -v -tx1 | tr -d ' \n')
+jq -n --arg topic "$topic" --arg message "$signature $body" '{topic: $topic, message: $message}' |
+  curl -sS -H 'Content-Type: application/json' --data-binary @- "$station/api/owner/command"
+echo
+```
+
+```bash
+sh owner-command.sh https://map.wesense.earth wesense/v2/wifi/nz/auk/office_1c20d962f8b8 system/status
+```
+
+The board's topic appears in its serial output each time it publishes. The script prints the board's reply. Send no more than one command a second: each must be newer than the last.
+
+My sensors works only with keys in its own format, so use this script for a key made this way. If you run the station, you can publish the signed line to `<board topic>/signed` with your own MQTT client instead.

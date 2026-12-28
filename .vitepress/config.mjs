@@ -16,18 +16,7 @@ export default defineConfig({
     // Same menu as wesense.earth and map.wesense.earth: the app's views first,
     // then the site's sections; this site's own sections sit under Docs.
     nav: [
-      { text: 'Dashboard', link: 'https://map.wesense.earth/#dashboard', target: '_self' },
-      { text: 'Map', link: 'https://map.wesense.earth/#map', target: '_self' },
-      { text: 'Stats', link: 'https://map.wesense.earth/#stats', target: '_self' },
-      { text: 'Visualisations', link: 'https://map.wesense.earth/#visualisations', target: '_self' },
-      { text: 'Home', link: 'https://wesense.earth/', target: '_self' },
-      { text: 'Mission', link: 'https://wesense.earth/#mission', target: '_self' },
-      { text: 'The Why', link: 'https://wesense.earth/#why', target: '_self' },
-      { text: 'How It Works', link: 'https://wesense.earth/#how', target: '_self' },
-      { text: 'Vision', link: 'https://wesense.earth/#vision', target: '_self' },
-      { text: 'Roadmap', link: 'https://wesense.earth/#roadmap', target: '_self' },
-      { text: 'Contribute', link: 'https://wesense.earth/#contribute', target: '_self' },
-      { text: 'Flasher', link: 'https://wesense.earth/flasher/', target: '_self' },
+      // The rest of the menu is shared by the WeSense sites: see theme/index.mjs
       {
         text: 'Docs',
         items: [
