@@ -68,13 +68,13 @@ Only the board's check decides what a board does, and it trusts nothing a statio
 
 ## Sleeping boards
 
-A WiFi board with `deep_sleep=1` is offline between readings. It connects with a persistent MQTT session and subscribes to its `signed` topic at QoS 1, and commands are published at QoS 1, so the broker holds them until the board next connects. It wakes every 5 minutes, inside the 10 minutes a command stays valid.
+A WiFi board with `deep_sleep=1` is offline between readings. The station publishes each command as a retained message on the board's `signed` topic, so the broker hands it over when the board next connects and subscribes. This works with any broker login. The board wakes every 5 minutes, inside the 10 minutes a command stays valid.
+
+The message carries a 6 minute expiry, and the station clears it as soon as the board answers. A topic holds one retained message, so the station takes one command at a time for each board and refuses another while one is waiting. A board that sees the same command twice does not run it twice: it obeys only a command newer than the last one it obeyed.
 
 The station answers the request after at most 15 seconds. If the board has not replied, the answer is `{"reply": null, "ticket": "..."}`, and the station keeps listening for 6 minutes. `POST /api/owner/reply` with `{"ticket": "..."}` returns `{"reply", "waiting", "at"}`, and a reply can be collected for an hour. These are held in memory, so restarting the station forgets them.
 
 My sensors shows when the board last sent readings and roughly when to look again, and keeps a timed log of commands and replies under each board. The log is saved in the browser for remembered keys only, and **Forget** removes it.
-
-A board on the shared [public login](/getting-started/firmware-configuration#public-login) cannot have commands held: the broker gives each of its connections a new client ID, so there is no session to return to. Such a board takes commands only while it is awake, which includes 10 minutes after a reset or power-on.
 
 ## What protects you, and what does not
 

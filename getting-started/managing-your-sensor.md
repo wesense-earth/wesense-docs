@@ -118,7 +118,7 @@ This lets you move a sensor to a new location without reflashing the firmware.
 
 If the boards report to another station than the one shown under **Station**, change it there.
 
-A board that sleeps between readings (`deep_sleep=1`, over WiFi) gets a command when it next wakes, within about 5 minutes; My sensors says when to look again. On the [public login](/getting-started/firmware-configuration#public-login) it takes commands only while awake, which includes 10 minutes after a reset. See [Owner keys](/architecture/owner-keys#sleeping-boards). LoRaWAN sensors without WiFi take no commands; see [LoRaWAN](/architecture/lorawan#commands-and-updates).
+A board that sleeps between readings (`deep_sleep=1`, over WiFi) gets a command when it next wakes, within about 5 minutes; My sensors says when to look again. One command can wait for a board at a time, so send the next once it has answered. See [Owner keys](/architecture/owner-keys#sleeping-boards). LoRaWAN sensors without WiFi take no commands; see [LoRaWAN](/architecture/lorawan#commands-and-updates).
 
 ## CO2 Calibration Tips
 
