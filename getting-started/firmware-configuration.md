@@ -127,7 +127,7 @@ The screen's LoRa page shows the speed in use, and the sensor's popup on the map
 
 Connected sensors are detected automatically. To ignore one, set its `no_` setting to `1`: `no_sht4x`, `no_tmp117`, `no_aht20`, `no_scd4x`, `no_scd30`, `no_cm1106`, `no_c8co2`, `no_sgp41`, `no_bmp280`, `no_bmp390`, `no_ms5611`, `no_bme680`, `no_pms5003`, `no_ina219`, `no_gps`, `no_pmu`, `no_display`.
 
-`sht4x_model` forces the SHT4x model name; leave it empty to read it from the sensor. `above_3000m` is for nodes above 3000 m.
+`sht4x_model` forces the SHT4x model name; leave it empty to read it from the sensor. It can also be [set from My sensors](/getting-started/managing-your-sensor). `above_3000m` is for nodes above 3000 m.
 
 ### Per-reading temperature and humidity switches
 
