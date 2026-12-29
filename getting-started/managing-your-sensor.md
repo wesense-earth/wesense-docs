@@ -60,6 +60,17 @@ The same commands are available for `scd30` (replace `scd4x` with `scd30` in the
 |---------|--------|---------|
 | `sensor/bmp280/diagnostic` | Run diagnostic test | — |
 
+### SHT4x (temperature and humidity)
+
+SHT40, SHT41 and SHT45 look alike to the board, which tells them apart by serial number. A serial it has not seen is reported as `SHT4x`.
+
+| Command | Description | Payload |
+|---------|-------------|---------|
+| `sensor/sht4x/status` | Model the board reports, and the sensor's serial number | — |
+| `sensor/sht4x/set_model` | Set the model fitted | `SHT40`, `SHT41`, `SHT45`, or `detect` to go by the serial number |
+
+If your sensor is reported as `SHT4x`, send its serial number and the model to the project in an [issue](https://github.com/wesense-earth/wesense-sensor-firmware/issues) so every board with that kind of serial can detect it.
+
 ## Device Commands
 
 ### LED Control
