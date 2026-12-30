@@ -66,13 +66,13 @@ These are the sensors we recommend for new builds. All have zero ongoing mainten
 
 *Noise sensors have no zero-maintenance option due to DSP requirements. Component is stable.
 
-**Note on 4-star stability:** BMP390, TSL2591, and LTR-390UV have 4-star stability because no 5-star option exists in their categories. They are still zero-maintenance but may exhibit very minor drift over many years.
+**Note on 4-star stability:** the TSL2591 and LTR-390UV makers publish no drift figure, and nothing we have found supports a 5-star score for any light or UV sensor. They are still zero-maintenance.
 
 Particulate sensors use far more power than anything else because of the fan. On a battery, run one briefly every 10-15 minutes and sleep it in between.
 
 ### Priority 2: Recommended
 
-The best of the alternatives. The untested ones are the next to order and try; the WeSense firmware does not read them yet. The MS5611 is the breakout board marked GY-63.
+The best of the alternatives. The untested ones are the next to order and try; the WeSense firmware does not read most of them yet. The board marked GY-63 is an MS5611, which is in [All Sensors](/getting-started/all-sensors).
 
 <SensorTable priority="2" />
 

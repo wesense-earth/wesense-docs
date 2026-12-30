@@ -73,14 +73,14 @@ export default [
   "priority": "1",
   "status": "Tested",
   "stability": 5,
-  "maint": "Excellent (1.5)",
+  "maint": "Very Good (1.5)",
   "drift": "±50 ppm over lifetime with calibration",
   "power": [
    "19 mA average (1 reading/2s), 75 mA peak",
    "Idle: not specified",
    "3.3-5.5V"
   ],
-  "price": "NZ$15-20",
+  "price": "NZ$80-125",
   "links": [
    [
     "PDF",
@@ -93,7 +93,7 @@ export default [
   ],
   "note": "One-time FRC recommended. Dual-channel NDIR, for indoor air quality",
   "specs": [
-   "Range: 400-40000 ppm",
+   "Range: 400-10000 ppm (specified accuracy)",
    "Accuracy: +-(30 ppm + 3% of reading)",
    "I2C Address: 0x61",
    "Technology: Dual-Channel NDIR",
@@ -114,7 +114,7 @@ export default [
    "Idle: 38 uA sleep, 330 uA idle",
    "4.5-5.5V. Needs 8-30s to start; longer in clean air"
   ],
-  "price": "NZ$43",
+  "price": "NZ$68-78",
   "links": [
    [
     "PDF",
@@ -128,7 +128,7 @@ export default [
   "note": "Dust, smoke and pollen. The fan cleans itself weekly",
   "specs": [
    "Measurements: PM1.0, PM2.5, PM4, PM10 (ug/m3)",
-   "Accuracy: +-10%",
+   "PM1/PM2.5 accuracy: ±(5 µg/m³ + 5 %) to 100 µg/m³, ±10 % above",
    "Interface: I2C or UART",
    "I2C Address: 0x69",
    "Lifetime: 10+ years",
@@ -167,12 +167,13 @@ export default [
    "I2C Address: 0x40-0x4F (configurable)",
    "Calibration: Factory calibrated, no maintenance"
   ],
-  "info": "INA226"
+  "info": "INA226",
+  "estimated": true
  },
  {
   "name": "BMP390",
   "type": "Pressure",
-  "priority": "1",
+  "priority": "2",
   "status": "Tested",
   "stability": 4,
   "maint": "Very Good (2)",
@@ -233,7 +234,8 @@ export default [
    "I2C Address: 0x29",
    "Calibration: Factory calibrated, no maintenance"
   ],
-  "info": "TSL2591"
+  "info": "TSL2591",
+  "estimated": true
  },
  {
   "name": "LTR-390UV",
@@ -266,12 +268,13 @@ export default [
    "I2C Address: 0x53",
    "Calibration: Factory calibrated, no maintenance"
   ],
-  "info": "LTR-390UV"
+  "info": "LTR-390UV",
+  "estimated": true
  },
  {
   "name": "INMP441",
   "type": "Noise",
-  "priority": "1",
+  "priority": "No",
   "status": "Untested",
   "stability": 3,
   "maint": "High (4)*",
@@ -292,13 +295,14 @@ export default [
     "https://jlcpcb.com/partdetail/C5438445"
    ]
   ],
-  "note": "I2S only. Needs signal processing to give decibels",
+  "note": "I2S only. Needs signal processing to give decibels. Obsolete at the maker and distributors",
   "specs": [
    "SNR: 61dB",
    "Sensitivity: -26dBFS",
    "Interface: I2S"
   ],
-  "info": "INMP441"
+  "info": "INMP441",
+  "estimated": true
  },
  {
   "name": "SHT41",
@@ -366,10 +370,10 @@ export default [
   "status": "Untested",
   "stability": 5,
   "maint": "Excellent (1)",
-  "drift": "RH ±0.19 or ±0.25 %/yr by variant, T ±0.03 °C/yr",
+  "drift": "RH ±0.19 %/yr, T ±0.03 °C/yr",
   "power": [
-   "0.4 uA average",
-   "Idle: 0.54 uA",
+   "0.7 uA average at 1 reading/s",
+   "Idle: 0.36 uA",
    "1.62-5.5V"
   ],
   "price": "US$5.87",
@@ -393,10 +397,10 @@ export default [
   "status": "Untested",
   "stability": 5,
   "maint": "Excellent (1)",
-  "drift": "RH ±0.19 or ±0.25 %/yr by variant, T ±0.03 °C/yr",
+  "drift": "RH ±0.19 %/yr, T ±0.03 °C/yr",
   "power": [
-   "0.4 uA average",
-   "Idle: 0.54 uA",
+   "0.7 uA average at 1 reading/s",
+   "Idle: 0.36 uA",
    "1.62-5.5V"
   ],
   "price": "US$1.93",
@@ -420,7 +424,7 @@ export default [
   "status": "Tested",
   "stability": 5,
   "maint": "Excellent (1)",
-  "drift": "RH <0.25 %/yr, T <0.03 °C/yr",
+  "drift": "RH <0.2 %/yr, T <0.03 °C/yr",
   "power": [
    "320 uA (2.2 uA average at 1 reading/s)",
    "Idle: 0.08 uA",
@@ -451,7 +455,7 @@ export default [
   "type": "Temperature and Humidity",
   "priority": "Other",
   "status": "Untested",
-  "stability": 4,
+  "stability": 5,
   "maint": "Excellent (1)",
   "drift": "RH <0.25 %/yr (max <0.5), T <0.03 °C/yr max",
   "power": [
@@ -609,6 +613,7 @@ export default [
   "maint": "Excellent (1)",
   "drift": "RH ±0.25 %/yr",
   "power": [
+   "0.55 uA",
    "Idle: 50 nA"
   ],
   "price": "US$0.86",
@@ -634,7 +639,7 @@ export default [
   "maint": "Excellent (1)",
   "drift": "RH ±0.25 %/yr",
   "power": [
-   "0.71 uA average at 1 reading/s",
+   "1.3 uA average at 1 reading/s",
    "Idle: 100 nA"
   ],
   "price": "US$3.17",
@@ -683,8 +688,8 @@ export default [
   "type": "Temperature and Humidity",
   "priority": "Other",
   "status": "Untested",
-  "stability": 3,
-  "maint": "Good (2.5)",
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "RH <0.25 %/yr",
   "power": [
    "150 uA while converting",
@@ -873,7 +878,7 @@ export default [
   "power": [
    "2.7 uA average",
    "Idle: 0.37 uA shutdown",
-   "1.62-5.5V"
+   "1.7-5.5V"
   ],
   "price": "US$7.75",
   "links": [
@@ -896,7 +901,7 @@ export default [
   "status": "Tested",
   "stability": 4,
   "maint": "Very Good (1.5)",
-  "drift": "±(5 ppm + 0.5 %)/yr with ASC",
+  "drift": "±(5 ppm + 0.5 %)/yr after five years, with calibration",
   "power": [
    "15 mA (every 5s), 3.2 mA (every 30s), 0.45 mA (every 5 min, SCD41 only)",
    "Idle: not specified",
@@ -913,10 +918,10 @@ export default [
     "https://jlcpcb.com/partdetail/C3659362"
    ]
   ],
-  "note": "One-time FRC recommended. PAS technology, slightly less stable than SCD30's dual-channel NDIR.",
+  "note": "One-time FRC recommended. Photoacoustic (PAS) sensor",
   "specs": [
    "Range: 400-5000 ppm (SCD41) or 400-2000 ppm (SCD40)",
-   "Accuracy: +-(40 ppm + 5% of reading)",
+   "Accuracy 400-2000 ppm: SCD40 ±(50 ppm + 5 %); SCD41 ±(50 ppm + 2.5 %) to 1000 ppm, ±(50 ppm + 3 %) to 2000 ppm",
    "I2C Address: 0x62",
    "Technology: Photoacoustic Sensing (PAS)",
    "Calibration: 7 days ASC; one-time FRC recommended at install"
@@ -930,7 +935,7 @@ export default [
   "status": "Tested",
   "stability": 4,
   "maint": "Very Good (1.5)",
-  "drift": "±(5 ppm + 0.5 %) extra after five years with ASC",
+  "drift": "±(5 ppm + 0.5 %)/yr after five years, with calibration",
   "power": [
    "15 mA (every 5s), 3.2 mA (every 30s), 0.45 mA (every 5 min, SCD41 only)",
    "Idle: not specified",
@@ -947,10 +952,10 @@ export default [
     "https://jlcpcb.com/partdetail/C3659421"
    ]
   ],
-  "note": "One-time FRC recommended. PAS technology, slightly less stable than SCD30's dual-channel NDIR.",
+  "note": "One-time FRC recommended. Photoacoustic (PAS) sensor",
   "specs": [
    "Range: 400-5000 ppm (SCD41) or 400-2000 ppm (SCD40)",
-   "Accuracy: +-(40 ppm + 5% of reading)",
+   "Accuracy 400-2000 ppm: SCD40 ±(50 ppm + 5 %); SCD41 ±(50 ppm + 2.5 %) to 1000 ppm, ±(50 ppm + 3 %) to 2000 ppm",
    "I2C Address: 0x62",
    "Technology: Photoacoustic Sensing (PAS)",
    "Calibration: 7 days ASC; one-time FRC recommended at install"
@@ -964,7 +969,7 @@ export default [
   "status": "Supported, untested",
   "stability": 4,
   "maint": "Very Good (1.5)",
-  "drift": "±(5 ppm + 0.5 %)/yr",
+  "drift": "±(5 ppm + 0.5 %)/yr after five years, with calibration",
   "power": [
    "15 mA (every 5s), 3.2 mA (low power), 0.45 mA (every 5 min), at 3.3V"
   ],
@@ -991,7 +996,7 @@ export default [
   "maint": "Very Good (1.5)",
   "drift": "1 %/yr of reading with ABOC on",
   "power": [
-   "6.1 mA average at 3.3V"
+   "6.1 mA average at 3.3V, plus 0.8 mA on the 12V rail"
   ],
   "price": "US$56.19",
   "links": [
@@ -1037,12 +1042,13 @@ export default [
  {
   "name": "BMP581",
   "type": "Pressure",
-  "priority": "2",
+  "priority": "1",
   "status": "Untested",
   "stability": 5,
   "maint": "Very Good (2)",
   "drift": "±0.1 hPa/yr; solder ±0.3",
   "power": [
+   "1.3 uA at 1 Hz (low power mode)",
    "Idle: 0.55 uA deep standby, 1.0 uA standby"
   ],
   "price": "US$2.21",
@@ -1056,7 +1062,7 @@ export default [
     "https://jlcpcb.com/partdetail/C5362283"
    ]
   ],
-  "note": "Not protected against liquid. The WeSense firmware does not read it yet",
+  "note": "Lowest drift we have found. Not protected against liquid. The WeSense firmware does not read it yet, so use the BMP390 until it does",
   "specs": [],
   "info": "BMP581"
  },
@@ -1069,6 +1075,7 @@ export default [
   "maint": "Very Good (2)",
   "drift": "±0.1 hPa/yr",
   "power": [
+   "1.3 uA at 1 Hz (low power mode)",
    "Idle: 0.55 uA deep standby, 1.0 uA standby"
   ],
   "price": "US$1.21",
@@ -1089,7 +1096,7 @@ export default [
   "status": "Untested",
   "stability": 5,
   "maint": "Very Good (2)",
-  "drift": "±0.1 hPa/yr",
+  "drift": "±0.1 hPa/yr; solder ±0.4",
   "power": [
    "Idle: 2.65 uA standby"
   ],
@@ -1217,6 +1224,7 @@ export default [
   "maint": "Very Good (2)",
   "drift": "±0.33 hPa/12 months",
   "power": [
+   "3.4 uA at 1 Hz",
    "Idle: 2 uA sleep",
    "1.65-3.6V"
   ],
@@ -1256,10 +1264,10 @@ export default [
  {
   "name": "MS5611",
   "type": "Pressure",
-  "priority": "2",
+  "priority": "Other",
   "status": "Tested",
-  "stability": 4,
-  "maint": "Very Good (2)",
+  "stability": 3,
+  "maint": "Good (2.5)",
   "drift": "±1 hPa/yr",
   "power": [
    "0.9-12.5 uA at 1 reading/s (by oversampling)",
@@ -1312,7 +1320,8 @@ export default [
    ]
   ],
   "note": "Reported erratic above 70,000 lux",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "VEML6030",
@@ -1531,7 +1540,8 @@ export default [
    ]
   ],
   "note": "Ambient light only; a cover or window over it changes the reading",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "BH1730FVC",
@@ -1652,7 +1662,7 @@ export default [
  {
   "name": "ICS-43434",
   "type": "Noise",
-  "priority": "2",
+  "priority": "No",
   "status": "Untested",
   "stability": 3,
   "maint": "High (4)",
@@ -1660,7 +1670,7 @@ export default [
   "power": [
    "490 uA at 1.8V",
    "Idle: 12 uA sleep",
-   "1.8-3.3V"
+   "1.65-3.63V"
   ],
   "price": "US$4.25",
   "links": [
@@ -1673,7 +1683,7 @@ export default [
     "https://jlcpcb.com/partdetail/C5656610"
    ]
   ],
-  "note": "I2S only.",
+  "note": "I2S only. Reported obsolete or end of life by distributors",
   "specs": [],
   "estimated": true
  },
@@ -1687,7 +1697,7 @@ export default [
   "drift": "Not found",
   "power": [
    "1.0 mA",
-   "1.8-3.3V"
+   "1.62-3.63V"
   ],
   "price": "US$9.52",
   "links": [
@@ -1720,13 +1730,14 @@ export default [
     "https://jlcpcb.com/partdetail/C255205"
    ]
   ],
-  "note": "I2S only.",
-  "specs": []
+  "note": "I2S only. Listed as obsolete",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "IM72D128",
   "type": "Noise",
-  "priority": "Other",
+  "priority": "2",
   "status": "Untested",
   "stability": 3,
   "maint": "High (4)",
@@ -1745,14 +1756,14 @@ export default [
     "https://jlcpcb.com/partdetail/C5119248"
    ]
   ],
-  "note": "PDM only. IP57 dust and water resistant",
+  "note": "Digital PDM output (ESP32 and ESP32-S3 read it, C3 and C6 do not), IP57. Needs signal processing to give decibels",
   "specs": [],
   "estimated": true
  },
  {
   "name": "IM73D122",
   "type": "Noise",
-  "priority": "Other",
+  "priority": "1",
   "status": "Untested",
   "stability": 3,
   "maint": "High (4)",
@@ -1771,7 +1782,7 @@ export default [
     "https://jlcpcb.com/partdetail/C5563886"
    ]
   ],
-  "note": "PDM only.",
+  "note": "Digital PDM output (ESP32 and ESP32-S3 read it, C3 and C6 do not), IP57. Needs signal processing to give decibels",
   "specs": [],
   "estimated": true
  },
@@ -2019,6 +2030,7 @@ export default [
   "maint": "Excellent (1)",
   "drift": "Not found",
   "power": [
+   "330 uA",
    "Idle: 0.5 uA shutdown",
    "2.7-5.5V"
   ],
@@ -2071,7 +2083,7 @@ export default [
   "status": "Untested",
   "stability": 5,
   "maint": "Excellent (1)",
-  "drift": "Not found",
+  "drift": "±0.015 % shunt change after 1000 h at 150 °C",
   "power": [
    "640 uA",
    "Idle: 5 uA max shutdown"
@@ -2088,8 +2100,7 @@ export default [
    ]
   ],
   "note": "Built-in shunt",
-  "specs": [],
-  "estimated": true
+  "specs": []
  },
  {
   "name": "INA3221",
@@ -2099,7 +2110,9 @@ export default [
   "stability": 5,
   "maint": "Excellent (1)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "350 uA"
+  ],
   "price": "US$1.68",
   "links": [
    [
@@ -2147,7 +2160,8 @@ export default [
    "I2C Address: 0x40-0x4F (configurable)",
    "Calibration: Factory calibrated, no maintenance"
   ],
-  "info": "INA219"
+  "info": "INA219",
+  "estimated": true
  },
  {
   "name": "PAC1934T-I/JQ",
@@ -2265,7 +2279,7 @@ export default [
   "priority": "2",
   "status": "Untested",
   "stability": 4,
-  "maint": "Very Good (1.5)",
+  "maint": "Very Good (2)",
   "drift": "PM 1.25 µg/m³/yr",
   "power": [
    "63 mA (6.8 mA gas and T/H only)",
@@ -2285,8 +2299,7 @@ export default [
   ],
   "note": "All-in-one convenience. No CO2. VOC/NOx components have drift caveats.",
   "specs": [
-   "T/H grade: Premium (+-0.2C, +-1.5%RH)",
-   "Module price: NZ$50-65"
+   "T/H grade: Premium (+-0.2C, +-1.5%RH)"
   ],
   "info": "SEN55"
  },
@@ -2299,7 +2312,7 @@ export default [
   "maint": "Very Good (2)",
   "drift": "PM 1.25 µg/m³/yr",
   "power": [
-   "80 mA average, 100 mA max",
+   "75 mA average, 100 mA max",
    "Idle: 3.3 mA",
    "3.3V"
   ],
@@ -2307,7 +2320,7 @@ export default [
   "links": [
    [
     "PDF",
-    "/datasheets/SEN65-SIN.pdf"
+    "/datasheets/SEN6x.pdf"
    ],
    [
     "Listing",
@@ -2330,7 +2343,7 @@ export default [
    "Idle: 0.7 mA",
    "4.5-5.5V"
   ],
-  "price": "",
+  "price": "NZ$45-55",
   "links": [
    [
     "PDF",
@@ -2339,8 +2352,7 @@ export default [
   ],
   "note": "PM, VOC, NOx, humidity, temperature",
   "specs": [
-   "T/H grade: Standard (+-0.45C, +-4.5%RH)",
-   "Module price: NZ$45-55"
+   "T/H grade: Standard (+-0.45C, +-4.5%RH)"
   ],
   "info": "SEN54"
  },
@@ -2350,8 +2362,8 @@ export default [
   "priority": "Other",
   "status": "Untested",
   "stability": 4,
-  "maint": "Very Good (1.5)",
-  "drift": "PM 2 µg/m³/yr (preliminary SEN6x datasheet)",
+  "maint": "Very Good (2)",
+  "drift": "PM 1.25 µg/m³/yr",
   "power": [
    "75 mA",
    "Idle: 3.3 mA",
@@ -2368,10 +2380,9 @@ export default [
     "https://jlcpcb.com/partdetail/C55491211"
    ]
   ],
-  "note": "PM, VOC, NOx, formaldehyde, humidity, temperature. No CO2. Preliminary datasheet",
+  "note": "PM, VOC, NOx, formaldehyde, humidity, temperature. No CO2",
   "specs": [
-   "T/H grade: Premium",
-   "Module price: NZ$80-100"
+   "T/H grade: Premium"
   ],
   "info": "SEN68"
  },
@@ -2382,23 +2393,22 @@ export default [
   "status": "Untested",
   "stability": 4,
   "maint": "Very Good (2)",
-  "drift": "PM 2 µg/m³/yr; CO2 ±(5 ppm + 0.5 %)/yr after five years (stress max ±(5 ppm + 2 %))",
+  "drift": "PM 1.25 µg/m³/yr; CO2 ±(5 ppm + 0.5 %)/yr after five years (stress max ±(5 ppm + 2 %))",
   "power": [
    "90 mA",
    "Idle: 3.3 mA",
    "3.3V"
   ],
-  "price": "",
+  "price": "NZ$70-85",
   "links": [
    [
     "PDF",
     "/datasheets/SEN6x.pdf"
    ]
   ],
-  "note": "PM, VOC, NOx, CO2, humidity, temperature. Preliminary datasheet",
+  "note": "PM, VOC, NOx, CO2, humidity, temperature",
   "specs": [
-   "T/H grade: Standard",
-   "Module price: NZ$70-85"
+   "T/H grade: Standard"
   ],
   "info": "SEN66"
  },
@@ -2409,10 +2419,10 @@ export default [
   "status": "Untested",
   "stability": 4,
   "maint": "Very Good (2)",
-  "drift": "PM 2 µg/m³/yr",
+  "drift": "PM 1.25 µg/m³/yr",
   "power": [
-   "80 mA average, 100 mA max",
-   "Idle: 3.3 mA",
+   "75 mA average, 100 mA max",
+   "Idle: 1.7 mA",
    "3.3V"
   ],
   "price": "US$26.35",
@@ -2426,7 +2436,7 @@ export default [
     "https://jlcpcb.com/partdetail/C52088895"
    ]
   ],
-  "note": "PM, CO2, humidity, temperature. Preliminary datasheet",
+  "note": "PM, CO2, humidity, temperature",
   "specs": []
  },
  {
@@ -2436,8 +2446,12 @@ export default [
   "status": "Untested",
   "stability": 4,
   "maint": "Very Good (2)",
-  "drift": "PM 2 µg/m³/yr",
-  "power": [],
+  "drift": "PM 1.25 µg/m³/yr",
+  "power": [
+   "75 mA average, 90 mA max",
+   "Idle: 1.7 mA",
+   "3.3V"
+  ],
   "price": "US$16.92",
   "links": [
    [
@@ -2565,10 +2579,10 @@ export default [
   "priority": "No",
   "status": "Untested",
   "stability": 3,
-  "maint": "Excellent (1)",
+  "maint": "Good (2.5)",
   "drift": "RH 0.5 %/yr, pressure ±1.0 hPa/yr",
   "power": [
-   "2.8 uA at 1 Hz",
+   "3.6 uA at 1 Hz (pressure, humidity, temperature)",
    "Idle: 0.1 uA sleep",
    "1.71-3.6V"
   ],
@@ -2724,35 +2738,7 @@ export default [
    ]
   ],
   "note": "Humidity drift figure is higher than our picks",
-  "specs": [],
-  "info": "GXHT40AD"
- },
- {
-  "name": "HPP845E031R4",
-  "type": "Temperature and Humidity",
-  "priority": "No",
-  "status": "Untested",
-  "stability": 3,
-  "maint": "Good (2.5)",
-  "drift": "Not found",
-  "power": [
-   "14 uA"
-  ],
-  "price": "US$3.25",
-  "links": [
-   [
-    "PDF",
-    "/datasheets/HPP845E031.pdf"
-   ],
-   [
-    "Listing",
-    "https://jlcpcb.com/partdetail/C3664360"
-   ]
-  ],
-  "note": "No published drift figure",
-  "specs": [],
-  "info": "HPP845E031R4",
-  "estimated": true
+  "specs": []
  },
  {
   "name": "AHT30",
@@ -2760,20 +2746,22 @@ export default [
   "priority": "No",
   "status": "Untested",
   "stability": 2,
-  "maint": "Low (5)",
-  "drift": "Not found",
+  "maint": "Low (4.5)",
+  "drift": "RH <1 %/yr, T <0.1 °C/yr",
   "power": [],
   "price": "US$0.71",
   "links": [
+   [
+    "PDF",
+    "/datasheets/AHT30.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C45354925"
    ]
   ],
-  "note": "Same family as the AHT20",
-  "specs": [],
-  "info": "AHT30",
-  "estimated": true
+  "note": "Higher drift than our picks",
+  "specs": []
  },
  {
   "name": "CHT40MEMS",
@@ -2809,7 +2797,8 @@ export default [
   "links": [],
   "note": "Budget capacitive part",
   "specs": [],
-  "info": "CHT832x"
+  "info": "CHT832x",
+  "estimated": true
  },
  {
   "name": "DHT22 / AM2302",
@@ -2823,7 +2812,8 @@ export default [
   "price": "",
   "links": [],
   "note": "1-wire only. Poor accuracy and stability; proprietary 1-wire bus",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "AS6221",
@@ -2857,7 +2847,7 @@ export default [
  {
   "name": "ADT7420",
   "type": "Temperature Only",
-  "priority": "No",
+  "priority": "Other",
   "status": "Untested",
   "stability": 5,
   "maint": "Excellent (1)",
@@ -2878,13 +2868,12 @@ export default [
    ]
   ],
   "note": "Temperature only",
-  "specs": [],
-  "info": "ADT7420"
+  "specs": []
  },
  {
   "name": "ADT7422",
   "type": "Temperature Only",
-  "priority": "No",
+  "priority": "Other",
   "status": "Untested",
   "stability": 5,
   "maint": "Excellent (1)",
@@ -2906,8 +2895,7 @@ export default [
    ]
   ],
   "note": "Temperature only",
-  "specs": [],
-  "info": "ADT7422"
+  "specs": []
  },
  {
   "name": "MCP9808",
@@ -2933,17 +2921,19 @@ export default [
    ]
   ],
   "note": "Needs field calibration",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "TMP112",
   "type": "Temperature Only",
-  "priority": "No",
+  "priority": "Other",
   "status": "Untested",
   "stability": 4,
   "maint": "Very Good (2)",
-  "drift": "Not found",
+  "drift": "±0.0625 °C (DRL) or ±0.125 °C (DPW), accelerated life test",
   "power": [
+   "3.2 uA average at 1 Hz",
    "Idle: 0.35 uA max shutdown"
   ],
   "price": "US$0.52",
@@ -2958,9 +2948,7 @@ export default [
    ]
   ],
   "note": "Factory calibrated; no user calibration needed",
-  "specs": [],
-  "info": "TMP112",
-  "estimated": true
+  "specs": []
  },
  {
   "name": "P3T1755",
@@ -3001,7 +2989,7 @@ export default [
   "drift": "Not found",
   "power": [
    "600 uA while converting",
-   "Idle: 3.5 uA shutdown",
+   "Idle: 1.65 uA shutdown",
    "2.7-3.3V"
   ],
   "price": "US$9.52",
@@ -3129,7 +3117,7 @@ export default [
   "maint": "Medium (3)",
   "drift": "Not found",
   "power": [
-   "25 mA average, 200 mA peak"
+   "20 mA average, 155 mA peak"
   ],
   "price": "US$46.81",
   "links": [
@@ -3171,7 +3159,8 @@ export default [
    ]
   ],
   "note": "Automatic correction",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "S88",
@@ -3242,7 +3231,8 @@ export default [
    "Technology: Single-Channel NDIR",
    "Calibration: 15 days ABC cycle"
   ],
-  "info": "CM1106-C"
+  "info": "CM1106-C",
+  "estimated": true
  },
  {
   "name": "C8 CO2 sensor (AliExpress)",
@@ -3256,7 +3246,7 @@ export default [
   "price": "",
   "links": [
    [
-    "PDF",
+    "Listing photos",
     "/datasheets/Aliexpress%20C8%20CO2%20Sensor.pdf"
    ]
   ],
@@ -3277,7 +3267,8 @@ export default [
   "price": "",
   "links": [],
   "note": "UART only. Single-channel NDIR that depends on automatic correction",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "GMT/GMP (Vaisala)",
@@ -3302,15 +3293,9 @@ export default [
   "stability": 3,
   "maint": "Good (2.5)",
   "drift": "Not found",
-  "power": [
-   "2.7-3.3V"
-  ],
+  "power": [],
   "price": "US$15.19",
   "links": [
-   [
-    "PDF",
-    "/datasheets/BMV080.pdf"
-   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C17389571"
@@ -3433,7 +3418,8 @@ export default [
   ],
   "note": "Same drift and cleaning issues as PMS5003.",
   "specs": [],
-  "info": "SDS011"
+  "info": "SDS011",
+  "estimated": true
  },
  {
   "name": "HPMA115S0-HLO",
@@ -3487,6 +3473,7 @@ export default [
   "maint": "Good (2.5)",
   "drift": "±0.7 hPa/12 months",
   "power": [
+   "3.4 uA at 1 Hz",
    "Idle: 2 uA sleep",
    "1.65-3.6V"
   ],
@@ -3644,7 +3631,7 @@ export default [
   "status": "Untested",
   "stability": 3,
   "maint": "Good (2.5)",
-  "drift": "±1 hPa/yr",
+  "drift": "±1 hPa/yr; solder ±1.5",
   "power": [
    "210 uA while measuring",
    "Idle: 1 uA"
@@ -3709,9 +3696,9 @@ export default [
   "type": "Pressure",
   "priority": "No",
   "status": "Untested",
-  "stability": 4,
-  "maint": "Excellent (1.5)",
-  "drift": "Not found",
+  "stability": 1,
+  "maint": "Low (5)",
+  "drift": "±30 hPa/yr",
   "power": [
    "1.5-3.6V"
   ],
@@ -3726,9 +3713,8 @@ export default [
     "https://jlcpcb.com/partdetail/C2887941"
    ]
   ],
-  "note": "Depth sensor",
-  "specs": [],
-  "info": "MS583730BA01-50"
+  "note": "Depth sensor; drifts far more than any air pressure pick",
+  "specs": []
  },
  {
   "name": "LPS25HB",
@@ -3736,7 +3722,7 @@ export default [
   "priority": "No",
   "status": "Untested",
   "stability": 3,
-  "maint": "Very Good (2)",
+  "maint": "Good (2.5)",
   "drift": "Not found",
   "power": [
    "4.5 uA",
@@ -3757,31 +3743,6 @@ export default [
   "note": "Maker advises a one-point calibration after soldering",
   "specs": [],
   "info": "LPS25HB",
-  "estimated": true
- },
- {
-  "name": "HSFPAR004A",
-  "type": "Pressure",
-  "priority": "No",
-  "status": "Untested",
-  "stability": 2,
-  "maint": "Medium (3)",
-  "drift": "Not found",
-  "power": [],
-  "price": "US$2.68",
-  "links": [
-   [
-    "PDF",
-    "/datasheets/HSFPAR004A.pdf"
-   ],
-   [
-    "Listing",
-    "https://jlcpcb.com/partdetail/C470800"
-   ]
-  ],
-  "note": "No published drift figure",
-  "specs": [],
-  "info": "HSFPAR004A",
   "estimated": true
  },
  {
@@ -3821,7 +3782,7 @@ export default [
     "https://jlcpcb.com/partdetail/C54429"
    ]
   ],
-  "note": "No published drift figure",
+  "note": "No published drift figure. Listed as discontinued by NXP",
   "specs": [],
   "info": "MPL3115A2R1",
   "estimated": true
@@ -3874,7 +3835,7 @@ export default [
   "priority": "No",
   "status": "Supported, untested",
   "stability": 3,
-  "maint": "Good (2)",
+  "maint": "Good (2.5)",
   "drift": "±1.0 hPa/yr",
   "power": [
    "2.8 uA at 1 reading/s",
@@ -3907,7 +3868,8 @@ export default [
   "price": "",
   "links": [],
   "note": "Old part with temperature-related drift",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "VEML6075",
@@ -3932,8 +3894,9 @@ export default [
     "https://jlcpcb.com/partdetail/C75329"
    ]
   ],
-  "note": "Discontinued",
-  "specs": []
+  "note": "Discontinued. Obsolete",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "SI1145",
@@ -3998,7 +3961,8 @@ export default [
   "price": "",
   "links": [],
   "note": "analogue only. Analogue output; degrades in sunlight",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "I2C decibel meter module",
@@ -4012,7 +3976,8 @@ export default [
   "price": "",
   "links": [],
   "note": "Ready-made dB(A) module, about US$30 to 50",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "MAX9814",
@@ -4026,7 +3991,8 @@ export default [
   "price": "",
   "links": [],
   "note": "analogue only. Analogue microphone amplifier",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "ACS712",
@@ -4040,7 +4006,8 @@ export default [
   "price": "",
   "links": [],
   "note": "analogue only. Analogue Hall sensor, noisy, needs offset calibration",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "SGP41",
@@ -4073,7 +4040,8 @@ export default [
    "I2C Address: 0x59",
    "Calibration: 12 hours conditioning"
   ],
-  "info": "SGP41"
+  "info": "SGP41",
+  "estimated": true
  },
  {
   "name": "SGP40",
@@ -4101,7 +4069,8 @@ export default [
   ],
   "note": "Same as SGP41 but without NOx.",
   "specs": [],
-  "info": "SGP40"
+  "info": "SGP40",
+  "estimated": true
  },
  {
   "name": "BME690",
@@ -4128,8 +4097,7 @@ export default [
    ]
   ],
   "note": "Gas readings are relative scores, not concentrations",
-  "specs": [],
-  "estimated": true
+  "specs": []
  },
  {
   "name": "BME688",
@@ -4324,7 +4292,8 @@ export default [
   "price": "",
   "links": [],
   "note": "Probes wear out in about 2 years",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "Electrochemical HCHO modules",
@@ -4338,7 +4307,8 @@ export default [
   "price": "",
   "links": [],
   "note": "Probes wear out in about 2 years",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "Electrochemical SO2 modules",
@@ -4352,17 +4322,22 @@ export default [
   "price": "",
   "links": [],
   "note": "Probes wear out in about 2 years and need calibration",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "SEN69C",
   "type": "Multi-Sensor Modules",
-  "priority": "No",
+  "priority": "Other",
   "status": "Untested",
   "stability": 4,
   "maint": "Very Good (2)",
-  "drift": "Not found",
-  "power": [],
+  "drift": "PM 1.25 µg/m³/yr",
+  "power": [
+   "75 mA average, 100 mA max",
+   "Idle: 3.3 mA",
+   "3.3V"
+  ],
   "price": "US$62.47",
   "links": [
    [
@@ -4375,8 +4350,6 @@ export default [
    ]
   ],
   "note": "Datasheet life over 10 years; the formaldehyde sensor over 6",
-  "specs": [],
-  "info": "SEN69C",
-  "estimated": true
+  "specs": []
  }
 ]
