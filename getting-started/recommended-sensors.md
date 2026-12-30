@@ -1,4 +1,6 @@
-# Recommended Sensors
+---
+outline: [2, 3]
+---
 
 ## Sensor Selection Philosophy
 
@@ -13,6 +15,15 @@ When selecting sensors for WeSense, we prioritise in this order:
 Select the **i** beside a sensor to see its drift, maintenance, temporary errors, permanent damage and evidence. "Not found" means we found no statement either way. [Calibration and Contamination](/getting-started/sensor-accuracy) explains how sensors lose accuracy and how to fix them.
 
 Read [Why Durability Over Accuracy](/data/why-durability-over-accuracy) for the detailed evidence behind this approach.
+
+### Reading the Tables
+
+Every sensor we have compared is in one of the four priority groups below.
+
+- **Tested**: run by WeSense. **Supported, untested**: the firmware has a driver for it, but we have not run it. **Untested**: neither.
+- **Drift** is the maker's figure, not one we have measured. Accelerated tests (hours at high temperature) cannot be compared with per-year figures. "Not found" does not mean the part does not drift.
+- **Power** is for the bare sensor at 25°C: while measuring, idle and supply voltage. Breakout boards add regulators and LEDs that often draw more.
+- **Price** in NZ$ is a typical module; in US$ it is a single chip at JLCPCB (December 2026).
 
 ### Maintenance Score Definitions
 
@@ -37,77 +48,306 @@ Read [Why Durability Over Accuracy](/data/why-durability-over-accuracy) for the 
 
 ---
 
-Parts marked (untested) have not been run by WeSense; (supported, untested) means the firmware has a driver for the part. [Every sensor considered](#every-sensor-considered) lists all the parts compared.
+## Sensors by Priority
 
-## Best-in-Class Sensors (Priority 0)
-
-| Sensor | Type | Calibration | Stability | Maint Score | Price (NZD) |
-|--------|------|-------------|-----------|-------------|-------------|
-| **TMP117** <SensorInfo s="TMP117"/> | Temp | None | 5-star | Excellent (1) | $20-26 |
+### Priority 0: Best in Class
 
 Priority 0 sensors are special affordable best-in-class sensors with lifetime drift avoidance, no maintenance, zero calibration requirements and higher accuracy than Priority 1 sensors.
 
-## Recommended Sensors (Priority 1)
+| Sensor | Drift | Power | Price | Datasheet | Notes |
+|--------|-------|-------|-------|-----------|-------|
+| **TMP117** <SensorInfo s="TMP117"/><br>Tested<br>5-star · Excellent (1)<br>*Temperature Only* | ±0.03 °C after 1000 h at 150 °C | 135 uA (3.5 uA average at 1 reading/s)<br>Idle: 0.15 uA<br>1.8-5.5V | NZ$20-26 | [PDF](/datasheets/TMP117.pdf) · [Listing](https://jlcpcb.com/partdetail/C699536) | Temperature only; pair it with a humidity sensor |
+
+### Priority 1: Recommended
 
 These are the sensors we recommend for new builds. All have zero ongoing maintenance and minimal or no drift, except that CO2 sensors need [fresh air or an occasional calibration](/getting-started/co2-calibration). These are excellent sensors and are what we recommend you buy if you can afford them.
 
-| Sensor | Type | Calibration | Stability | Maint Score | Price (NZD) |
-|--------|------|-------------|-----------|-------------|-------------|
-| **SHT45** <SensorInfo s="SHT45"/> | Temp + Humidity | None | 5-star | Excellent (1) | $11-22 |
-| **SCD30** <SensorInfo s="SCD30"/> | CO2 | One-time FRC recommended | 5-star | Excellent (1.5) | $15-20 |
-| **SPS30** <SensorInfo s="SPS30"/> (untested) | PM2.5/PM10 | None | 5-star | Excellent (1) | $43 |
-| **INA226** <SensorInfo s="INA226"/> (untested) | Power | None | 5-star | Excellent (1) | $4-10 |
-| **BMP390** <SensorInfo s="BMP390"/> | Pressure | One-time offset (optional) | 4-star | Very Good (2) | $5-12 |
-| **TSL2591** <SensorInfo s="TSL2591"/> (untested) | Light | None | 4-star | Very Good (2) | $4-8 |
-| **LTR-390UV** <SensorInfo s="LTR-390UV"/> (untested) | UV | None | 4-star | Very Good (2) | $12 |
-| **INMP441** <SensorInfo s="INMP441"/> (untested) | Noise | None (needs DSP) | 3-star | High (4)* | $2-6 |
+| Sensor | Drift | Power | Price | Datasheet | Notes |
+|--------|-------|-------|-------|-----------|-------|
+| **SHT45** <SensorInfo s="SHT45"/><br>Tested<br>5-star · Excellent (1)<br>*Temperature and Humidity* | RH <0.2 %/yr, T <0.03 °C/yr | 320 uA (2.2 uA average at 1 reading/s)<br>Idle: 0.08 uA<br>1.08-3.6V. Heater off. The heater draws up to 100 mA | NZ$11-22 | [PDF](/datasheets/SHT4x.pdf) · [Listing](https://jlcpcb.com/partdetail/C5360602) | Filtered version (AD1F) recommended |
+| **SCD30** <SensorInfo s="SCD30"/><br>Tested<br>5-star · Excellent (1.5)<br>*CO2* | ±50 ppm over lifetime with calibration | 19 mA average (1 reading/2s), 75 mA peak<br>Idle: not specified<br>3.3-5.5V | NZ$15-20 | [PDF](/datasheets/SCD30.pdf) · [Listing](https://jlcpcb.com/partdetail/C1519271) | One-time FRC recommended. Dual-channel NDIR, for indoor air quality |
+| **SPS30** <SensorInfo s="SPS30"/><br>Untested<br>5-star · Excellent (1)<br>*Particulate Matter* | Max ±1.25 µg/m³/yr (±1.25 % above 100) | 55 mA, 80 mA while the fan starts<br>Idle: 38 uA sleep, 330 uA idle<br>4.5-5.5V. Needs 8-30s to start; longer in clean air | NZ$43 | [PDF](/datasheets/SPS30.pdf) · [Listing](https://jlcpcb.com/partdetail/C5900567) | Dust, smoke and pollen. The fan cleans itself weekly |
+| **INA226** <SensorInfo s="INA226"/><br>Untested<br>5-star · Excellent (1)<br>*Power Monitoring* | Not found | 330 uA<br>Idle: 0.5 uA<br>2.7-5.5V | NZ$4-10 | [PDF](/datasheets/INA226.pdf) · [Listing](https://jlcpcb.com/partdetail/C49851) |  |
+| **BMP390** <SensorInfo s="BMP390"/><br>Tested<br>4-star · Very Good (2)<br>*Pressure* | ±0.16 hPa/12 months; solder up to 0.8 | 3.2-46 uA at 1 reading/s (by oversampling)<br>Idle: 1.4 uA<br>1.65-3.6V | NZ$5-12 | [PDF](/datasheets/BMP390.pdf) · [Listing](https://jlcpcb.com/partdetail/C2684802) | One-time offset (optional) |
+| **TSL2591** <SensorInfo s="TSL2591"/><br>Untested<br>4-star · Very Good (2)<br>*Light* | Not found | 275 uA<br>Idle: 2.3 uA<br>2.7-3.6V | NZ$4-8 | [PDF](/datasheets/TSL2591.pdf) · [Listing](https://jlcpcb.com/partdetail/C176812) |  |
+| **LTR-390UV** <SensorInfo s="LTR-390UV"/><br>Untested<br>4-star · Very Good (2)<br>*UV* | Not found | 110 uA<br>Idle: 1 uA<br>1.7-3.6V. At 2.8V | NZ$12 | [PDF](/datasheets/LTR-390UV.pdf) · [Listing](https://jlcpcb.com/partdetail/C492374) |  |
+| **INMP441** <SensorInfo s="INMP441"/><br>Untested<br>3-star · High (4)*<br>*Noise* | Not found | 2.2 mA<br>Idle: 4.5 uA<br>1.62-3.63V. At 3.3V | NZ$2-6 | [PDF](/datasheets/INMP441.pdf) · [Listing](https://jlcpcb.com/partdetail/C5438445) | I2S only. Needs signal processing to give decibels |
 
 *Noise sensors have no zero-maintenance option due to DSP requirements. Component is stable.
 
 **Note on 4-star stability:** BMP390, TSL2591, and LTR-390UV have 4-star stability because no 5-star option exists in their categories. They are still zero-maintenance but may exhibit very minor drift over many years.
 
-### Air Quality Monitoring
+Particulate sensors use far more power than anything else because of the fan. On a battery, run one briefly every 10-15 minutes and sleep it in between.
 
-Air quality can be measured several ways. We recommend CO2 and PM as primary indicators:
+### Priority 2: Alternatives
 
-| Metric | What It Measures | Best Sensor | Stability | Recommended? |
-|--------|------------------|-------------|-----------|--------------|
-| **CO2** | Indoor ventilation quality | SCD30 <SensorInfo s="SCD30"/> | 5-star | YES - Primary indicator |
-| **PM2.5/PM10** | Particulate pollution (dust, smoke, pollen) | SPS30 <SensorInfo s="SPS30"/> | 5-star | YES - Primary indicator |
-| **VOC Index** | Volatile organic compounds | SGP41 <SensorInfo s="SGP41"/> | 2-star | NO - See "Supported But Not Recommended" |
+Sensors worth considering: drift close to the Priority 1 pick or already supported by our firmware, and, for types where no maker publishes drift (light, UV, noise, power), no known problem. Several beat a Priority 1 pick on paper but have not been run or are not read by the firmware yet.
 
----
+#### Temperature and Humidity
 
-## Alternative Sensors (Priority 2)
+| Sensor | Drift | Power | Price | Datasheet | Notes |
+|--------|-------|-------|-------|-----------|-------|
+| **SHT41** <SensorInfo s="SHT41"/><br>Tested<br>5-star | RH <0.2 %/yr, T <0.03 °C/yr | 320 uA (2.2 uA average at 1 reading/s)<br>Idle: 0.08 uA<br>1.08-3.6V. Heater off. The heater draws up to 100 mA | NZ$4-8 | [PDF](/datasheets/SHT4x.pdf) · [Listing](https://jlcpcb.com/partdetail/C7461861) | Same stability as SHT45, just lower accuracy. Budget option. |
+| **SHT43**<br>Supported, untested | RH <0.2 %/yr, T <0.01 °C/yr | — | US$8.42 | [PDF](/datasheets/SHT4x.pdf) · [Listing](https://jlcpcb.com/partdetail/C7461864) | Calibration traceable to ISO 17025 |
+| **HDC3022**<br>Untested | RH ±0.19 or ±0.25 %/yr by variant, T ±0.03 °C/yr | — | US$5.87 | [Listing](https://jlcpcb.com/partdetail/C17434731) | Filter cover. Can correct RH offset with its heater |
+| **HDC3020**<br>Untested | RH ±0.19 or ±0.25 %/yr by variant, T ±0.03 °C/yr | — | US$1.93 | [Listing](https://jlcpcb.com/partdetail/C7472806) | Can correct RH offset with its heater |
+| **SHT40** <SensorInfo s="SHT40"/><br>Tested<br>5-star | RH <0.25 %/yr, T <0.03 °C/yr | 320 uA (2.2 uA average at 1 reading/s)<br>Idle: 0.08 uA<br>1.08-3.6V. Heater off. The heater draws up to 100 mA | US$3-8 | [PDF](/datasheets/SHT4x.pdf) · [Listing](https://jlcpcb.com/partdetail/C2848306) | Same stability and typical accuracy as SHT41, with a wider worst-case humidity error. |
+| **SHT31**<br>Untested | RH <0.25 %/yr (max <0.5), T <0.03 °C/yr max | — | US$4.59 | [Listing](https://jlcpcb.com/partdetail/C80862) |  |
+| **SHT35**<br>Untested | RH <0.25 %/yr (max <0.5), T <0.03 °C/yr max | — | US$9.93 | [Listing](https://jlcpcb.com/partdetail/C2832040) |  |
+| **SHT85**<br>Untested | RH <0.25 %/yr, T <0.03 °C/yr max | — | US$34.55 | [Listing](https://jlcpcb.com/partdetail/C779800) | Pluggable and filtered |
+| **SHTC3**<br>Untested | RH <0.25 %/yr, T <0.02 °C/yr | — | US$2.37 | [PDF](/datasheets/SHTC3.pdf) · [Listing](https://jlcpcb.com/partdetail/C2880044) |  |
+| **SHT20**<br>Untested | RH <0.25 %/yr, T <0.02 °C/yr | — | US$5.77 | [Listing](https://jlcpcb.com/partdetail/C53865) |  |
+| **SHT21**<br>Untested | RH <0.25 %/yr, T <0.02 °C/yr | — | US$9.02 | [Listing](https://jlcpcb.com/partdetail/C45324640) |  |
+| **HDC2010**<br>Untested | RH ±0.25 %/yr | — | US$0.86 | [Listing](https://jlcpcb.com/partdetail/C477922) |  |
+| **HDC1080**<br>Untested | RH ±0.25 %/yr | — | US$3.17 | [Listing](https://jlcpcb.com/partdetail/C82227) |  |
+| **ENS210**<br>Untested | RH 0.25 %/yr, T 0.005 °C/yr | — | US$1.65 | [Listing](https://jlcpcb.com/partdetail/C2991202) | The temperature figure is unusually low |
+| **SI7021**<br>Untested | RH <0.25 %/yr | — | US$8.68 | [Listing](https://jlcpcb.com/partdetail/C132603) |  |
+| **GXHT30C**<br>Untested | RH <0.25 %/yr, T <0.03 °C/yr | — | US$0.95 | [Listing](https://jlcpcb.com/partdetail/C2913569) |  |
 
-These sensors work well but have minor caveats compared to Priority 1 options. However they are still solid options — if you're on a budget, these are what you buy.
+#### Temperature Only
 
-| Sensor | Type | Calibration | Stability | Caveat | Price (NZD) |
-|--------|------|-------------|-----------|--------|-------------|
-| **MS5611** <SensorInfo s="MS5611"/> | Pressure | None | 4-star | Drifts about six times more per year than the BMP390, by their datasheets. | $7 |
-| **SCD40/41** <SensorInfo s="SCD4x"/> | CO2 | One-time FRC recommended | 4-star | PAS technology, slightly less stable than SCD30's dual-channel NDIR. | $20-53 |
-| **SHT41** <SensorInfo s="SHT41"/> | Temp + Humidity | None | 5-star | Same stability as SHT45, just lower accuracy. Budget option. | $4-8 |
-| **SHT40** <SensorInfo s="SHT40"/> | Temp + Humidity | None | 5-star | Same stability and typical accuracy as SHT41, with a wider worst-case humidity error. | US$3-8 |
-| **BMP388** <SensorInfo s="BMP388"/> (supported, untested) | Pressure | One-time offset (optional) | 4-star | About twice the BMP390's rated drift. | Not found |
-| **SEN55** <SensorInfo s="SEN55"/> (untested) | Multi (PM/VOC/NOx/T/H) | None | 4-star | All-in-one convenience. No CO2. VOC/NOx components have drift caveats. | $65-80 |
-| **INA219** <SensorInfo s="INA219"/> (supported, untested) | Power | None | 5-star | Same stability as INA226, lower precision. Budget option. | $1-5 |
+| Sensor | Drift | Power | Price | Datasheet | Notes |
+|--------|-------|-------|-------|-----------|-------|
+| **MAX31889**<br>Untested | 0.015 °C after 1000 h at 70 °C | — | US$7.57 | [Listing](https://jlcpcb.com/partdetail/C7460595) | Accelerated test, not comparable with the TI figures |
+| **TMP116**<br>Untested | ±0.02 °C after 300 h at 150 °C | — | US$2.41 | [Listing](https://jlcpcb.com/partdetail/C2691433) | Shorter test than TMP117 and TMP119 |
+| **TMP119**<br>Untested | ±0.03 °C after 1000 h at 150 °C | — | US$3.88 | [Listing](https://jlcpcb.com/partdetail/C22428347) |  |
+| **STS40**<br>Untested | <0.03 °C/yr | — | US$0.70 | [Listing](https://jlcpcb.com/partdetail/C3663556) |  |
+| **STS35**<br>Untested | Max <0.03 °C/yr | — | US$2.48 | [Listing](https://jlcpcb.com/partdetail/C7461886) |  |
+| **TMP1075DR**<br>Untested | 0.0625 °C after 500 h at 150 °C | — | US$7.75 | [Listing](https://jlcpcb.com/partdetail/C2878381) |  |
 
----
+#### CO2
 
-## Supported But Not Recommended
+| Sensor | Drift | Power | Price | Datasheet | Notes |
+|--------|-------|-------|-------|-----------|-------|
+| **SCD41** <SensorInfo s="SCD4x"/><br>Tested<br>4-star | ±(5 ppm + 0.5 %)/yr with ASC | 15 mA (every 5s), 3.2 mA (every 30s), 0.45 mA (every 5 min, SCD41 only)<br>Idle: not specified<br>2.4-5.5V. At 3.3V. 175 mA peak | NZ$20-53 | [PDF](/datasheets/SCD4x.pdf) · [Listing](https://jlcpcb.com/partdetail/C3659362) | One-time FRC recommended. PAS technology, slightly less stable than SCD30's dual-channel NDIR. |
+| **SCD40** <SensorInfo s="SCD4x"/><br>Tested<br>4-star | ±(5 ppm + 0.5 %) extra after five years with ASC | 15 mA (every 5s), 3.2 mA (every 30s), 0.45 mA (every 5 min, SCD41 only)<br>Idle: not specified<br>2.4-5.5V. At 3.3V. 175 mA peak | NZ$20-53 | [PDF](/datasheets/SCD4x.pdf) · [Listing](https://jlcpcb.com/partdetail/C3659421) | One-time FRC recommended. PAS technology, slightly less stable than SCD30's dual-channel NDIR. |
+| **SCD43**<br>Supported, untested | ±(5 ppm + 0.5 %)/yr | — | US$17.84 | [Listing](https://jlcpcb.com/partdetail/C50182965) |  |
+| **PASCO2V01**<br>Untested | 1 %/yr of reading with ABOC on | — | US$56.19 | [Listing](https://jlcpcb.com/partdetail/C3659366) | Also needs a 12 V supply |
 
-These sensors are supported by the firmware and we will log data from them if present, but we do not recommend purchasing them for new builds due to maintenance or drift concerns.
+#### Particulate Matter
 
-| Sensor | Type | Maint Score | Stability | Why Not Recommended |
-|--------|------|-------------|-----------|---------------------|
-| **SGP41** <SensorInfo s="SGP41"/> (supported, untested) | VOC/NOx | High (4) | 2-star | Provides relative index only, not absolute measurements. Relies on algorithmic compensation. Useful for detecting sudden changes but not reliable for long-term absolute readings. |
-| **SGP40** <SensorInfo s="SGP40"/> (untested) | VOC | High (4) | 2-star | Same as SGP41 but without NOx. |
-| **BME680** <SensorInfo s="BME680"/> | VOC + T/H/P | Medium (3.5) | 2-star | VOC requires 48h burn-in and BSEC library. T/H/P sensors are low priority compared to dedicated sensors. |
-| **PMS5003** <SensorInfo s="PMS5003"/> | PM | Low (4.5) | 2-star | Drifts due to optical fouling. Requires periodic cleaning. Lifespan limited by internal fan. Use SPS30 instead. |
-| **SDS011** <SensorInfo s="SDS011"/> (untested) | PM | Low (4.5) | 2-star | Same drift and cleaning issues as PMS5003. |
-| **AHT20** <SensorInfo s="AHT20"/> (supported, untested) | T/H | Low (4.5) | 2-star | Moderate drift. Poor long-term confidence. Use SHT4x instead. |
-| **BMP280** <SensorInfo s="BMP280"/> (supported, untested) | Pressure | Good (2) | 3-star | High solder drift risk. Needs one-time offset calibration. Use BMP390 or MS5611 instead. |
-| **CM1106-C** <SensorInfo s="CM1106-C"/> | CO2 | Low (5) | 1-star | Single-channel NDIR with ABC. Not recommended for 24/7 indoor spaces where fresh air exposure cannot be guaranteed. |
+| Sensor | Drift | Power | Price | Datasheet | Notes |
+|--------|-------|-------|-------|-----------|-------|
+| **SEN50**<br>Untested | Max 1.25 µg/m³/yr (1.25 % above 100) | — | US$16.49 | [PDF](/datasheets/SEN5x.pdf) · [Listing](https://jlcpcb.com/partdetail/C7000490) |  |
+
+#### Pressure
+
+| Sensor | Drift | Power | Price | Datasheet | Notes |
+|--------|-------|-------|-------|-----------|-------|
+| **BMP581** <SensorInfo s="BMP581"/><br>Untested | ±0.1 hPa/yr; solder ±0.3 | — | US$2.21 | [PDF](/datasheets/BMP581.pdf) · [Listing](https://jlcpcb.com/partdetail/C5362283) | Not protected against liquid. The WeSense firmware does not read it yet |
+| **BMP580** <SensorInfo s="BMP580"/><br>Untested | ±0.1 hPa/yr | — | US$1.21 | [Listing](https://jlcpcb.com/partdetail/C22391138) | No public datasheet; figure from Bosch's website. The WeSense firmware does not read it yet |
+| **ICP-20100**<br>Untested | ±0.1 hPa/yr | — | US$1.75 | [Listing](https://jlcpcb.com/partdetail/C5343527) | One distributor lists it as obsolete |
+| **SPA06-003**<br>Untested | ±0.1 hPa/12 months; solder ±0.3 | — | US$0.74 | [Listing](https://jlcpcb.com/partdetail/C30589048) | Maker's claim, no independent check |
+| **SPL07-003**<br>Untested | ±0.1 hPa/12 months | — | US$0.88 | [Listing](https://jlcpcb.com/partdetail/C3253727) | Maker's claim, no independent check |
+| **BMP585** <SensorInfo s="BMP585"/><br>Untested | ±0.15 hPa/yr (Bosch website: ±0.2) | — | US$3.58 | [PDF](/datasheets/BMP585.pdf) · [Listing](https://jlcpcb.com/partdetail/C18184976) | Gel-filled, liquid resistant. The WeSense firmware does not read it yet |
+| **LPS22HH** <SensorInfo s="LPS22HH"/><br>Untested | ±0.33 hPa/yr; solder ±0.5 | — | US$5.20 | [PDF](/datasheets/LPS22HH.pdf) · [Listing](https://jlcpcb.com/partdetail/C2827824) |  |
+| **BMP388** <SensorInfo s="BMP388"/><br>Supported, untested<br>4-star | ±0.33 hPa/12 months | — | — | [PDF](/datasheets/BMP388.pdf) | One-time offset (optional). About twice the BMP390's rated drift. |
+| **SPL16-001**<br>Untested | 0.5 hPa/12 months | — | US$3.63 | [Listing](https://jlcpcb.com/partdetail/C2684430) |  |
+| **MS5611** <SensorInfo s="MS5611"/><br>Tested<br>4-star | ±1 hPa/yr | 0.9-12.5 uA at 1 reading/s (by oversampling)<br>Idle: 0.02 uA<br>1.8-3.6V. 1.4 mA peak | NZ$7 | [PDF](/datasheets/MS5611.pdf) · [Listing](https://jlcpcb.com/partdetail/C15639) | Drifts about six times more per year than the BMP390, by their datasheets. |
+
+#### Light
+
+| Sensor | Drift | Power | Price | Datasheet | Notes |
+|--------|-------|-------|-------|-----------|-------|
+| **VEML7700**<br>Untested | Not found | — | US$1.08 | [Listing](https://jlcpcb.com/partdetail/C504893) | Reported erratic above 70,000 lux |
+| **VEML6030**<br>Untested | Not found | — | US$0.78 | [Listing](https://jlcpcb.com/partdetail/C132182) |  |
+| **VEML6035**<br>Untested | Not found | — | US$1.49 | [Listing](https://jlcpcb.com/partdetail/C2655158) |  |
+| **OPT3004**<br>Untested | Not found | — | US$0.80 | [Listing](https://jlcpcb.com/partdetail/C5220076) | Close match to the human eye |
+| **OPT4001**<br>Untested | Not found | — | US$1.99 | [Listing](https://jlcpcb.com/partdetail/C17612395) |  |
+| **OPT3001**<br>Untested | Not found | — | US$27.00 | [Listing](https://jlcpcb.com/partdetail/C2876782) |  |
+| **LTR-329ALS-01**<br>Untested | Not found | — | US$0.55 | [Listing](https://jlcpcb.com/partdetail/C284894) |  |
+| **LTR-303ALS-01**<br>Untested | Not found | — | US$0.53 | [Listing](https://jlcpcb.com/partdetail/C364577) |  |
+| **BH1750FVI**<br>Untested | Not found | — | US$0.92 | [PDF](/datasheets/BH1750.pdf) · [Listing](https://jlcpcb.com/partdetail/C78960) |  |
+| **BH1730FVC**<br>Untested | Not found | — | US$0.59 | [Listing](https://jlcpcb.com/partdetail/C79616) |  |
+| **APDS-9306-065**<br>Untested | Not found | — | US$0.88 | [Listing](https://jlcpcb.com/partdetail/C2649498) |  |
+| **AS7341**<br>Untested | Not found | — | US$7.51 | [Listing](https://jlcpcb.com/partdetail/C2649486) | 11 spectral channels |
+| **TSL25721FN**<br>Untested | Not found | — | US$2.23 | [Listing](https://jlcpcb.com/partdetail/C22413983) |  |
+
+#### UV
+
+| Sensor | Drift | Power | Price | Datasheet | Notes |
+|--------|-------|-------|-------|-----------|-------|
+| **AS7331**<br>Untested | Not found | — | US$4.91 | [Listing](https://jlcpcb.com/partdetail/C5793699) | Separate UVA, UVB and UVC channels |
+
+#### Noise
+
+| Sensor | Drift | Power | Price | Datasheet | Notes |
+|--------|-------|-------|-------|-----------|-------|
+| **ICS-43434**<br>Untested | Not found | — | US$4.25 | [Listing](https://jlcpcb.com/partdetail/C5656610) | I2S only.  |
+| **ICS-43432**<br>Untested | Not found | — | US$9.52 | [Listing](https://jlcpcb.com/partdetail/C574021) | I2S only.  |
+| **SPH0645LM4H-B**<br>Untested | Not found | — | US$0.04 | [Listing](https://jlcpcb.com/partdetail/C255205) | I2S only.  |
+| **IM72D128**<br>Untested | Not found | — | US$3.04 | [Listing](https://jlcpcb.com/partdetail/C5119248) | PDM only. IP57 dust and water resistant |
+| **IM73D122**<br>Untested | Not found | — | US$2.55 | [Listing](https://jlcpcb.com/partdetail/C5563886) | PDM only.  |
+| **IM69D130V01**<br>Untested | Not found | — | US$3.78 | [Listing](https://jlcpcb.com/partdetail/C536262) | PDM only.  |
+| **MMICT5838-00-012**<br>Untested | Not found | — | US$7.48 | [Listing](https://jlcpcb.com/partdetail/C7230692) | PDM only.  |
+| **MSM261S4030H0R**<br>Untested | Not found | — | US$1.92 | [Listing](https://jlcpcb.com/partdetail/C2840615) | I2S only.  |
+
+#### Power Monitoring
+
+| Sensor | Drift | Power | Price | Datasheet | Notes |
+|--------|-------|-------|-------|-----------|-------|
+| **INA260AIPWR**<br>Untested | ±0.15 % after 1000 h at 150 °C | — | US$6.98 | [Listing](https://jlcpcb.com/partdetail/C2155885) | Built-in shunt |
+| **INA228**<br>Untested | Not found | — | US$5.67 | [Listing](https://jlcpcb.com/partdetail/C2887910) | 85 V, with energy counter |
+| **INA237**<br>Untested | Not found | — | US$1.87 | [Listing](https://jlcpcb.com/partdetail/C2864837) |  |
+| **INA236**<br>Untested | Not found | — | US$1.91 | [Listing](https://jlcpcb.com/partdetail/C5443912) |  |
+| **INA232**<br>Untested | Not found | — | US$1.16 | [Listing](https://jlcpcb.com/partdetail/C5447660) |  |
+| **INA234**<br>Untested | Not found | — | US$1.61 | [Listing](https://jlcpcb.com/partdetail/C4371066) |  |
+| **INA230**<br>Untested | Not found | — | US$1.63 | [Listing](https://jlcpcb.com/partdetail/C882784) |  |
+| **INA231**<br>Untested | Not found | — | US$1.42 | [Listing](https://jlcpcb.com/partdetail/C2653841) |  |
+| **INA745**<br>Untested | Not found | — | US$1.63 | [Listing](https://jlcpcb.com/partdetail/C35213810) | Built-in shunt |
+| **INA3221**<br>Untested | Not found | — | US$1.68 | [Listing](https://jlcpcb.com/partdetail/C181255) | Three channels |
+| **INA219** <SensorInfo s="INA219"/><br>Supported, untested<br>5-star | Not found | 0.7 mA<br>Idle: 6 uA<br>3.0-5.5V | NZ$1-5 | [PDF](/datasheets/INA219.pdf) · [Listing](https://jlcpcb.com/partdetail/C138706) | Same stability as INA226, lower precision. Budget option. |
+| **PAC1934T-I/JQ**<br>Untested | Not found | — | US$3.07 | [Listing](https://jlcpcb.com/partdetail/C623960) | Four channels |
+| **PAC1954T-E/4MX**<br>Untested | Not found | — | US$4.74 | [Listing](https://jlcpcb.com/partdetail/C3687526) | Four channels |
+| **LTC2945CUD#TRPBF**<br>Untested | Not found | — | US$11.88 | [Listing](https://jlcpcb.com/partdetail/C683678) |  |
+| **ISL28022FRZ-T**<br>Untested | Not found | — | US$2.11 | [Listing](https://jlcpcb.com/partdetail/C5741743) |  |
+
+#### Multi-Sensor Modules
+
+| Sensor | Drift | Power | Price | Datasheet | Notes |
+|--------|-------|-------|-------|-----------|-------|
+| **SEN55** <SensorInfo s="SEN55"/><br>Untested<br>4-star | PM 1.25 µg/m³/yr | 63 mA (6.8 mA gas and T/H only)<br>Idle: 2.6 mA<br>4.5-5.5V | NZ$65-80 | [PDF](/datasheets/SEN5x.pdf) · [Listing](https://jlcpcb.com/partdetail/C7000491) | All-in-one convenience. No CO2. VOC/NOx components have drift caveats. |
+| **SEN65**<br>Untested | PM 1.25 µg/m³/yr | — | US$24.18 | [Listing](https://jlcpcb.com/partdetail/C52202591) | PM, VOC, NOx, humidity, temperature |
+| **SEN54** <SensorInfo s="SEN54"/><br>Untested | PM 1.25 µg/m³/yr (SEN5x datasheet) | 63 mA (6.5 mA gas and T/H only)<br>Idle: 0.7 mA<br>4.5-5.5V | — | [PDF](/datasheets/SEN5x.pdf) | PM, VOC, NOx, humidity, temperature |
+| **SEN68** <SensorInfo s="SEN68"/><br>Untested | PM 2 µg/m³/yr (preliminary SEN6x datasheet) | 75 mA<br>Idle: 3.3 mA<br>3.3V | US$50.90 | [PDF](/datasheets/SEN6x.pdf) · [Listing](https://jlcpcb.com/partdetail/C55491211) | PM, VOC, NOx, formaldehyde, humidity, temperature. No CO2. Preliminary datasheet |
+| **SEN66** <SensorInfo s="SEN66"/><br>Untested | PM 2 µg/m³/yr; CO2 ±(5 ppm + 0.5 %)/yr after five years (stress max ±(5 ppm + 2 %)) | 90 mA<br>Idle: 3.3 mA<br>3.3V | — | [PDF](/datasheets/SEN6x.pdf) | PM, VOC, NOx, CO2, humidity, temperature. Preliminary datasheet |
+| **SEN63C**<br>Untested | PM 2 µg/m³/yr | — | US$26.35 | [PDF](/datasheets/SEN6x.pdf) · [Listing](https://jlcpcb.com/partdetail/C52088895) | PM, CO2, humidity, temperature. Preliminary datasheet |
+| **SEN62**<br>Untested | PM 2 µg/m³/yr | — | US$16.92 | [Listing](https://jlcpcb.com/partdetail/C54308787) | PM, humidity, temperature |
+
+### Not Recommended
+
+Sensors with more drift than the alternatives, no drift figure where others publish one, a need for regular care, or another drawback given in the notes. VOC sensors are here because they give a relative index, not a measurement; use CO2 and particulates as the main indicators of air quality.
+
+#### Temperature and Humidity
+
+| Sensor | Drift | Power | Price | Datasheet | Notes |
+|--------|-------|-------|-------|-----------|-------|
+| **FHT40-DD**<br>Untested | RH <0.3 %/yr | — | US$0.96 | [Listing](https://jlcpcb.com/partdetail/C51901045) |  |
+| **GXHTC3C**<br>Untested | RH <0.5 %/yr, T <0.02 °C/yr | — | US$0.74 | [Listing](https://jlcpcb.com/partdetail/C2913568) |  |
+| **HTU21D**<br>Untested | RH 0.5 %/yr, T 0.04 °C/yr | — | US$1.39 | [Listing](https://jlcpcb.com/partdetail/C83479) |  |
+| **HTS221**<br>Untested | RH 0.5 %/yr, T 0.05 °C/yr | — | US$5.32 | [Listing](https://jlcpcb.com/partdetail/C91142) |  |
+| **BME280**<br>Untested | RH 0.5 %/yr, pressure ±1.0 hPa/yr | — | US$11.70 | [PDF](/datasheets/BME280.pdf) · [Listing](https://jlcpcb.com/partdetail/C92489) | Also measures pressure |
+| **AHT21B**<br>Untested | RH <1 %/yr, T <0.04 °C/yr | — | US$1.60 | [Listing](https://jlcpcb.com/partdetail/C3012624) |  |
+| **AHT20** <SensorInfo s="AHT20"/><br>Supported, untested<br>2-star · Low (4.5) | RH <1 %/yr, T <0.1 °C/yr | 23 uA<br>Idle: 0.25 uA max<br>2.0-5.5V | US$0.79 | [PDF](/datasheets/AHT20.pdf) · [Listing](https://jlcpcb.com/partdetail/C2757850) | Moderate drift. Poor long-term confidence. Use SHT4x instead. |
+| **AHT25**<br>Untested | RH <1 %/yr, T <0.1 °C/yr | — | US$1.79 | [Listing](https://jlcpcb.com/partdetail/C3012623) |  |
+| **CHT20MEMS**<br>Untested | RH <1 %/yr, T <0.1 °C/yr | — | US$0.65 | [Listing](https://jlcpcb.com/partdetail/C26159166) |  |
+| **GXHT40AD** <SensorInfo s="GXHT40AD"/><br>Untested | Not found | — | US$0.83 | [Listing](https://jlcpcb.com/partdetail/C48887140) |  |
+| **HPP845E031R4** <SensorInfo s="HPP845E031R4"/><br>Untested | Not found | — | US$3.25 | [Listing](https://jlcpcb.com/partdetail/C3664360) |  |
+| **AHT30** <SensorInfo s="AHT30"/><br>Untested | Not found | — | US$0.71 | [Listing](https://jlcpcb.com/partdetail/C45354925) |  |
+| **CHT40MEMS** <SensorInfo s="CHT40MEMS"/><br>Untested | Not found | — | US$0.54 | [Listing](https://jlcpcb.com/partdetail/C54305346) |  |
+| **CHT832x** <SensorInfo s="CHT832x"/><br>Untested | Not found | — | — | — | Budget capacitive part |
+| **DHT22 / AM2302**<br>Untested | Not found | — | — | — | 1-wire only. Poor accuracy and stability; proprietary 1-wire bus |
+
+#### Temperature Only
+
+| Sensor | Drift | Power | Price | Datasheet | Notes |
+|--------|-------|-------|-------|-----------|-------|
+| **AS6221** <SensorInfo s="AS6221"/><br>Untested | Not found | — | US$1.51 | [Listing](https://jlcpcb.com/partdetail/C3663150) |  |
+| **ADT7420** <SensorInfo s="ADT7420"/><br>Untested | Not found | — | US$10.30 | [Listing](https://jlcpcb.com/partdetail/C89843) |  |
+| **ADT7422** <SensorInfo s="ADT7422"/><br>Untested | Not found | — | US$7.89 | [Listing](https://jlcpcb.com/partdetail/C1021554) |  |
+| **MCP9808**<br>Untested | Not found | — | US$2.20 | [Listing](https://jlcpcb.com/partdetail/C94847) | Needs field calibration |
+| **TMP112** <SensorInfo s="TMP112"/><br>Untested | Not found | — | US$0.52 | [Listing](https://jlcpcb.com/partdetail/C41613864) |  |
+| **P3T1755** <SensorInfo s="P3T1755"/><br>Untested | Not found | — | US$1.54 | [Listing](https://jlcpcb.com/partdetail/C20234291) |  |
+| **MAX30205** <SensorInfo s="MAX30205"/><br>Untested | Not found | — | US$9.52 | [Listing](https://jlcpcb.com/partdetail/C476171) | Designed for body temperature |
+| **STTS22H** <SensorInfo s="STTS22H"/><br>Untested | Not found | — | US$2.20 | [Listing](https://jlcpcb.com/partdetail/C2969838) |  |
+
+#### CO2
+
+| Sensor | Drift | Power | Price | Datasheet | Notes |
+|--------|-------|-------|-------|-----------|-------|
+| **Sunrise 006-0-0008** <SensorInfo s="Sunrise 006-0-0008"/><br>Untested | Not found | — | — | — | Sold by CO2Meter at about US$59. Maker claims a life over 15 years (web figure) |
+| **CM1107N** <SensorInfo s="CM1107N"/><br>Untested | Not found | — | — | — | Dual-beam NDIR, self-correction off by default. [Datasheet](https://endrich.com/Datenblätter/Sensoren/Gassensoren/CM1107N.pdf) claims a life of 10 years or more |
+| **STCC4**<br>Untested | Not found | — | US$11.31 | [Listing](https://jlcpcb.com/partdetail/C49191471) | Accuracy only ±(100 ppm + 10%) |
+| **T6793** <SensorInfo s="T6793"/><br>Untested | Not found | — | US$46.81 | [Listing](https://jlcpcb.com/partdetail/C6278728) |  |
+| **MH-Z19B**<br>Untested | Not found | — | US$29.55 | [Listing](https://jlcpcb.com/partdetail/C242514) | Automatic correction |
+| **S88**<br>Untested | Not found | — | — | — | Relies on automatic correction. About US$123 at DigiKey |
+| **ACD1200** <SensorInfo s="ACD1200"/><br>Untested | Not found | — | US$9.65 | [Listing](https://jlcpcb.com/partdetail/C45354800) |  |
+| **CM1106-C** <SensorInfo s="CM1106-C"/><br>Tested<br>1-star · Low (5) | Not found | Under 45 mA<br>Idle: not specified<br>4.5-5.5V | — | [PDF](/datasheets/CM1106-C.pdf) | Single-channel NDIR with ABC. Not recommended for 24/7 indoor spaces where fresh air exposure cannot be guaranteed. |
+| **C8 CO2 sensor (AliExpress)** <SensorInfo s="C8 CO2 sensor (AliExpress)"/><br>Untested | Not found | — | — | [PDF](/datasheets/Aliexpress%20C8%20CO2%20Sensor.pdf) | Unbranded module |
+| **K30**<br>Untested | Not found | — | — | — | UART only. Single-channel NDIR that depends on automatic correction |
+| **GMT/GMP (Vaisala)**<br>Untested | Not found | — | — | — | Reference instrument, US$600 to 1,500 |
+
+#### Particulate Matter
+
+| Sensor | Drift | Power | Price | Datasheet | Notes |
+|--------|-------|-------|-------|-----------|-------|
+| **BMV080** <SensorInfo s="BMV080"/><br>Untested | Not found | — | US$15.19 | [Listing](https://jlcpcb.com/partdetail/C17389571) | No fan, very small |
+| **SN-GCJA5**<br>Untested | Not found | — | — | — | Listed as obsolete |
+| **PMSA003I**<br>Untested | Not found | — | — | — | About US$40 as a breakout board. Optics can foul |
+| **PMS7003M**<br>Untested | Not found | — | US$15.12 | [Listing](https://jlcpcb.com/partdetail/C89094) | Optics can foul; same type as the PMS5003 |
+| **PMS5003** <SensorInfo s="PMS5003"/><br>Tested<br>2-star · Low (4.5) | Drifted in a 320-day field study | Up to 100 mA<br>Idle: Up to 200 uA<br>4.5-5.5V | US$16.23 | [PDF](/datasheets/PMS5003.pdf) · [Listing](https://jlcpcb.com/partdetail/C91431) | Drifts due to optical fouling. Requires periodic cleaning. Lifespan limited by internal fan. Use SPS30 instead. |
+| **SDS011** <SensorInfo s="SDS011"/><br>Untested<br>2-star · Low (4.5) | Not found | 70 mA<br>Idle: Under 4 mA<br>5V | — | [PDF](/datasheets/SDS011.pdf) | Same drift and cleaning issues as PMS5003. |
+| **HPMA115S0-HLO** <SensorInfo s="HPMA115S0-HLO"/><br>Untested | Not found | — | US$16.40 | [Listing](https://jlcpcb.com/partdetail/C2992355) |  |
+| **BAM 1020 (Met One)**<br>Untested | Not found | — | — | — | Regulatory reference instrument, US$20,000 or more |
+
+#### Pressure
+
+| Sensor | Drift | Power | Price | Datasheet | Notes |
+|--------|-------|-------|-------|-----------|-------|
+| **BMP384**<br>Untested | ±0.7 hPa/12 months | — | US$2.53 | [Listing](https://jlcpcb.com/partdetail/C5577555) | Gel-filled |
+| **MS560702BA03-50**<br>Untested | ±1 hPa/yr | — | US$4.19 | [Listing](https://jlcpcb.com/partdetail/C97627) |  |
+| **MS563702BA03-50**<br>Untested | ±1 hPa/yr | — | US$6.84 | [Listing](https://jlcpcb.com/partdetail/C3033010) |  |
+| **LPS28DF**<br>Untested | ±1 hPa/yr | — | US$4.75 | [Listing](https://jlcpcb.com/partdetail/C3263277) | Water resistant |
+| **LPS27HH**<br>Untested | 1 hPa/yr; solder ±0.5 | — | US$5.27 | [Listing](https://jlcpcb.com/partdetail/C3010792) | Water resistant |
+| **LPS33**<br>Untested | ±1 hPa | — | US$2.39 | [Listing](https://jlcpcb.com/partdetail/C3210737) | Water resistant |
+| **ICP-10111**<br>Untested | ±1 hPa/yr | — | US$1.38 | [Listing](https://jlcpcb.com/partdetail/C5772344) |  |
+| **DPS368**<br>Untested | ±1 hPa | — | — | — |  |
+| **HP203B**<br>Untested | ±1.5 hPa after 1 year | — | US$1.26 | [Listing](https://jlcpcb.com/partdetail/C138665) |  |
+| **MS583730BA01-50** <SensorInfo s="MS583730BA01-50"/><br>Untested | Not found | — | US$9.38 | [Listing](https://jlcpcb.com/partdetail/C2887941) | Depth sensor |
+| **LPS25HB** <SensorInfo s="LPS25HB"/><br>Untested | Not found | — | US$4.63 | [Listing](https://jlcpcb.com/partdetail/C87898) |  |
+| **HSFPAR004A** <SensorInfo s="HSFPAR004A"/><br>Untested | Not found | — | US$2.68 | [Listing](https://jlcpcb.com/partdetail/C470800) |  |
+| **ILPS28QS** <SensorInfo s="ILPS28QS"/><br>Untested | Not found | — | US$7.09 | [Listing](https://jlcpcb.com/partdetail/C5267414) |  |
+| **MPL3115A2R1** <SensorInfo s="MPL3115A2R1"/><br>Untested | Not found | — | US$6.27 | [Listing](https://jlcpcb.com/partdetail/C54429) |  |
+| **HSPPAD132A** <SensorInfo s="HSPPAD132A"/><br>Untested | Not found | — | US$12.04 | [Listing](https://jlcpcb.com/partdetail/C351181) |  |
+| **ICP-10125** <SensorInfo s="ICP-10125"/><br>Untested | Not found | — | US$6.38 | [Listing](https://jlcpcb.com/partdetail/C2938820) | Waterproof |
+| **BMP280** <SensorInfo s="BMP280"/><br>Supported, untested<br>3-star · Good (2) | ±1.0 hPa/yr | 2.8 uA at 1 reading/s<br>Idle: 0.1 uA<br>1.71-3.6V | — | [PDF](/datasheets/BMP280.pdf) | High solder drift risk. Needs one-time offset calibration. Use BMP390 or MS5611 instead. |
+| **BMP180**<br>Untested | Not found | — | — | — | Old part with temperature-related drift |
+
+#### UV
+
+| Sensor | Drift | Power | Price | Datasheet | Notes |
+|--------|-------|-------|-------|-----------|-------|
+| **VEML6075**<br>Untested | Not found | — | US$3.41 | [Listing](https://jlcpcb.com/partdetail/C75329) | Discontinued |
+| **SI1145**<br>Untested | Estimates UV from visible/IR | — | US$6.60 | [Listing](https://jlcpcb.com/partdetail/C3678548) | Estimates UV from visible and infrared light; not a UV sensor |
+| **GUVA-S12SD**<br>Untested | Not found | — | US$14.63 | [Listing](https://jlcpcb.com/partdetail/C7200747) | Analogue output, needs an extra converter |
+| **ML8511**<br>Untested | Not found | — | — | — | analogue only. Analogue output; degrades in sunlight |
+
+#### Noise
+
+| Sensor | Drift | Power | Price | Datasheet | Notes |
+|--------|-------|-------|-------|-----------|-------|
+| **I2C decibel meter module**<br>Untested | Not found | — | — | — | Ready-made dB(A) module, about US$30 to 50 |
+| **MAX9814**<br>Untested | Not found | — | — | — | analogue only. Analogue microphone amplifier |
+
+#### Power Monitoring
+
+| Sensor | Drift | Power | Price | Datasheet | Notes |
+|--------|-------|-------|-------|-----------|-------|
+| **ACS712**<br>Untested | Not found | — | — | — | analogue only. Analogue Hall sensor, noisy, needs offset calibration |
+
+#### VOC and Gas
+
+| Sensor | Drift | Power | Price | Datasheet | Notes |
+|--------|-------|-------|-------|-----------|-------|
+| **SGP41** <SensorInfo s="SGP41"/><br>Supported, untested<br>2-star · High (4) | Relative index only | 3.0 mA<br>Idle: 34 uA<br>1.7-3.6V | US$7.16 | [PDF](/datasheets/SGP41.pdf) · [Listing](https://jlcpcb.com/partdetail/C3659325) | Provides relative index only, not absolute measurements. Relies on algorithmic compensation. Useful for detecting sudden changes but not reliable for long-term absolute readings. |
+| **SGP40** <SensorInfo s="SGP40"/><br>Untested<br>2-star · High (4) | Relative index only | 2.6 mA<br>Idle: 34 uA<br>1.7-3.6V | US$7.49 | [PDF](/datasheets/SGP40.pdf) · [Listing](https://jlcpcb.com/partdetail/C2874215) | Same as SGP41 but without NOx. |
+| **BME690**<br>Untested | Pressure ±1 hPa/yr; gas-score drift 0.012 F1/yr | — | US$9.92 | [Listing](https://jlcpcb.com/partdetail/C42431867) |  |
+| **BME688**<br>Untested | Pressure ±1.0 hPa/yr; gas-score drift 0.012 F1/yr | — | US$11.50 | [Listing](https://jlcpcb.com/partdetail/C3664478) |  |
+| **BME680** <SensorInfo s="BME680"/><br>Tested<br>2-star · Medium (3.5) | Pressure ±1.0 hPa/yr, RH 0.5 %/yr | 3.7 uA at 1 reading/s without gas. With gas: 0.09 mA (every 300s), 0.9 mA (every 3s), 12 mA (every 1s)<br>Idle: 0.15 uA<br>1.71-3.6V | US$10.87 | [PDF](/datasheets/BME680.pdf) · [Listing](https://jlcpcb.com/partdetail/C125972) | VOC requires 48h burn-in and BSEC library. T/H/P sensors are low priority compared to dedicated sensors. |
+| **ENS160-BGLM**<br>Untested | Not found | — | US$5.70 | [Listing](https://jlcpcb.com/partdetail/C3659288) |  |
+| **ENS161**<br>Untested | Not found | — | US$0.50 | [Listing](https://jlcpcb.com/partdetail/C20416840) |  |
+| **AGS10**<br>Untested | Not found | — | US$1.62 | [Listing](https://jlcpcb.com/partdetail/C3012632) |  |
+| **ZMOD4410AI1R**<br>Untested | Not found | — | US$12.39 | [Listing](https://jlcpcb.com/partdetail/C5342493) |  |
+| **SFA40**<br>Untested | Not found | — | US$23.34 | [Listing](https://jlcpcb.com/partdetail/C54863645) | Formaldehyde |
+| **Gravity gas probes (NO2, CO, O3)**<br>Untested | Not found | — | — | — | Probes wear out in about 2 years |
+| **Electrochemical HCHO modules**<br>Untested | Not found | — | — | — | Probes wear out in about 2 years |
+| **Electrochemical SO2 modules**<br>Untested | Not found | — | — | — | Probes wear out in about 2 years and need calibration |
+
+#### Multi-Sensor Modules
+
+| Sensor | Drift | Power | Price | Datasheet | Notes |
+|--------|-------|-------|-------|-----------|-------|
+| **SEN69C** <SensorInfo s="SEN69C"/><br>Untested | Not found | — | US$62.47 | [Listing](https://jlcpcb.com/partdetail/C55491212) |  |
 
 ---
 
@@ -390,9 +630,7 @@ Laser-scattering particulate matter sensor with built-in contamination resistanc
 
 > **Note:** All noise sensors require DSP processing to calculate dB SPL. There is no zero-maintenance option in this category.
 
----
-
-## Multi-Sensor Modules
+### Multi-Sensor Modules
 
 Sensirion offers all-in-one modules that combine multiple sensors into a single package. These simplify builds at the cost of flexibility.
 
@@ -404,319 +642,3 @@ Sensirion offers all-in-one modules that combine multiple sensors into a single 
 | **SEN68** <SensorInfo s="SEN68"/> | PM + VOC + NOx + formaldehyde + T/H | No | Premium | $80-100 |
 
 All SEN modules are factory calibrated with no ongoing maintenance. The CO2-equipped SEN66 benefits from one-time FRC on installation.
-
----
-
-## Power Draw
-
-For battery and solar builds. Figures are typical values from the manufacturers' datasheets at 25°C, for the **bare sensor only**. Breakout boards add regulators and LEDs that often draw more than the sensor itself, so measure the finished node.
-
-| Sensor | Supply | While measuring | Asleep / idle | Notes |
-|--------|--------|-----------------|---------------|-------|
-| **TMP117** <SensorInfo s="TMP117"/> | 1.8-5.5V | 135 uA (3.5 uA average at 1 reading/s) | 0.15 uA | |
-| **SHT45 / SHT41 / SHT40** <SensorInfo s="SHT45"/> | 1.08-3.6V | 320 uA (2.2 uA average at 1 reading/s) | 0.08 uA | Heater off. The heater draws up to 100 mA |
-| **AHT20** <SensorInfo s="AHT20"/> | 2.0-5.5V | 23 uA | 0.25 uA max | |
-| **SCD30** <SensorInfo s="SCD30"/> | 3.3-5.5V | 19 mA average (1 reading/2s), 75 mA peak | Not specified | |
-| **SCD40 / SCD41** <SensorInfo s="SCD4x"/> | 2.4-5.5V | 15 mA (every 5s), 3.2 mA (every 30s), 0.45 mA (every 5 min, SCD41 only) | Not specified | At 3.3V. 175 mA peak |
-| **CM1106-C** <SensorInfo s="CM1106-C"/> | 4.5-5.5V | Under 45 mA | Not specified | |
-| **MS5611** <SensorInfo s="MS5611"/> | 1.8-3.6V | 0.9-12.5 uA at 1 reading/s (by oversampling) | 0.02 uA | 1.4 mA peak |
-| **BMP390** <SensorInfo s="BMP390"/> | 1.65-3.6V | 3.2-46 uA at 1 reading/s (by oversampling) | 1.4 uA | |
-| **BMP280** <SensorInfo s="BMP280"/> | 1.71-3.6V | 2.8 uA at 1 reading/s | 0.1 uA | |
-| **BME680** <SensorInfo s="BME680"/> | 1.71-3.6V | 3.7 uA at 1 reading/s without gas. With gas: 0.09 mA (every 300s), 0.9 mA (every 3s), 12 mA (every 1s) | 0.15 uA | |
-| **SPS30** <SensorInfo s="SPS30"/> | 4.5-5.5V | 55 mA, 80 mA while the fan starts | 38 uA sleep, 330 uA idle | Needs 8-30s to start; longer in clean air |
-| **PMS5003** <SensorInfo s="PMS5003"/> | 4.5-5.5V | Up to 100 mA | Up to 200 uA | |
-| **SDS011** <SensorInfo s="SDS011"/> | 5V | 70 mA | Under 4 mA | |
-| **SEN54** <SensorInfo s="SEN54"/> | 4.5-5.5V | 63 mA (6.5 mA gas and T/H only) | 0.7 mA | |
-| **SEN55** <SensorInfo s="SEN55"/> | 4.5-5.5V | 63 mA (6.8 mA gas and T/H only) | 2.6 mA | |
-| **SEN66** <SensorInfo s="SEN66"/> | 3.3V | 90 mA | 3.3 mA | |
-| **SEN68** <SensorInfo s="SEN68"/> | 3.3V | 75 mA | 3.3 mA | |
-| **SGP40** <SensorInfo s="SGP40"/> | 1.7-3.6V | 2.6 mA | 34 uA | |
-| **SGP41** <SensorInfo s="SGP41"/> | 1.7-3.6V | 3.0 mA | 34 uA | |
-| **TSL2591** <SensorInfo s="TSL2591"/> | 2.7-3.6V | 275 uA | 2.3 uA | |
-| **LTR-390UV** <SensorInfo s="LTR-390UV"/> | 1.7-3.6V | 110 uA | 1 uA | At 2.8V |
-| **INA226** <SensorInfo s="INA226"/> | 2.7-5.5V | 330 uA | 0.5 uA | |
-| **INA219** <SensorInfo s="INA219"/> | 3.0-5.5V | 0.7 mA | 6 uA | |
-| **INMP441** <SensorInfo s="INMP441"/> | 1.62-3.63V | 2.2 mA | 4.5 uA | At 3.3V |
-
-Particulate sensors use far more than anything else because of the fan. On a battery, run one briefly every 10-15 minutes and sleep it in between.
-
----
-
-## Full Sensor Comparison Spreadsheet
-
-For the complete dataset with all 50+ sensors, download the [full sensor comparison spreadsheet](/datasheets/WeSense%20-%20Sensor%20Comparison.csv). Columns include maintenance scores, stability ratings, accuracy details, prices, technologies, interfaces, calibration specs, and Arduino libraries.
-
-## Every Sensor Considered
-
-Every part compared for this page, lowest published drift first in each table. Drift is the maker's figure, not one we have measured, and accelerated tests (hours at high temperature) cannot be compared with per-year figures. "Not found" means no figure was found, not that the part does not drift.
-
-**Tested** parts have been run by WeSense. **Supported, untested** parts have a driver in the firmware but have not been run. **Untested** parts have neither. US$ is the price of a single chip at JLCPCB (December 2026); modules and breakout boards cost more. Part names link to the listing, where the datasheet can usually be downloaded.
-
-### All Temperature and Humidity
-
-| Part | Bus | Drift | US$ | Status | Notes |
-|------|-----|-------|-----|--------|-------|
-| [SHT45](https://jlcpcb.com/partdetail/C5360602) <SensorInfo s="SHT45"/> | I2C | RH <0.2 %/yr, T <0.03 °C/yr | 4.93 | Tested | Filtered version (AD1F) recommended |
-| [SHT41](https://jlcpcb.com/partdetail/C7461861) <SensorInfo s="SHT41"/> | I2C | RH <0.2 %/yr, T <0.03 °C/yr | 3.26 | Tested |  |
-| [SHT43](https://jlcpcb.com/partdetail/C7461864) | I2C | RH <0.2 %/yr, T <0.01 °C/yr | 8.42 | Supported, untested | Calibration traceable to ISO 17025 |
-| [HDC3022DEJR](https://jlcpcb.com/partdetail/C17434731) | I2C | RH ±0.19 or ±0.25 %/yr by variant, T ±0.03 °C/yr | 5.87 | Untested | Filter cover. Can correct RH offset with its heater |
-| [HDC3020DEFR](https://jlcpcb.com/partdetail/C7472806) | I2C | RH ±0.19 or ±0.25 %/yr by variant, T ±0.03 °C/yr | 1.93 | Untested | Can correct RH offset with its heater |
-| [SHT40](https://jlcpcb.com/partdetail/C2848306) <SensorInfo s="SHT40"/> | I2C | RH <0.25 %/yr, T <0.03 °C/yr | 1.85 | Tested |  |
-| [SHT31-DIS-B2.5kS](https://jlcpcb.com/partdetail/C80862) | I2C | RH <0.25 %/yr (max <0.5), T <0.03 °C/yr max | 4.59 | Untested |  |
-| [SHT35-DIS-F2.5KS](https://jlcpcb.com/partdetail/C2832040) | I2C | RH <0.25 %/yr (max <0.5), T <0.03 °C/yr max | 9.93 | Untested |  |
-| [SHT85](https://jlcpcb.com/partdetail/C779800) | I2C | RH <0.25 %/yr, T <0.03 °C/yr max | 34.55 | Untested | Pluggable and filtered |
-| [SHTC3-TR-10KS](https://jlcpcb.com/partdetail/C2880044) | I2C | RH <0.25 %/yr, T <0.02 °C/yr | 2.37 | Untested |  |
-| [SHT20-TR-1.5KS](https://jlcpcb.com/partdetail/C53865) | I2C | RH <0.25 %/yr, T <0.02 °C/yr | 5.77 | Untested |  |
-| [SHT21-TR-1.5KS](https://jlcpcb.com/partdetail/C45324640) | I2C | RH <0.25 %/yr, T <0.02 °C/yr | 9.02 | Untested |  |
-| [HDC2010YPAR](https://jlcpcb.com/partdetail/C477922) | I2C | RH ±0.25 %/yr | 0.86 | Untested |  |
-| [HDC1080DMBR](https://jlcpcb.com/partdetail/C82227) | I2C | RH ±0.25 %/yr | 3.17 | Untested |  |
-| [ENS210-LQFM](https://jlcpcb.com/partdetail/C2991202) | I2C | RH 0.25 %/yr, T 0.005 °C/yr | 1.65 | Untested | The temperature figure is unusually low |
-| [SI7021-A20-GM1R](https://jlcpcb.com/partdetail/C132603) | I2C | RH <0.25 %/yr | 8.68 | Untested |  |
-| [GXHT30C](https://jlcpcb.com/partdetail/C2913569) | I2C | RH <0.25 %/yr, T <0.03 °C/yr | 0.95 | Untested |  |
-| [FHT40-DD-TR](https://jlcpcb.com/partdetail/C51901045) | I2C | RH <0.3 %/yr | 0.96 | Untested |  |
-| [GXHTC3C](https://jlcpcb.com/partdetail/C2913568) | I2C | RH <0.5 %/yr, T <0.02 °C/yr | 0.74 | Untested |  |
-| [HTU21D](https://jlcpcb.com/partdetail/C83479) | I2C | RH 0.5 %/yr, T 0.04 °C/yr | 1.39 | Untested |  |
-| [HTS221TR](https://jlcpcb.com/partdetail/C91142) | I2C | RH 0.5 %/yr, T 0.05 °C/yr | 5.32 | Untested |  |
-| [BME280](https://jlcpcb.com/partdetail/C92489) | I2C/SPI | RH 0.5 %/yr, pressure ±1.0 hPa/yr | 11.70 | Untested | Also measures pressure |
-| [AHT21B](https://jlcpcb.com/partdetail/C3012624) | I2C | RH <1 %/yr, T <0.04 °C/yr | 1.60 | Untested |  |
-| [AHT20](https://jlcpcb.com/partdetail/C2757850) <SensorInfo s="AHT20"/> | I2C | RH <1 %/yr, T <0.1 °C/yr | 0.79 | Supported, untested |  |
-| [AHT25](https://jlcpcb.com/partdetail/C3012623) | I2C | RH <1 %/yr, T <0.1 °C/yr | 1.79 | Untested |  |
-| [CHT20MEMS](https://jlcpcb.com/partdetail/C26159166) | I2C | RH <1 %/yr, T <0.1 °C/yr | 0.65 | Untested |  |
-| [GXHT40AD](https://jlcpcb.com/partdetail/C48887140) | I2C | Not found | 0.83 | Untested |  |
-| [HPP845E031R4](https://jlcpcb.com/partdetail/C3664360) | I2C | Not found | 3.25 | Untested |  |
-| [AHT30](https://jlcpcb.com/partdetail/C45354925) | I2C | Not found | 0.71 | Untested |  |
-| [CHT40MEMS](https://jlcpcb.com/partdetail/C54305346) | I2C | Not found | 0.54 | Untested |  |
-
-### All Temperature Only
-
-| Part | Bus | Drift | US$ | Status | Notes |
-|------|-----|-------|-----|--------|-------|
-| [MAX31889ALT+](https://jlcpcb.com/partdetail/C7460595) | I2C | 0.015 °C after 1000 h at 70 °C | 7.57 | Untested | Accelerated test, not comparable with the TI figures |
-| [TMP116AIDRVR](https://jlcpcb.com/partdetail/C2691433) | I2C | ±0.02 °C after 300 h at 150 °C | 2.41 | Untested | Shorter test than TMP117 and TMP119 |
-| [TMP117](https://jlcpcb.com/partdetail/C699536) <SensorInfo s="TMP117"/> | I2C | ±0.03 °C after 1000 h at 150 °C | 1.47 | Tested |  |
-| [TMP119AIYBGR](https://jlcpcb.com/partdetail/C22428347) | I2C | ±0.03 °C after 1000 h at 150 °C | 3.88 | Untested |  |
-| [STS40-CD1B-R3](https://jlcpcb.com/partdetail/C3663556) | I2C | <0.03 °C/yr | 0.70 | Untested |  |
-| [STS35-DIS-B2.5KS](https://jlcpcb.com/partdetail/C7461886) | I2C | Max <0.03 °C/yr | 2.48 | Untested |  |
-| [TMP1075DR](https://jlcpcb.com/partdetail/C2878381) | I2C | 0.0625 °C after 500 h at 150 °C | 7.75 | Untested |  |
-| [AS6221-AWLT-S](https://jlcpcb.com/partdetail/C3663150) | I2C | Not found | 1.51 | Untested |  |
-| [ADT7420UCPZ-RL7](https://jlcpcb.com/partdetail/C89843) | I2C | Not found | 10.30 | Untested |  |
-| [ADT7422CCPZ-RL7](https://jlcpcb.com/partdetail/C1021554) | I2C | Not found | 7.89 | Untested |  |
-| [MCP9808-E/MS](https://jlcpcb.com/partdetail/C94847) | I2C | Not found | 2.20 | Untested |  |
-| [TMP112D2IDPWR](https://jlcpcb.com/partdetail/C41613864) | I2C | Not found | 0.52 | Untested |  |
-| [P3T1755DP/Q900Z](https://jlcpcb.com/partdetail/C20234291) | I2C | Not found | 1.54 | Untested |  |
-| [MAX30205MTA+T](https://jlcpcb.com/partdetail/C476171) | I2C | Not found | 9.52 | Untested | Designed for body temperature |
-| [STTS22HTR](https://jlcpcb.com/partdetail/C2969838) | I2C | Not found | 2.20 | Untested |  |
-
-### All CO2
-
-| Part | Bus | Drift | US$ | Status | Notes |
-|------|-----|-------|-----|--------|-------|
-| [SCD30](https://jlcpcb.com/partdetail/C1519271) <SensorInfo s="SCD30"/> | I2C/UART(Modbus)/PWM | ±50 ppm over lifetime with calibration | 52.92 | Tested | Dual-channel NDIR |
-| [SCD41](https://jlcpcb.com/partdetail/C3659362) <SensorInfo s="SCD4x"/> | I2C | ±(5 ppm + 0.5 %)/yr with ASC | 21.20 | Tested | Automatic correction needs fresh air weekly |
-| [SCD40](https://jlcpcb.com/partdetail/C3659421) <SensorInfo s="SCD4x"/> | I2C | ±(5 ppm + 0.5 %) extra after five years with ASC | 15.90 | Tested |  |
-| [SCD43](https://jlcpcb.com/partdetail/C50182965) | I2C | ±(5 ppm + 0.5 %)/yr | 17.84 | Supported, untested |  |
-| [PASCO2V01AUMA2](https://jlcpcb.com/partdetail/C3659366) | I2C/UART/PWM | 1 %/yr of reading with ABOC on | 56.19 | Untested | Also needs a 12 V supply |
-| Sunrise 006-0-0008 | I2C/UART | Not found | Not found | Untested | Sold by CO2Meter at about US$59. Maker claims a life over 15 years (web figure) |
-| CM1107N | I2C/UART/PWM | Not found | Not found | Untested | Dual-beam NDIR, self-correction off by default. [Datasheet](https://endrich.com/Datenblätter/Sensoren/Gassensoren/CM1107N.pdf) claims a life of 10 years or more |
-| [STCC4-D-R3](https://jlcpcb.com/partdetail/C49191471) | I2C | Not found | 11.31 | Untested | Accuracy only ±(100 ppm + 10%) |
-| [SEN63C-SIN-T](https://jlcpcb.com/partdetail/C52088895) | I2C | PM 2 µg/m³/yr | 26.35 | Untested | PM, CO2, humidity, temperature. Preliminary datasheet |
-| [T6793](https://jlcpcb.com/partdetail/C6278728) | I2C/UART/PWM | Not found | 46.81 | Untested |  |
-| CM1106 | I2C/UART/PWM | Not found | Not found | Tested | Single beam, automatic correction. No datasheet link |
-| [MH-Z19B](https://jlcpcb.com/partdetail/C242514) | UART/PWM (no I2C) | Not found | 29.55 | Untested | Automatic correction |
-| S88 | UART (S88 I2C not confirmed) | Not found | Not found | Untested | About US$123 at DigiKey. Successor to the S8 |
-| [ACD1200](https://jlcpcb.com/partdetail/C45354800) | I2C/UART | Not found | 9.65 | Untested |  |
-
-### All Particulate Matter
-
-| Part | Bus | Drift | US$ | Status | Notes |
-|------|-----|-------|-----|--------|-------|
-| [SPS30](https://jlcpcb.com/partdetail/C5900567) <SensorInfo s="SPS30"/> | I2C/UART | Max ±1.25 µg/m³/yr (±1.25 % above 100) | 30.86 | Untested | 5 V. Fan cleans itself weekly |
-| [SEN65-SIN-T](https://jlcpcb.com/partdetail/C52202591) | I2C | Max 1.25 µg/m³/yr (1.25 % above 100) | 24.18 | Untested | PM, VOC, NOx, humidity, temperature |
-| [SEN50-SDN-T](https://jlcpcb.com/partdetail/C7000490) | I2C | Max 1.25 µg/m³/yr (1.25 % above 100) | 16.49 | Untested |  |
-| [SEN55](https://jlcpcb.com/partdetail/C7000491) <SensorInfo s="SEN55"/> | I2C | Max 1.25 µg/m³/yr (1.25 % above 100) | 25.65 | Untested | PM, VOC, NOx, humidity, temperature |
-| [BMV080](https://jlcpcb.com/partdetail/C17389571) | I2C/SPI | Not found | 15.19 | Untested | No fan, very small |
-| SN-GCJA5 | I2C/UART | Not found | Not found | Untested | Listed as obsolete |
-| PMSA003I | I2C | Not found | Not found | Untested | About US$40 as a breakout board. Optics can foul |
-| [PMS7003M](https://jlcpcb.com/partdetail/C89094) | UART (no I2C) | Not found | 15.12 | Untested |  |
-| [PMS5003](https://jlcpcb.com/partdetail/C91431) <SensorInfo s="PMS5003"/> | UART (no I2C) | Drifted in a 320-day field study | 16.23 | Tested | Not recommended |
-| SDS011 <SensorInfo s="SDS011"/> | UART (no I2C) | Not found | Not found | Untested | Not recommended. Laser life up to 8000 hours |
-| [HPMA115S0-HLO](https://jlcpcb.com/partdetail/C2992355) | UART (no I2C) | Not found | 16.40 | Untested |  |
-
-### All Pressure Sensors
-
-| Part | Bus | Drift | US$ | Status | Notes |
-|------|-----|-------|-----|--------|-------|
-| [BMP581](https://jlcpcb.com/partdetail/C5362283) <SensorInfo s="BMP581"/> | I2C/SPI | ±0.1 hPa/yr; solder ±0.3 | 2.21 | Untested | Not protected against liquid. The WeSense firmware does not read it yet |
-| [BMP580](https://jlcpcb.com/partdetail/C22391138) <SensorInfo s="BMP580"/> | I2C/SPI | ±0.1 hPa/yr | 1.21 | Untested | No public datasheet; figure from Bosch's website. The WeSense firmware does not read it yet |
-| [ICP-20100](https://jlcpcb.com/partdetail/C5343527) | I2C/I3C/SPI | ±0.1 hPa/yr | 1.75 | Untested | One distributor lists it as obsolete |
-| [SPA06-003](https://jlcpcb.com/partdetail/C30589048) | I2C/SPI | ±0.1 hPa/12 months; solder ±0.3 | 0.74 | Untested | Maker's claim, no independent check |
-| [SPL07-003](https://jlcpcb.com/partdetail/C3253727) | I2C/SPI | ±0.1 hPa/12 months | 0.88 | Untested | Maker's claim, no independent check |
-| [BMP585](https://jlcpcb.com/partdetail/C18184976) <SensorInfo s="BMP585"/> | I2C/SPI | ±0.15 hPa/yr (Bosch website: ±0.2) | 3.58 | Untested | Gel-filled, liquid resistant. The WeSense firmware does not read it yet |
-| [BMP390L](https://jlcpcb.com/partdetail/C2684802) <SensorInfo s="BMP390"/> | I2C/SPI | ±0.16 hPa/12 months; solder up to 0.8 | 3.48 | Tested |  |
-| [LPS22HH](https://jlcpcb.com/partdetail/C2827824) <SensorInfo s="LPS22HH"/> | I2C/SPI | ±0.33 hPa/yr; solder ±0.5 | 5.20 | Untested |  |
-| BMP388 <SensorInfo s="BMP388"/> | I2C/SPI | ±0.33 hPa/12 months | Not found | Supported, untested | Buy genuine Bosch; clones are sold under this name |
-| [SPL16-001](https://jlcpcb.com/partdetail/C2684430) | I2C/SPI | 0.5 hPa/12 months | 3.63 | Untested |  |
-| [BMP384](https://jlcpcb.com/partdetail/C5577555) | I2C/SPI | ±0.7 hPa/12 months | 2.53 | Untested | Gel-filled |
-| [MS561101BA03-50](https://jlcpcb.com/partdetail/C15639) <SensorInfo s="MS5611"/> | I2C/SPI | ±1 hPa/yr | 6.14 | Tested |  |
-| [MS560702BA03-50](https://jlcpcb.com/partdetail/C97627) | I2C/SPI | ±1 hPa/yr | 4.19 | Untested |  |
-| [MS563702BA03-50](https://jlcpcb.com/partdetail/C3033010) | I2C | ±1 hPa/yr | 6.84 | Untested |  |
-| [LPS28DFWTR](https://jlcpcb.com/partdetail/C3263277) | I2C/SPI (I3C) | ±1 hPa/yr | 4.75 | Untested | Water resistant |
-| [LPS27HHWTR](https://jlcpcb.com/partdetail/C3010792) | I2C/SPI | 1 hPa/yr; solder ±0.5 | 5.27 | Untested | Water resistant |
-| [LPS33WTR](https://jlcpcb.com/partdetail/C3210737) | I2C/SPI | ±1 hPa | 2.39 | Untested | Water resistant |
-| [ICP-10111](https://jlcpcb.com/partdetail/C5772344) | I2C | ±1 hPa/yr | 1.38 | Untested |  |
-| DPS368 | I2C/SPI | ±1 hPa | Not found | Untested |  |
-| [HP203B](https://jlcpcb.com/partdetail/C138665) | I2C | ±1.5 hPa after 1 year | 1.26 | Untested |  |
-| [MS583730BA01-50](https://jlcpcb.com/partdetail/C2887941) | I2C | Not found | 9.38 | Untested | Depth sensor |
-| [LPS25HBTR](https://jlcpcb.com/partdetail/C87898) | I2C/SPI | Not found | 4.63 | Untested |  |
-| [HSFPAR004A](https://jlcpcb.com/partdetail/C470800) | I2C | Not found | 2.68 | Untested |  |
-| [ILPS28QSWTR](https://jlcpcb.com/partdetail/C5267414) | I2C/SPI | Not found | 7.09 | Untested |  |
-| [MPL3115A2R1](https://jlcpcb.com/partdetail/C54429) | I2C | Not found | 6.27 | Untested |  |
-| [HSPPAD132A](https://jlcpcb.com/partdetail/C351181) | I2C/SPI | Not found | 12.04 | Untested |  |
-| [ICP-10125](https://jlcpcb.com/partdetail/C2938820) | I2C | Not found | 6.38 | Untested | Waterproof |
-| BMP280 <SensorInfo s="BMP280"/> | I2C/SPI | ±1.0 hPa/yr | Not found | Supported, untested | Not recommended |
-
-### All Light
-
-| Part | Bus | Drift | US$ | Status | Notes |
-|------|-----|-------|-----|--------|-------|
-| [TSL2591](https://jlcpcb.com/partdetail/C176812) <SensorInfo s="TSL2591"/> | I2C | Not found | 2.93 | Untested |  |
-| [VEML7700-TR](https://jlcpcb.com/partdetail/C504893) | I2C | Not found | 1.08 | Untested | Reported erratic above 70,000 lux |
-| [VEML6030](https://jlcpcb.com/partdetail/C132182) | I2C | Not found | 0.78 | Untested |  |
-| [VEML6035](https://jlcpcb.com/partdetail/C2655158) | I2C | Not found | 1.49 | Untested |  |
-| [OPT3004DTSR](https://jlcpcb.com/partdetail/C5220076) | I2C | Not found | 0.80 | Untested | Close match to the human eye |
-| [OPT4001DTSR](https://jlcpcb.com/partdetail/C17612395) | I2C | Not found | 1.99 | Untested |  |
-| [OPT3001DNPRQ1](https://jlcpcb.com/partdetail/C2876782) | I2C | Not found | 27.00 | Untested |  |
-| [LTR-329ALS-01](https://jlcpcb.com/partdetail/C284894) | I2C | Not found | 0.55 | Untested |  |
-| [LTR-303ALS-01](https://jlcpcb.com/partdetail/C364577) | I2C | Not found | 0.53 | Untested |  |
-| [BH1750FVI-TR](https://jlcpcb.com/partdetail/C78960) | I2C | Not found | 0.92 | Untested |  |
-| [BH1730FVC-TR](https://jlcpcb.com/partdetail/C79616) | I2C | Not found | 0.59 | Untested |  |
-| [APDS-9306-065](https://jlcpcb.com/partdetail/C2649498) | I2C | Not found | 0.88 | Untested |  |
-| [AS7341-DLGM](https://jlcpcb.com/partdetail/C2649486) | I2C | Not found | 7.51 | Untested | 11 spectral channels |
-| [TSL25721FN](https://jlcpcb.com/partdetail/C22413983) | I2C | Not found | 2.23 | Untested |  |
-
-### All UV
-
-| Part | Bus | Drift | US$ | Status | Notes |
-|------|-----|-------|-----|--------|-------|
-| [LTR-390UV](https://jlcpcb.com/partdetail/C492374) <SensorInfo s="LTR-390UV"/> | I2C | Not found | 3.38 | Untested |  |
-| [AS7331-AQFT](https://jlcpcb.com/partdetail/C5793699) | I2C | Not found | 4.91 | Untested | Separate UVA, UVB and UVC channels |
-| [VEML6075](https://jlcpcb.com/partdetail/C75329) | I2C | Not found | 3.41 | Untested | Discontinued |
-| [SI1145-M01-GM](https://jlcpcb.com/partdetail/C3678548) | I2C | Estimates UV from visible/IR | 6.60 | Untested | Estimates UV from visible and infrared light; not a UV sensor |
-| [GUVA-S12SD](https://jlcpcb.com/partdetail/C7200747) | analogue (no I2C) | Not found | 14.63 | Untested |  |
-
-### All Noise
-
-| Part | Bus | Drift | US$ | Status | Notes |
-|------|-----|-------|-----|--------|-------|
-| [ICS-43434](https://jlcpcb.com/partdetail/C5656610) | I2S | Not found | 4.25 | Untested |  |
-| [ICS-43432](https://jlcpcb.com/partdetail/C574021) | I2S | Not found | 9.52 | Untested |  |
-| [INMP441](https://jlcpcb.com/partdetail/C5438445) <SensorInfo s="INMP441"/> | I2S | Not found | 25.03 | Untested |  |
-| [SPH0645LM4H-B](https://jlcpcb.com/partdetail/C255205) | I2S | Not found | 0.04 | Untested |  |
-| [IM72D128V01XTMA1](https://jlcpcb.com/partdetail/C5119248) | PDM | Not found | 3.04 | Untested | IP57 dust and water resistant |
-| [IM73D122V01XTMA1](https://jlcpcb.com/partdetail/C5563886) | PDM | Not found | 2.55 | Untested |  |
-| [IM69D130V01](https://jlcpcb.com/partdetail/C536262) | PDM | Not found | 3.78 | Untested |  |
-| [MMICT5838-00-012](https://jlcpcb.com/partdetail/C7230692) | PDM | Not found | 7.48 | Untested |  |
-| [MSM261S4030H0R](https://jlcpcb.com/partdetail/C2840615) | I2S | Not found | 1.92 | Untested |  |
-| I2C decibel meter module | I2C | Not found | Not found | Untested | Ready-made dB(A) module, about US$30 to 50 |
-
-### All Power Monitoring
-
-| Part | Bus | Drift | US$ | Status | Notes |
-|------|-----|-------|-----|--------|-------|
-| [INA260AIPWR](https://jlcpcb.com/partdetail/C2155885) | I2C | ±0.15 % after 1000 h at 150 °C | 6.98 | Untested | Built-in shunt |
-| [INA226](https://jlcpcb.com/partdetail/C49851) <SensorInfo s="INA226"/> | I2C | Not found | 0.66 | Untested |  |
-| [INA228AIDGSR](https://jlcpcb.com/partdetail/C2887910) | I2C | Not found | 5.67 | Untested | 85 V, with energy counter |
-| [INA237AIDGSR](https://jlcpcb.com/partdetail/C2864837) | I2C | Not found | 1.87 | Untested |  |
-| [INA236AIDDFR](https://jlcpcb.com/partdetail/C5443912) | I2C | Not found | 1.91 | Untested |  |
-| [INA232AIDDFR](https://jlcpcb.com/partdetail/C5447660) | I2C | Not found | 1.16 | Untested |  |
-| [INA234AIYBJR](https://jlcpcb.com/partdetail/C4371066) | I2C | Not found | 1.61 | Untested |  |
-| [INA230AIRGTR](https://jlcpcb.com/partdetail/C882784) | I2C | Not found | 1.63 | Untested |  |
-| [INA231AIYFDR](https://jlcpcb.com/partdetail/C2653841) | I2C | Not found | 1.42 | Untested |  |
-| [INA745BIRELR](https://jlcpcb.com/partdetail/C35213810) | I2C | Not found | 1.63 | Untested | Built-in shunt |
-| [INA3221AIRGVR](https://jlcpcb.com/partdetail/C181255) | I2C | Not found | 1.68 | Untested | Three channels |
-| [INA219](https://jlcpcb.com/partdetail/C138706) <SensorInfo s="INA219"/> | I2C | Not found | 1.01 | Supported, untested |  |
-| [PAC1934T-I/JQ](https://jlcpcb.com/partdetail/C623960) | I2C | Not found | 3.07 | Untested | Four channels |
-| [PAC1954T-E/4MX](https://jlcpcb.com/partdetail/C3687526) | I2C | Not found | 4.74 | Untested | Four channels |
-| [LTC2945CUD#TRPBF](https://jlcpcb.com/partdetail/C683678) | I2C | Not found | 11.88 | Untested |  |
-| [ISL28022FRZ-T](https://jlcpcb.com/partdetail/C5741743) | I2C | Not found | 2.11 | Untested |  |
-
-### All VOC, NOx and Other Gases
-
-| Part | Bus | Drift | US$ | Status | Notes |
-|------|-----|-------|-----|--------|-------|
-| [SGP41](https://jlcpcb.com/partdetail/C3659325) <SensorInfo s="SGP41"/> | I2C | Relative index only | 7.16 | Supported, untested | VOC and NOx |
-| [SGP40](https://jlcpcb.com/partdetail/C2874215) <SensorInfo s="SGP40"/> | I2C | Relative index only | 7.49 | Untested | VOC |
-| [BME690](https://jlcpcb.com/partdetail/C42431867) | I2C/SPI | Pressure ±1 hPa/yr; gas-score drift 0.012 F1/yr | 9.92 | Untested |  |
-| [BME688](https://jlcpcb.com/partdetail/C3664478) | I2C/SPI | Pressure ±1.0 hPa/yr; gas-score drift 0.012 F1/yr | 11.50 | Untested |  |
-| [BME680](https://jlcpcb.com/partdetail/C125972) <SensorInfo s="BME680"/> | I2C/SPI | Pressure ±1.0 hPa/yr, RH 0.5 %/yr | 10.87 | Tested | Gas reading not recommended |
-| [ENS160-BGLM](https://jlcpcb.com/partdetail/C3659288) | I2C/SPI | Not found | 5.70 | Untested |  |
-| [ENS161](https://jlcpcb.com/partdetail/C20416840) | I2C/SPI | Not found | 0.50 | Untested |  |
-| [AGS10](https://jlcpcb.com/partdetail/C3012632) | I2C | Not found | 1.62 | Untested |  |
-| [ZMOD4410AI1R](https://jlcpcb.com/partdetail/C5342493) | I2C | Not found | 12.39 | Untested |  |
-| [SFA40-D-R1](https://jlcpcb.com/partdetail/C54863645) | I2C | Not found | 23.34 | Untested | Formaldehyde |
-
-### All Multi-Sensor Modules
-
-| Part | Bus | Drift | US$ | Status | Notes |
-|------|-----|-------|-----|--------|-------|
-| [SEN55](https://jlcpcb.com/partdetail/C7000491) <SensorInfo s="SEN55"/> | I2C | PM 1.25 µg/m³/yr | 25.65 | Untested | PM, VOC, NOx, humidity, temperature |
-| [SEN65-SIN-T](https://jlcpcb.com/partdetail/C52202591) | I2C | PM 1.25 µg/m³/yr | 24.18 | Untested | PM, VOC, NOx, humidity, temperature |
-| SEN54 <SensorInfo s="SEN54"/> | I2C | PM 1.25 µg/m³/yr (SEN5x datasheet) | Not found | Untested | PM, VOC, NOx, humidity, temperature |
-| [SEN68](https://jlcpcb.com/partdetail/C55491211) <SensorInfo s="SEN68"/> | I2C | PM 2 µg/m³/yr (preliminary SEN6x datasheet) | 50.90 | Untested | PM, VOC, NOx, formaldehyde, humidity, temperature. No CO2. Preliminary datasheet |
-| [SEN69C-SIN-T](https://jlcpcb.com/partdetail/C55491212) | I2C | Not found | 62.47 | Untested |  |
-| SEN66 <SensorInfo s="SEN66"/> | I2C | PM 2 µg/m³/yr; CO2 ±(5 ppm + 0.5 %)/yr after five years (stress max ±(5 ppm + 2 %)) | Not found | Untested | PM, VOC, NOx, CO2, humidity, temperature. Preliminary datasheet |
-| [SEN63C-SIN-T](https://jlcpcb.com/partdetail/C52088895) | I2C | PM 2 µg/m³/yr | 26.35 | Untested | PM, CO2, humidity, temperature. Preliminary datasheet |
-| [SEN62-SIN-T](https://jlcpcb.com/partdetail/C54308787) | I2C | PM 2 µg/m³/yr | 16.92 | Untested | PM, humidity, temperature |
-
-## Datasheets
-
-### Temperature & Humidity
-- [SHT4x — SHT40, SHT41, SHT45 (Sensirion)](/datasheets/SHT4x.pdf)
-- [TMP117 (Texas Instruments)](/datasheets/TMP117.pdf)
-- [SHTC3 (Sensirion)](/datasheets/SHTC3.pdf)
-- [AHT20 (Aosong)](/datasheets/AHT20.pdf)
-
-### CO2
-- [SCD30 (Sensirion)](/datasheets/SCD30.pdf)
-- [SCD4x — SCD40, SCD41 (Sensirion)](/datasheets/SCD4x.pdf)
-- [CM1106-C (Winsen)](/datasheets/CM1106-C.pdf)
-
-### Pressure
-- [BMP390 (Bosch)](/datasheets/BMP390.pdf)
-- [BMP388 (Bosch)](/datasheets/BMP388.pdf)
-- [BMP581 (Bosch)](/datasheets/BMP581.pdf)
-- [BMP585 (Bosch)](/datasheets/BMP585.pdf)
-- [BMP580 (Bosch product page)](https://www.bosch-sensortec.com/products/environmental-sensors/pressure-sensors/bmp580/)
-- [LPS22HH (STMicroelectronics)](/datasheets/LPS22HH.pdf)
-- [MS5611 (TE Connectivity)](/datasheets/MS5611.pdf)
-- [BME280 (Bosch)](/datasheets/BME280.pdf)
-- [BMP280 (Bosch)](/datasheets/BMP280.pdf)
-
-### Particulate Matter
-- [SPS30 (Sensirion)](/datasheets/SPS30.pdf)
-- [PMS5003 (Plantower)](/datasheets/PMS5003.pdf)
-- [SDS011 (Nova Fitness)](/datasheets/SDS011.pdf)
-
-### Air Quality (VOC/NOx)
-- [SGP41 (Sensirion)](/datasheets/SGP41.pdf)
-- [SGP40 (Sensirion)](/datasheets/SGP40.pdf)
-- [BME680 (Bosch)](/datasheets/BME680.pdf)
-
-### Light & UV
-- [TSL2591 (ams-OSRAM)](/datasheets/TSL2591.pdf)
-- [LTR-390UV (Lite-On)](/datasheets/LTR-390UV.pdf)
-- [BH1750 (ROHM)](/datasheets/BH1750.pdf)
-
-### Power Monitoring
-- [INA226 (Texas Instruments)](/datasheets/INA226.pdf)
-- [INA219 (Texas Instruments)](/datasheets/INA219.pdf)
-
-### Noise
-- [INMP441 (InvenSense/TDK)](/datasheets/INMP441.pdf)
-
-### Multi-Sensor Modules
-- [SEN5x — SEN54, SEN55 (Sensirion)](/datasheets/SEN5x.pdf)
-- [SEN6x — SEN66, SEN68 (Sensirion)](/datasheets/SEN6x.pdf)
-
-### Other
-- [Aliexpress C8 CO2 Sensor](/datasheets/Aliexpress%20C8%20CO2%20Sensor.pdf)

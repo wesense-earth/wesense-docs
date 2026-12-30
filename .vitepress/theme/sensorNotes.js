@@ -54,7 +54,37 @@ export const links = {
   ]
 }
 
+const noFigure = note('No figure found. That is the only reason this part is not recommended', none, none, none, none)
+const unread = note('Not recommended only because we have no drift figure for it: we have not read a datasheet that gives one', none, none, none, none)
+
 export const sensors = {
+  'GXHT40AD': noFigure,
+  'HPP845E031R4': noFigure,
+  'AS6221': noFigure,
+  'ADT7420': noFigure,
+  'ADT7422': noFigure,
+  'TMP112': noFigure,
+  'P3T1755': noFigure,
+  'MAX30205': noFigure,
+  'STTS22H': noFigure,
+  'Sunrise 006-0-0008': noFigure,
+  'CM1107N': noFigure,
+  'T6793': noFigure,
+  'BMV080': noFigure,
+  'HPMA115S0-HLO': noFigure,
+  'MS583730BA01-50': noFigure,
+  'LPS25HB': noFigure,
+  'HSFPAR004A': noFigure,
+  'AHT30': unread,
+  'CHT40MEMS': unread,
+  'CHT832x': unread,
+  'ACD1200': unread,
+  'C8 CO2 sensor (AliExpress)': unread,
+  'ILPS28QS': unread,
+  'MPL3115A2R1': unread,
+  'HSPPAD132A': unread,
+  'ICP-10125': unread,
+  'SEN69C': unread,
   TMP117: note('±0.03 °C in an accelerated test (1000 hours at 150 °C)', nothing, none, none, datasheet),
   SHT45: sht4x,
   SHT41: sht4x,

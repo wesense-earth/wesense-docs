@@ -133,10 +133,6 @@ During calibration, sensor data may be suppressed to prevent inaccurate readings
 
 ---
 
-## Full Spreadsheet
-
-Download the [complete sensor comparison spreadsheet](/datasheets/WeSense%20-%20Sensor%20Comparison.csv) with all 50+ sensors, including maintenance scores, stability ratings, accuracy details, prices, technologies, interfaces, and Arduino library references.
-
 ## Datasheets
 
-All datasheets are available on the [Recommended Sensors](/getting-started/recommended-sensors#datasheets) page.
+Each sensor's datasheet is linked from its row on the [Recommended Sensors](/getting-started/recommended-sensors#sensors-by-priority) page.
