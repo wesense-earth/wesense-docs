@@ -46,6 +46,14 @@ const sgp = note(
   datasheet
 )
 
+// Extra sources shown under a note, for parts with no public datasheet.
+export const links = {
+  BMP580: [
+    ['Sale listing', 'https://jlcpcb.com/partdetail/C22391138'],
+    ['Maker\'s product page', 'https://www.bosch-sensortec.com/products/environmental-sensors/pressure-sensors/bmp580/']
+  ]
+}
+
 export const sensors = {
   TMP117: note('±0.03 °C in an accelerated test (1000 hours at 150 °C)', nothing, none, none, datasheet),
   SHT45: sht4x,
@@ -58,6 +66,11 @@ export const sensors = {
   INA219: note(none, nothing, none, none, datasheet),
   MS5611: note('±1 hPa per year', nothing, 'Offset after soldering, at least two thirds recovered within 7 days', 'Washing the circuit board can damage it', datasheet),
   BMP390: note('±0.16 hPa over 12 months', 'One offset correction after soldering, which shifts it up to 0.8 hPa', none, none, datasheet),
+  BMP388: note('±0.33 hPa over 12 months', 'One offset correction after soldering, which shifts it up to 1.0 hPa', none, none, datasheet),
+  BMP581: note('±0.1 hPa over a year', nothing, 'Offset after soldering, about ±0.3 hPa', 'Bosch says to keep liquids and small particles off it', datasheet),
+  BMP580: note('±0.1 hPa over 12 months (maker\'s web page; the sale listing gives no drift figure)', nothing, none, none, 'No public datasheet. Sold as JLCPCB C22391138, which claims ±0.75 hPa absolute and ±0.06 hPa relative accuracy'),
+  BMP585: note('±0.15 hPa over a year', nothing, 'Offset after soldering, about ±0.35 hPa', 'Survives household chemicals, but Bosch says to avoid contact with liquids', datasheet),
+  LPS22HH: note('±0.33 hPa per year', nothing, 'Offset after soldering, about ±0.5 hPa', none, datasheet),
   BMP280: note('±1.0 hPa over 12 months', 'One-time offset calibration', none, 'Soldering can shift the offset (-0.5 to +2 hPa)', datasheet),
   TSL2591: note(none, nothing, none, none, datasheet),
   'LTR-390UV': note(none, nothing, none, none, datasheet),
@@ -65,7 +78,7 @@ export const sensors = {
   SEN54: sen5x,
   SEN55: sen5x,
   SEN66: sen6x,
-  SEN68: sen6x,
+  SEN68: note('PM: up to 2 µg/m³ per year (2% above 100 µg/m³), from a preliminary datasheet', 'Nothing by hand; the fan cleans itself weekly', 'Conditions outside the recommended range reduce performance until they pass', 'Conditions beyond the absolute limits can permanently reduce gas sensitivity or damage it', datasheet),
   SGP41: sgp,
   SGP40: sgp,
   BME680: note('Humidity 0.5 %RH and pressure ±1.0 hPa per year', 'Gas readings need the maker\'s software to correct their baseline', none, 'Siloxanes in indoor air can disturb the gas sensor', datasheet),
