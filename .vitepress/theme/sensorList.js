@@ -160,7 +160,7 @@ export default [
     "https://jlcpcb.com/partdetail/C49851"
    ]
   ],
-  "note": "",
+  "note": "Voltage, current and power monitor with a 16-bit ADC",
   "specs": [
    "Bus Voltage: 0-36V",
    "Resolution: 16-bit ADC",
@@ -226,7 +226,7 @@ export default [
     "https://jlcpcb.com/partdetail/C176812"
    ]
   ],
-  "note": "",
+  "note": "Very wide light range, with separate infrared channel",
   "specs": [
    "Range: 188 uLux to 88,000 Lux",
    "Channels: Visible + IR (separate)",
@@ -259,7 +259,7 @@ export default [
     "https://jlcpcb.com/partdetail/C492374"
    ]
   ],
-  "note": "",
+  "note": "UV index and ambient light in one chip",
   "specs": [
    "UV Resolution: 13-bit",
    "ALS Resolution: 20-bit",
@@ -338,10 +338,13 @@ export default [
   "type": "Temperature and Humidity",
   "priority": "Other",
   "status": "Supported, untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "RH <0.2 %/yr, T <0.01 °C/yr",
-  "power": [],
+  "power": [
+   "0.4 uA average",
+   "Idle: 80 nA"
+  ],
   "price": "US$8.42",
   "links": [
    [
@@ -361,12 +364,20 @@ export default [
   "type": "Temperature and Humidity",
   "priority": "2",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "RH ±0.19 or ±0.25 %/yr by variant, T ±0.03 °C/yr",
-  "power": [],
+  "power": [
+   "0.4 uA average",
+   "Idle: 0.54 uA",
+   "1.62-5.5V"
+  ],
   "price": "US$5.87",
   "links": [
+   [
+    "PDF",
+    "/datasheets/HDC3022.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C17434731"
@@ -380,12 +391,20 @@ export default [
   "type": "Temperature and Humidity",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "RH ±0.19 or ±0.25 %/yr by variant, T ±0.03 °C/yr",
-  "power": [],
+  "power": [
+   "0.4 uA average",
+   "Idle: 0.54 uA",
+   "1.62-5.5V"
+  ],
   "price": "US$1.93",
   "links": [
+   [
+    "PDF",
+    "/datasheets/HDC3020.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C7472806"
@@ -435,15 +454,21 @@ export default [
   "stability": 4,
   "maint": "Excellent (1)",
   "drift": "RH <0.25 %/yr (max <0.5), T <0.03 °C/yr max",
-  "power": [],
+  "power": [
+   "2.15-5.5V"
+  ],
   "price": "US$4.59",
   "links": [
+   [
+    "PDF",
+    "/datasheets/SHT31-DIS.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C80862"
    ]
   ],
-  "note": "",
+  "note": "Older Sensirion humidity generation; same drift figure as newer parts",
   "specs": []
  },
  {
@@ -451,18 +476,24 @@ export default [
   "type": "Temperature and Humidity",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "RH <0.25 %/yr (max <0.5), T <0.03 °C/yr max",
-  "power": [],
+  "power": [
+   "2.15-5.5V"
+  ],
   "price": "US$9.93",
   "links": [
+   [
+    "PDF",
+    "/datasheets/SHT35-DIS.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C2832040"
    ]
   ],
-  "note": "",
+  "note": "Older Sensirion humidity generation; same drift figure as newer parts",
   "specs": []
  },
  {
@@ -470,12 +501,18 @@ export default [
   "type": "Temperature and Humidity",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "RH <0.25 %/yr, T <0.03 °C/yr max",
-  "power": [],
+  "power": [
+   "600 uA while measuring"
+  ],
   "price": "US$34.55",
   "links": [
+   [
+    "PDF",
+    "/datasheets/SHT85.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C779800"
@@ -492,7 +529,11 @@ export default [
   "stability": 5,
   "maint": "Excellent (1)",
   "drift": "RH <0.25 %/yr, T <0.02 °C/yr",
-  "power": [],
+  "power": [
+   "430 uA while measuring",
+   "Idle: 0.3 uA sleep",
+   "1.62-3.6V"
+  ],
   "price": "US$2.37",
   "links": [
    [
@@ -504,7 +545,7 @@ export default [
     "https://jlcpcb.com/partdetail/C2880044"
    ]
   ],
-  "note": "",
+  "note": "Small, low-power and cheaper than the SHT4x",
   "specs": []
  },
  {
@@ -512,18 +553,25 @@ export default [
   "type": "Temperature and Humidity",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "RH <0.25 %/yr, T <0.02 °C/yr",
-  "power": [],
+  "power": [
+   "300 uA while measuring",
+   "Idle: 0.15 uA"
+  ],
   "price": "US$5.77",
   "links": [
+   [
+    "PDF",
+    "/datasheets/SHT20.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C53865"
    ]
   ],
-  "note": "",
+  "note": "Older Sensirion part",
   "specs": []
  },
  {
@@ -531,18 +579,25 @@ export default [
   "type": "Temperature and Humidity",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "RH <0.25 %/yr, T <0.02 °C/yr",
-  "power": [],
+  "power": [
+   "300 uA while measuring",
+   "Idle: 0.15 uA"
+  ],
   "price": "US$9.02",
   "links": [
+   [
+    "PDF",
+    "/datasheets/SHT21.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C45324640"
    ]
   ],
-  "note": "",
+  "note": "Older Sensirion part",
   "specs": []
  },
  {
@@ -550,18 +605,24 @@ export default [
   "type": "Temperature and Humidity",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "RH ±0.25 %/yr",
-  "power": [],
+  "power": [
+   "Idle: 50 nA"
+  ],
   "price": "US$0.86",
   "links": [
+   [
+    "PDF",
+    "/datasheets/HDC2010.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C477922"
    ]
   ],
-  "note": "",
+  "note": "Very low power TI part",
   "specs": []
  },
  {
@@ -569,18 +630,25 @@ export default [
   "type": "Temperature and Humidity",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "RH ±0.25 %/yr",
-  "power": [],
+  "power": [
+   "0.71 uA average at 1 reading/s",
+   "Idle: 100 nA"
+  ],
   "price": "US$3.17",
   "links": [
+   [
+    "PDF",
+    "/datasheets/HDC1080.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C82227"
    ]
   ],
-  "note": "",
+  "note": "Older TI part",
   "specs": []
  },
  {
@@ -588,12 +656,20 @@ export default [
   "type": "Temperature and Humidity",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "RH 0.25 %/yr, T 0.005 °C/yr",
-  "power": [],
+  "power": [
+   "6.6 uA at 1 reading/s",
+   "Idle: 40 nA",
+   "1.71-3.6V"
+  ],
   "price": "US$1.65",
   "links": [
+   [
+    "PDF",
+    "/datasheets/ENS210.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C2991202"
@@ -610,15 +686,22 @@ export default [
   "stability": 3,
   "maint": "Good (2.5)",
   "drift": "RH <0.25 %/yr",
-  "power": [],
+  "power": [
+   "150 uA while converting",
+   "Idle: 60 nA"
+  ],
   "price": "US$8.68",
   "links": [
+   [
+    "PDF",
+    "/datasheets/SI7021.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C132603"
    ]
   ],
-  "note": "",
+  "note": "Older Silicon Labs part",
   "specs": []
  },
  {
@@ -626,18 +709,25 @@ export default [
   "type": "Temperature and Humidity",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "RH <0.25 %/yr, T <0.03 °C/yr",
-  "power": [],
+  "power": [
+   "600 uA while measuring",
+   "2.0-5.5V"
+  ],
   "price": "US$0.95",
   "links": [
+   [
+    "PDF",
+    "/datasheets/GXHT30C.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C2913569"
    ]
   ],
-  "note": "",
+  "note": "Chinese equivalent of the SHT30",
   "specs": []
  },
  {
@@ -645,12 +735,20 @@ export default [
   "type": "Temperature Only",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "0.015 °C after 1000 h at 70 °C",
-  "power": [],
+  "power": [
+   "68 uA while measuring",
+   "Idle: 0.55 uA",
+   "1.7-3.6V"
+  ],
   "price": "US$7.57",
   "links": [
+   [
+    "PDF",
+    "/datasheets/MAX31889.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C7460595"
@@ -664,12 +762,20 @@ export default [
   "type": "Temperature Only",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "±0.02 °C after 300 h at 150 °C",
-  "power": [],
+  "power": [
+   "135 uA while converting",
+   "Idle: 1.25 uA standby, 0.25 uA shutdown",
+   "1.9-5.5V"
+  ],
   "price": "US$2.41",
   "links": [
+   [
+    "PDF",
+    "/datasheets/TMP116AIDRVR.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C2691433"
@@ -683,18 +789,26 @@ export default [
   "type": "Temperature Only",
   "priority": "2",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "±0.03 °C after 1000 h at 150 °C",
-  "power": [],
+  "power": [
+   "3.5 uA average at 1 Hz",
+   "Idle: 0.15 uA shutdown",
+   "1.7-5.5V"
+  ],
   "price": "US$3.88",
   "links": [
+   [
+    "PDF",
+    "/datasheets/TMP119AIYBGR.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C22428347"
    ]
   ],
-  "note": "",
+  "note": "Temperature only; pair it with a humidity sensor",
   "specs": []
  },
  {
@@ -702,18 +816,25 @@ export default [
   "type": "Temperature Only",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "<0.03 °C/yr",
-  "power": [],
+  "power": [
+   "0.4 uA average at 1 Hz",
+   "Idle: 80 nA"
+  ],
   "price": "US$0.70",
   "links": [
+   [
+    "PDF",
+    "/datasheets/STS40-CD1B.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C3663556"
    ]
   ],
-  "note": "",
+  "note": "Temperature only; pair it with a humidity sensor",
   "specs": []
  },
  {
@@ -721,18 +842,24 @@ export default [
   "type": "Temperature Only",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "Max <0.03 °C/yr",
-  "power": [],
+  "power": [
+   "2.15-5.5V"
+  ],
   "price": "US$2.48",
   "links": [
+   [
+    "PDF",
+    "/datasheets/STS35-DIS-B2.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C7461886"
    ]
   ],
-  "note": "",
+  "note": "Temperature only; pair it with a humidity sensor",
   "specs": []
  },
  {
@@ -740,18 +867,26 @@ export default [
   "type": "Temperature Only",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "0.0625 °C after 500 h at 150 °C",
-  "power": [],
+  "power": [
+   "2.7 uA average",
+   "Idle: 0.37 uA shutdown",
+   "1.62-5.5V"
+  ],
   "price": "US$7.75",
   "links": [
+   [
+    "PDF",
+    "/datasheets/TMP1075DR.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C2878381"
    ]
   ],
-  "note": "",
+  "note": "Temperature only; pair it with a humidity sensor",
   "specs": []
  },
  {
@@ -827,18 +962,24 @@ export default [
   "type": "CO2",
   "priority": "Other",
   "status": "Supported, untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (1.5)",
   "drift": "±(5 ppm + 0.5 %)/yr",
-  "power": [],
+  "power": [
+   "15 mA (every 5s), 3.2 mA (low power), 0.45 mA (every 5 min), at 3.3V"
+  ],
   "price": "US$17.84",
   "links": [
+   [
+    "PDF",
+    "/datasheets/SCD43-D-R2.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C50182965"
    ]
   ],
-  "note": "",
+  "note": "Tighter accuracy version of the SCD41",
   "specs": []
  },
  {
@@ -846,12 +987,18 @@ export default [
   "type": "CO2",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (1.5)",
   "drift": "1 %/yr of reading with ABOC on",
-  "power": [],
+  "power": [
+   "6.1 mA average at 3.3V"
+  ],
   "price": "US$56.19",
   "links": [
+   [
+    "PDF",
+    "/datasheets/PASCO2V01.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C3659366"
@@ -865,10 +1012,14 @@ export default [
   "type": "Particulate Matter",
   "priority": "2",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "Max 1.25 µg/m³/yr (1.25 % above 100)",
-  "power": [],
+  "power": [
+   "63 mA average, 80 mA max (after the first 60 s)",
+   "Idle: 0.7 mA",
+   "5V"
+  ],
   "price": "US$16.49",
   "links": [
    [
@@ -880,7 +1031,7 @@ export default [
     "https://jlcpcb.com/partdetail/C7000490"
    ]
   ],
-  "note": "",
+  "note": "Particulates only; has a fan, which wears and needs cleaning room",
   "specs": []
  },
  {
@@ -888,10 +1039,12 @@ export default [
   "type": "Pressure",
   "priority": "2",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Very Good (2)",
   "drift": "±0.1 hPa/yr; solder ±0.3",
-  "power": [],
+  "power": [
+   "Idle: 0.55 uA deep standby, 1.0 uA standby"
+  ],
   "price": "US$2.21",
   "links": [
    [
@@ -912,10 +1065,12 @@ export default [
   "type": "Pressure",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Very Good (2)",
   "drift": "±0.1 hPa/yr",
-  "power": [],
+  "power": [
+   "Idle: 0.55 uA deep standby, 1.0 uA standby"
+  ],
   "price": "US$1.21",
   "links": [
    [
@@ -932,12 +1087,18 @@ export default [
   "type": "Pressure",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Very Good (2)",
   "drift": "±0.1 hPa/yr",
-  "power": [],
+  "power": [
+   "Idle: 2.65 uA standby"
+  ],
   "price": "US$1.75",
   "links": [
+   [
+    "PDF",
+    "/datasheets/ICP-20100.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C5343527"
@@ -951,10 +1112,14 @@ export default [
   "type": "Pressure",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Very Good (2)",
   "drift": "±0.1 hPa/12 months; solder ±0.3",
-  "power": [],
+  "power": [
+   "1.7 uA at 1 Hz",
+   "Idle: 0.5 uA standby",
+   "1.7-3.6V"
+  ],
   "price": "US$0.74",
   "links": [
    [
@@ -970,10 +1135,14 @@ export default [
   "type": "Pressure",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Very Good (2)",
   "drift": "±0.1 hPa/12 months",
-  "power": [],
+  "power": [
+   "1.7 uA at 1 Hz",
+   "Idle: 0.5 uA standby",
+   "1.7-3.6V"
+  ],
   "price": "US$0.88",
   "links": [
    [
@@ -989,10 +1158,13 @@ export default [
   "type": "Pressure",
   "priority": "2",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Very Good (2)",
   "drift": "±0.15 hPa/yr (Bosch website: ±0.2)",
-  "power": [],
+  "power": [
+   "1.3 to 75 uA by oversampling",
+   "Idle: 0.55 uA deep standby"
+  ],
   "price": "US$3.58",
   "links": [
    [
@@ -1013,10 +1185,14 @@ export default [
   "type": "Pressure",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "±0.33 hPa/yr; solder ±0.5",
-  "power": [],
+  "power": [
+   "down to 4 uA",
+   "Idle: 0.9 uA power-down",
+   "1.7-3.6V"
+  ],
   "price": "US$5.20",
   "links": [
    [
@@ -1028,7 +1204,7 @@ export default [
     "https://jlcpcb.com/partdetail/C2827824"
    ]
   ],
-  "note": "",
+  "note": "Alternative pressure sensor from ST",
   "specs": [],
   "info": "LPS22HH"
  },
@@ -1040,7 +1216,10 @@ export default [
   "stability": 4,
   "maint": "Very Good (2)",
   "drift": "±0.33 hPa/12 months",
-  "power": [],
+  "power": [
+   "Idle: 2 uA sleep",
+   "1.65-3.6V"
+  ],
   "price": "",
   "links": [
    [
@@ -1057,10 +1236,13 @@ export default [
   "type": "Pressure",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "0.5 hPa/12 months",
-  "power": [],
+  "power": [
+   "60 uA high precision, 3 uA low power",
+   "Idle: under 1 uA"
+  ],
   "price": "US$3.63",
   "links": [
    [
@@ -1068,7 +1250,7 @@ export default [
     "https://jlcpcb.com/partdetail/C2684430"
    ]
   ],
-  "note": "",
+  "note": "Higher drift than the BMP58x parts",
   "specs": []
  },
  {
@@ -1113,9 +1295,17 @@ export default [
   "stability": 2,
   "maint": "High (4)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "45 uA (100 ms refresh), 2 uA (power saving)",
+   "Idle: 0.5 uA shutdown",
+   "2.5-3.6V"
+  ],
   "price": "US$1.08",
   "links": [
+   [
+    "PDF",
+    "/datasheets/VEML7700-TR.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C504893"
@@ -1129,133 +1319,193 @@ export default [
   "type": "Light",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "45 uA (100 ms refresh), 2 uA (power saving)",
+   "Idle: 0.5 uA",
+   "2.5-3.6V"
+  ],
   "price": "US$0.78",
   "links": [
+   [
+    "PDF",
+    "/datasheets/VEML6030.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C132182"
    ]
   ],
-  "note": "",
-  "specs": []
+  "note": "Ambient light only; a cover or window over it changes the reading",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "VEML6035",
   "type": "Light",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "170 uA at 1.8V",
+   "Idle: 0.5 uA",
+   "1.7-3.6V"
+  ],
   "price": "US$1.49",
   "links": [
+   [
+    "PDF",
+    "/datasheets/VEML6035.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C2655158"
    ]
   ],
-  "note": "",
-  "specs": []
+  "note": "Ambient light only; a cover or window over it changes the reading",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "OPT3004",
   "type": "Light",
   "priority": "2",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "1.8 uA typical",
+   "Idle: 0.3 uA"
+  ],
   "price": "US$0.80",
   "links": [
+   [
+    "PDF",
+    "/datasheets/OPT3004.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C5220076"
    ]
   ],
   "note": "Close match to the human eye",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "OPT4001",
   "type": "Light",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "30 uA",
+   "Idle: 2 uA",
+   "1.6-3.6V"
+  ],
   "price": "US$1.99",
   "links": [
+   [
+    "PDF",
+    "/datasheets/OPT4001DTSR.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C17612395"
    ]
   ],
-  "note": "",
-  "specs": []
+  "note": "Ambient light only; a cover or window over it changes the reading",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "OPT3001",
   "type": "Light",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "1.8 uA typical"
+  ],
   "price": "US$27.00",
   "links": [
+   [
+    "PDF",
+    "/datasheets/OPT3001DNPR.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C2876782"
    ]
   ],
-  "note": "",
-  "specs": []
+  "note": "Ambient light only; a cover or window over it changes the reading",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "LTR-329ALS-01",
   "type": "Light",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "250 uA",
+   "Idle: 5 uA standby",
+   "2.4-3.6V"
+  ],
   "price": "US$0.55",
   "links": [
+   [
+    "PDF",
+    "/datasheets/LTR-329ALS.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C284894"
    ]
   ],
-  "note": "",
-  "specs": []
+  "note": "Ambient light only; a cover or window over it changes the reading",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "LTR-303ALS-01",
   "type": "Light",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "220 uA",
+   "Idle: 5 uA standby",
+   "2.4-3.6V"
+  ],
   "price": "US$0.53",
   "links": [
+   [
+    "PDF",
+    "/datasheets/LTR-303ALS.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C364577"
    ]
   ],
-  "note": "",
-  "specs": []
+  "note": "Ambient light only; a cover or window over it changes the reading",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "BH1750FVI",
@@ -1265,7 +1515,10 @@ export default [
   "stability": 3,
   "maint": "Good (2)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "120 uA",
+   "Idle: 0.01 uA power-down"
+  ],
   "price": "US$0.92",
   "links": [
    [
@@ -1277,7 +1530,7 @@ export default [
     "https://jlcpcb.com/partdetail/C78960"
    ]
   ],
-  "note": "",
+  "note": "Ambient light only; a cover or window over it changes the reading",
   "specs": []
  },
  {
@@ -1285,46 +1538,64 @@ export default [
   "type": "Light",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "150 uA",
+   "Idle: 0.85 uA power-down",
+   "2.4-3.6V"
+  ],
   "price": "US$0.59",
   "links": [
+   [
+    "PDF",
+    "/datasheets/BH1730FVC.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C79616"
    ]
   ],
-  "note": "",
-  "specs": []
+  "note": "Ambient light only; a cover or window over it changes the reading",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "APDS-9306-065",
   "type": "Light",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "85 uA",
+   "Idle: 2 uA standby",
+   "1.7-3.6V"
+  ],
   "price": "US$0.88",
   "links": [
+   [
+    "PDF",
+    "/datasheets/APDS-9306.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C2649498"
    ]
   ],
-  "note": "",
-  "specs": []
+  "note": "Ambient light only; a cover or window over it changes the reading",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "AS7341",
   "type": "Light",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "Not found",
   "power": [],
   "price": "US$7.51",
@@ -1335,15 +1606,16 @@ export default [
    ]
   ],
   "note": "11 spectral channels",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "TSL25721FN",
   "type": "Light",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "Not found",
   "power": [],
   "price": "US$2.23",
@@ -1353,16 +1625,17 @@ export default [
     "https://jlcpcb.com/partdetail/C22413983"
    ]
   ],
-  "note": "",
-  "specs": []
+  "note": "Ambient light only; a cover or window over it changes the reading",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "AS7331",
   "type": "UV",
   "priority": "2",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "Not found",
   "power": [],
   "price": "US$4.91",
@@ -1373,45 +1646,63 @@ export default [
    ]
   ],
   "note": "Separate UVA, UVB and UVC channels",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "ICS-43434",
   "type": "Noise",
   "priority": "2",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "High (4)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "490 uA at 1.8V",
+   "Idle: 12 uA sleep",
+   "1.8-3.3V"
+  ],
   "price": "US$4.25",
   "links": [
+   [
+    "PDF",
+    "/datasheets/ICS-43434.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C5656610"
    ]
   ],
   "note": "I2S only.",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "ICS-43432",
   "type": "Noise",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "High (4)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "1.0 mA",
+   "1.8-3.3V"
+  ],
   "price": "US$9.52",
   "links": [
+   [
+    "PDF",
+    "/datasheets/ICS-43432.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C574021"
    ]
   ],
   "note": "I2S only.",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "SPH0645LM4H-B",
@@ -1437,65 +1728,86 @@ export default [
   "type": "Noise",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "High (4)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "Idle: 1 uA with clock off"
+  ],
   "price": "US$3.04",
   "links": [
+   [
+    "PDF",
+    "/datasheets/IM72D128.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C5119248"
    ]
   ],
   "note": "PDM only. IP57 dust and water resistant",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "IM73D122",
   "type": "Noise",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "High (4)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "Idle: 1 uA with clock off"
+  ],
   "price": "US$2.55",
   "links": [
+   [
+    "PDF",
+    "/datasheets/IM73D122.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C5563886"
    ]
   ],
   "note": "PDM only.",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "IM69D130V01",
   "type": "Noise",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "High (4)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "980 uA"
+  ],
   "price": "US$3.78",
   "links": [
+   [
+    "PDF",
+    "/datasheets/IM69D130.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C536262"
    ]
   ],
   "note": "PDM only.",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "MMICT5838-00-012",
   "type": "Noise",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "High (4)",
   "drift": "Not found",
   "power": [],
   "price": "US$7.48",
@@ -1506,38 +1818,55 @@ export default [
    ]
   ],
   "note": "PDM only.",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "MSM261S4030H0R",
   "type": "Noise",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "High (4)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "750 uA",
+   "1.8-3.3V"
+  ],
   "price": "US$1.92",
   "links": [
+   [
+    "PDF",
+    "/datasheets/MSM261S4030H0.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C2840615"
    ]
   ],
   "note": "I2S only.",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "INA260AIPWR",
   "type": "Power Monitoring",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "±0.15 % after 1000 h at 150 °C",
-  "power": [],
+  "power": [
+   "310 uA",
+   "Idle: 0.5 uA shutdown",
+   "2.7-5.5V"
+  ],
   "price": "US$6.98",
   "links": [
+   [
+    "PDF",
+    "/datasheets/INA260.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C2155885"
@@ -1551,171 +1880,240 @@ export default [
   "type": "Power Monitoring",
   "priority": "2",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "640 uA",
+   "Idle: 5 uA max shutdown"
+  ],
   "price": "US$5.67",
   "links": [
+   [
+    "PDF",
+    "/datasheets/INA228AIDGSR.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C2887910"
    ]
   ],
   "note": "85 V, with energy counter",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "INA237",
   "type": "Power Monitoring",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "640 uA",
+   "Idle: 5 uA max shutdown"
+  ],
   "price": "US$1.87",
   "links": [
+   [
+    "PDF",
+    "/datasheets/INA237AIDGSR.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C2864837"
    ]
   ],
-  "note": "",
-  "specs": []
+  "note": "Power monitor; accuracy also depends on the shunt resistor you fit",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "INA236",
   "type": "Power Monitoring",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "300 uA",
+   "Idle: 2.2 uA"
+  ],
   "price": "US$1.91",
   "links": [
+   [
+    "PDF",
+    "/datasheets/INA236AIDDFR.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C5443912"
    ]
   ],
-  "note": "",
-  "specs": []
+  "note": "Power monitor; accuracy also depends on the shunt resistor you fit",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "INA232",
   "type": "Power Monitoring",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "300 uA",
+   "Idle: 2.2 uA"
+  ],
   "price": "US$1.16",
   "links": [
+   [
+    "PDF",
+    "/datasheets/INA232AIDDFR.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C5447660"
    ]
   ],
-  "note": "",
-  "specs": []
+  "note": "Power monitor; accuracy also depends on the shunt resistor you fit",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "INA234",
   "type": "Power Monitoring",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "300 uA",
+   "Idle: 2.2 uA"
+  ],
   "price": "US$1.61",
   "links": [
+   [
+    "PDF",
+    "/datasheets/INA234AIYBJR.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C4371066"
    ]
   ],
-  "note": "",
-  "specs": []
+  "note": "Power monitor; accuracy also depends on the shunt resistor you fit",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "INA230",
   "type": "Power Monitoring",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "Idle: 0.5 uA shutdown",
+   "2.7-5.5V"
+  ],
   "price": "US$1.63",
   "links": [
+   [
+    "PDF",
+    "/datasheets/INA230AIRGTR.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C882784"
    ]
   ],
-  "note": "",
-  "specs": []
+  "note": "Power monitor; accuracy also depends on the shunt resistor you fit",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "INA231",
   "type": "Power Monitoring",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "330 uA",
+   "2.7-5.5V"
+  ],
   "price": "US$1.42",
   "links": [
+   [
+    "PDF",
+    "/datasheets/INA231AIYFDR.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C2653841"
    ]
   ],
-  "note": "",
-  "specs": []
+  "note": "Power monitor; accuracy also depends on the shunt resistor you fit",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "INA745",
   "type": "Power Monitoring",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "640 uA",
+   "Idle: 5 uA max shutdown"
+  ],
   "price": "US$1.63",
   "links": [
+   [
+    "PDF",
+    "/datasheets/INA745.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C35213810"
    ]
   ],
   "note": "Built-in shunt",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "INA3221",
   "type": "Power Monitoring",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "Not found",
   "power": [],
   "price": "US$1.68",
   "links": [
+   [
+    "PDF",
+    "/datasheets/INA3221.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C181255"
    ]
   ],
   "note": "Three channels",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "INA219",
@@ -1756,76 +2154,110 @@ export default [
   "type": "Power Monitoring",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "585 uA at 1024 samples/s",
+   "2.7-5.5V"
+  ],
   "price": "US$3.07",
   "links": [
+   [
+    "PDF",
+    "/datasheets/PAC1934T.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C623960"
    ]
   ],
   "note": "Four channels",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "PAC1954T-E/4MX",
   "type": "Power Monitoring",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "395 uA at 1024 samples/s",
+   "Idle: 5 uA sleep",
+   "2.7-5.5V"
+  ],
   "price": "US$4.74",
   "links": [
+   [
+    "PDF",
+    "/datasheets/PAC1954T.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C3687526"
    ]
   ],
   "note": "Four channels",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "LTC2945CUD#TRPBF",
   "type": "Power Monitoring",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "0.8 mA",
+   "Idle: 20 uA in shutdown"
+  ],
   "price": "US$11.88",
   "links": [
+   [
+    "PDF",
+    "/datasheets/LTC2945.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C683678"
    ]
   ],
-  "note": "",
-  "specs": []
+  "note": "Power monitor; accuracy also depends on the shunt resistor you fit",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "ISL28022FRZ-T",
   "type": "Power Monitoring",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Excellent (1)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "0.7 mA",
+   "Idle: 5 uA power-down",
+   "3-5V"
+  ],
   "price": "US$2.11",
   "links": [
+   [
+    "PDF",
+    "/datasheets/ISL28022.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C5741743"
    ]
   ],
-  "note": "",
-  "specs": []
+  "note": "Power monitor; accuracy also depends on the shunt resistor you fit",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "SEN55",
@@ -1863,12 +2295,20 @@ export default [
   "type": "Multi-Sensor Modules",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "PM 1.25 µg/m³/yr",
-  "power": [],
+  "power": [
+   "80 mA average, 100 mA max",
+   "Idle: 3.3 mA",
+   "3.3V"
+  ],
   "price": "US$24.18",
   "links": [
+   [
+    "PDF",
+    "/datasheets/SEN65-SIN.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C52202591"
@@ -1967,10 +2407,14 @@ export default [
   "type": "Multi-Sensor Modules",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "PM 2 µg/m³/yr",
-  "power": [],
+  "power": [
+   "80 mA average, 100 mA max",
+   "Idle: 3.3 mA",
+   "3.3V"
+  ],
   "price": "US$26.35",
   "links": [
    [
@@ -1990,12 +2434,16 @@ export default [
   "type": "Multi-Sensor Modules",
   "priority": "Other",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "PM 2 µg/m³/yr",
   "power": [],
   "price": "US$16.92",
   "links": [
+   [
+    "PDF",
+    "/datasheets/SEN6x.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C54308787"
@@ -2009,18 +2457,26 @@ export default [
   "type": "Temperature and Humidity",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "Good (2.5)",
   "drift": "RH <0.3 %/yr",
-  "power": [],
+  "power": [
+   "0.4 uA average at 1 Hz",
+   "Idle: 0.1 uA",
+   "1.6-5.5V"
+  ],
   "price": "US$0.96",
   "links": [
+   [
+    "PDF",
+    "/datasheets/FHT40-DD.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C51901045"
    ]
   ],
-  "note": "",
+  "note": "Humidity drift figure is higher than our picks",
   "specs": []
  },
  {
@@ -2028,18 +2484,26 @@ export default [
   "type": "Temperature and Humidity",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "Good (2.5)",
   "drift": "RH <0.5 %/yr, T <0.02 °C/yr",
-  "power": [],
+  "power": [
+   "500 uA while measuring",
+   "Idle: 0.2 uA sleep",
+   "1.6-5.5V"
+  ],
   "price": "US$0.74",
   "links": [
+   [
+    "PDF",
+    "/datasheets/GXHTC3C.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C2913568"
    ]
   ],
-  "note": "",
+  "note": "Humidity drift figure is higher than our picks",
   "specs": []
  },
  {
@@ -2047,18 +2511,25 @@ export default [
   "type": "Temperature and Humidity",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "Good (2.5)",
   "drift": "RH 0.5 %/yr, T 0.04 °C/yr",
-  "power": [],
+  "power": [
+   "450 uA while measuring",
+   "Idle: 0.02 uA sleep"
+  ],
   "price": "US$1.39",
   "links": [
+   [
+    "PDF",
+    "/datasheets/HTU21D.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C83479"
    ]
   ],
-  "note": "",
+  "note": "Humidity drift figure is higher than our picks",
   "specs": []
  },
  {
@@ -2066,18 +2537,26 @@ export default [
   "type": "Temperature and Humidity",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "Good (2.5)",
   "drift": "RH 0.5 %/yr, T 0.05 °C/yr",
-  "power": [],
+  "power": [
+   "2 uA at 1 Hz",
+   "Idle: 0.5 uA power-down",
+   "1.7-3.6V"
+  ],
   "price": "US$5.32",
   "links": [
+   [
+    "PDF",
+    "/datasheets/HTS221TR.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C91142"
    ]
   ],
-  "note": "",
+  "note": "Humidity drift figure is higher than our picks",
   "specs": []
  },
  {
@@ -2088,7 +2567,11 @@ export default [
   "stability": 3,
   "maint": "Excellent (1)",
   "drift": "RH 0.5 %/yr, pressure ±1.0 hPa/yr",
-  "power": [],
+  "power": [
+   "2.8 uA at 1 Hz",
+   "Idle: 0.1 uA sleep",
+   "1.71-3.6V"
+  ],
   "price": "US$11.70",
   "links": [
    [
@@ -2108,18 +2591,26 @@ export default [
   "type": "Temperature and Humidity",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 2,
+  "maint": "Low (4.5)",
   "drift": "RH <1 %/yr, T <0.04 °C/yr",
-  "power": [],
+  "power": [
+   "980 uA while measuring",
+   "Idle: 250 nA sleep",
+   "2.2-5.5V"
+  ],
   "price": "US$1.60",
   "links": [
+   [
+    "PDF",
+    "/datasheets/AHT21B.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C3012624"
    ]
   ],
-  "note": "",
+  "note": "Humidity drift figure is higher than our picks",
   "specs": []
  },
  {
@@ -2159,18 +2650,26 @@ export default [
   "type": "Temperature and Humidity",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 2,
+  "maint": "Low (4.5)",
   "drift": "RH <1 %/yr, T <0.1 °C/yr",
-  "power": [],
+  "power": [
+   "980 uA while measuring",
+   "Idle: 250 nA sleep",
+   "2.2-5.5V"
+  ],
   "price": "US$1.79",
   "links": [
+   [
+    "PDF",
+    "/datasheets/AHT25.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C3012623"
    ]
   ],
-  "note": "",
+  "note": "Humidity drift figure is higher than our picks",
   "specs": []
  },
  {
@@ -2178,18 +2677,26 @@ export default [
   "type": "Temperature and Humidity",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 2,
+  "maint": "Low (4.5)",
   "drift": "RH <1 %/yr, T <0.1 °C/yr",
-  "power": [],
+  "power": [
+   "980 uA while measuring",
+   "Idle: 250 nA sleep",
+   "2.2-5.5V"
+  ],
   "price": "US$0.65",
   "links": [
+   [
+    "PDF",
+    "/datasheets/CHT20MEMS.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C26159166"
    ]
   ],
-  "note": "",
+  "note": "Humidity drift figure is higher than our picks",
   "specs": []
  },
  {
@@ -2197,18 +2704,26 @@ export default [
   "type": "Temperature and Humidity",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
-  "drift": "Not found",
-  "power": [],
+  "stability": 3,
+  "maint": "Good (2.5)",
+  "drift": "RH <0.3 %/yr, T <0.03 °C/yr",
+  "power": [
+   "0.4 uA average",
+   "Idle: 0.1 uA",
+   "1.6-5.5V"
+  ],
   "price": "US$0.83",
   "links": [
+   [
+    "PDF",
+    "/datasheets/GXHT40AD.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C48887140"
    ]
   ],
-  "note": "",
+  "note": "Humidity drift figure is higher than our picks",
   "specs": [],
   "info": "GXHT40AD"
  },
@@ -2217,28 +2732,35 @@ export default [
   "type": "Temperature and Humidity",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "Good (2.5)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "14 uA"
+  ],
   "price": "US$3.25",
   "links": [
+   [
+    "PDF",
+    "/datasheets/HPP845E031.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C3664360"
    ]
   ],
-  "note": "",
+  "note": "No published drift figure",
   "specs": [],
-  "info": "HPP845E031R4"
+  "info": "HPP845E031R4",
+  "estimated": true
  },
  {
   "name": "AHT30",
   "type": "Temperature and Humidity",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 2,
+  "maint": "Low (5)",
   "drift": "Not found",
   "power": [],
   "price": "US$0.71",
@@ -2248,17 +2770,18 @@ export default [
     "https://jlcpcb.com/partdetail/C45354925"
    ]
   ],
-  "note": "",
+  "note": "Same family as the AHT20",
   "specs": [],
-  "info": "AHT30"
+  "info": "AHT30",
+  "estimated": true
  },
  {
   "name": "CHT40MEMS",
   "type": "Temperature and Humidity",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "Good (2.5)",
   "drift": "Not found",
   "power": [],
   "price": "US$0.54",
@@ -2268,9 +2791,10 @@ export default [
     "https://jlcpcb.com/partdetail/C54305346"
    ]
   ],
-  "note": "",
+  "note": "No published drift figure",
   "specs": [],
-  "info": "CHT40MEMS"
+  "info": "CHT40MEMS",
+  "estimated": true
  },
  {
   "name": "CHT832x",
@@ -2306,38 +2830,54 @@ export default [
   "type": "Temperature Only",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "6 uA",
+   "Idle: 0.1 uA standby",
+   "1.71-3.6V"
+  ],
   "price": "US$1.51",
   "links": [
+   [
+    "PDF",
+    "/datasheets/AS6221-AWLT.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C3663150"
    ]
   ],
-  "note": "",
+  "note": "Factory calibrated, NIST traceable",
   "specs": [],
-  "info": "AS6221"
+  "info": "AS6221",
+  "estimated": true
  },
  {
   "name": "ADT7420",
   "type": "Temperature Only",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
-  "drift": "Not found",
-  "power": [],
+  "stability": 5,
+  "maint": "Excellent (1)",
+  "drift": "0.0073 °C in a 500 h stress test at 150 °C",
+  "power": [
+   "210 uA while converting",
+   "Idle: 2 uA shutdown"
+  ],
   "price": "US$10.30",
   "links": [
+   [
+    "PDF",
+    "/datasheets/ADT7420UCPZ.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C89843"
    ]
   ],
-  "note": "",
+  "note": "Temperature only",
   "specs": [],
   "info": "ADT7420"
  },
@@ -2346,18 +2886,26 @@ export default [
   "type": "Temperature Only",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
-  "drift": "Not found",
-  "power": [],
+  "stability": 5,
+  "maint": "Excellent (1)",
+  "drift": "0.0073 °C in a 500 h stress test at 150 °C",
+  "power": [
+   "210 uA while converting",
+   "Idle: 2 uA shutdown",
+   "2.7-3.3V"
+  ],
   "price": "US$7.89",
   "links": [
+   [
+    "PDF",
+    "/datasheets/ADT7422CCPZ.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C1021554"
    ]
   ],
-  "note": "",
+  "note": "Temperature only",
   "specs": [],
   "info": "ADT7422"
  },
@@ -2369,9 +2917,16 @@ export default [
   "stability": 1,
   "maint": "Low (4)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "200 uA while converting",
+   "Idle: 0.1 uA shutdown"
+  ],
   "price": "US$2.20",
   "links": [
+   [
+    "PDF",
+    "/datasheets/MCP9808-E.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C94847"
@@ -2385,52 +2940,76 @@ export default [
   "type": "Temperature Only",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "Idle: 0.35 uA max shutdown"
+  ],
   "price": "US$0.52",
   "links": [
+   [
+    "PDF",
+    "/datasheets/TMP112D2.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C41613864"
    ]
   ],
-  "note": "",
+  "note": "Factory calibrated; no user calibration needed",
   "specs": [],
-  "info": "TMP112"
+  "info": "TMP112",
+  "estimated": true
  },
  {
   "name": "P3T1755",
   "type": "Temperature Only",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "4.1 uA",
+   "Idle: 0.2 uA shutdown",
+   "1.4-3.6V"
+  ],
   "price": "US$1.54",
   "links": [
+   [
+    "PDF",
+    "/datasheets/P3T1755DP.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C20234291"
    ]
   ],
-  "note": "",
+  "note": "Temperature only",
   "specs": [],
-  "info": "P3T1755"
+  "info": "P3T1755",
+  "estimated": true
  },
  {
   "name": "MAX30205",
   "type": "Temperature Only",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "600 uA while converting",
+   "Idle: 3.5 uA shutdown",
+   "2.7-3.3V"
+  ],
   "price": "US$9.52",
   "links": [
+   [
+    "PDF",
+    "/datasheets/MAX30205.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C476171"
@@ -2438,54 +3017,72 @@ export default [
   ],
   "note": "Designed for body temperature",
   "specs": [],
-  "info": "MAX30205"
+  "info": "MAX30205",
+  "estimated": true
  },
  {
   "name": "STTS22H",
   "type": "Temperature Only",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "2 uA at 1 Hz",
+   "Idle: 0.5 uA power-down",
+   "1.5-3.6V"
+  ],
   "price": "US$2.20",
   "links": [
+   [
+    "PDF",
+    "/datasheets/STTS22HTR.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C2969838"
    ]
   ],
-  "note": "",
+  "note": "Factory calibrated; no user calibration needed",
   "specs": [],
-  "info": "STTS22H"
+  "info": "STTS22H",
+  "estimated": true
  },
  {
   "name": "Sunrise 006-0-0008",
   "type": "CO2",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "High (4)",
   "drift": "Not found",
   "power": [],
   "price": "",
   "links": [],
   "note": "Sold by CO2Meter at about US$59. Maker claims a life over 15 years (web figure)",
   "specs": [],
-  "info": "Sunrise 006-0-0008"
+  "info": "Sunrise 006-0-0008",
+  "estimated": true
  },
  {
   "name": "CM1107N",
   "type": "CO2",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "Medium (3)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "under 50 mA",
+   "4.5-5.5V"
+  ],
   "price": "",
   "links": [
+   [
+    "PDF",
+    "/datasheets/cm1107n.pdf"
+   ],
    [
     "Datasheet",
     "https://endrich.com/Datenblätter/Sensoren/Gassensoren/CM1107N.pdf"
@@ -2493,46 +3090,62 @@ export default [
   ],
   "note": "Dual-beam NDIR, self-correction off by default. Datasheet claims a life of 10 years or more",
   "specs": [],
-  "info": "CM1107N"
+  "info": "CM1107N",
+  "estimated": true
  },
  {
   "name": "STCC4",
   "type": "CO2",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 1,
+  "maint": "Low (5)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "950 uA continuous, 100 uA average",
+   "Idle: 1 uA sleep"
+  ],
   "price": "US$11.31",
   "links": [
+   [
+    "PDF",
+    "/datasheets/stcc4.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C49191471"
    ]
   ],
-  "note": "Accuracy only ±(100 ppm + 10%)",
-  "specs": []
+  "note": "Accuracy only ±(100 ppm + 10%). Relies on automatic self-calibration; datasheet life 10 years",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "T6793",
   "type": "CO2",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 2,
+  "maint": "Medium (3)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "25 mA average, 200 mA peak"
+  ],
   "price": "US$46.81",
   "links": [
+   [
+    "PDF",
+    "/datasheets/T6793.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C6278728"
    ]
   ],
-  "note": "",
+  "note": "Factory calibrated; the maker describes recalibrating it after installation",
   "specs": [],
-  "info": "T6793"
+  "info": "T6793",
+  "estimated": true
  },
  {
   "name": "MH-Z19B",
@@ -2542,9 +3155,16 @@ export default [
   "stability": 1,
   "maint": "Low (5)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "under 20 mA average, 150 mA peak",
+   "4.5-5.5V"
+  ],
   "price": "US$29.55",
   "links": [
+   [
+    "PDF",
+    "/datasheets/MH-Z19B.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C242514"
@@ -2558,22 +3178,28 @@ export default [
   "type": "CO2",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 1,
+  "maint": "Low (5)",
   "drift": "Not found",
   "power": [],
   "price": "",
-  "links": [],
+  "links": [
+   [
+    "PDF",
+    "/datasheets/s88.pdf"
+   ]
+  ],
   "note": "Relies on automatic correction. About US$123 at DigiKey",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "ACD1200",
   "type": "CO2",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 2,
+  "maint": "Medium (3)",
   "drift": "Not found",
   "power": [],
   "price": "US$9.65",
@@ -2583,9 +3209,10 @@ export default [
     "https://jlcpcb.com/partdetail/C45354800"
    ]
   ],
-  "note": "",
+  "note": "No published drift figure",
   "specs": [],
-  "info": "ACD1200"
+  "info": "ACD1200",
+  "estimated": true
  },
  {
   "name": "CM1106-C",
@@ -2622,8 +3249,8 @@ export default [
   "type": "CO2",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 1,
+  "maint": "Low (5)",
   "drift": "Not found",
   "power": [],
   "price": "",
@@ -2635,7 +3262,8 @@ export default [
   ],
   "note": "Unbranded module",
   "specs": [],
-  "info": "C8 CO2 sensor (AliExpress)"
+  "info": "C8 CO2 sensor (AliExpress)",
+  "estimated": true
  },
  {
   "name": "K30",
@@ -2656,26 +3284,33 @@ export default [
   "type": "CO2",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "Medium (3)",
   "drift": "Not found",
   "power": [],
   "price": "",
   "links": [],
   "note": "Reference instrument, US$600 to 1,500",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "BMV080",
   "type": "Particulate Matter",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "Good (2.5)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "2.7-3.3V"
+  ],
   "price": "US$15.19",
   "links": [
+   [
+    "PDF",
+    "/datasheets/BMV080.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C17389571"
@@ -2683,54 +3318,67 @@ export default [
   ],
   "note": "No fan, very small",
   "specs": [],
-  "info": "BMV080"
+  "info": "BMV080",
+  "estimated": true
  },
  {
   "name": "SN-GCJA5",
   "type": "Particulate Matter",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 2,
+  "maint": "Low (5)",
   "drift": "Not found",
   "power": [],
   "price": "",
   "links": [],
   "note": "Listed as obsolete",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "PMSA003I",
   "type": "Particulate Matter",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 2,
+  "maint": "Low (4.5)",
   "drift": "Not found",
   "power": [],
   "price": "",
-  "links": [],
+  "links": [
+   [
+    "PDF",
+    "/datasheets/PMSA003.pdf"
+   ]
+  ],
   "note": "About US$40 as a breakout board. Optics can foul",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "PMS7003M",
   "type": "Particulate Matter",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 2,
+  "maint": "Low (4.5)",
   "drift": "Not found",
   "power": [],
   "price": "US$15.12",
   "links": [
+   [
+    "PDF",
+    "/datasheets/PMS7003.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C89094"
    ]
   ],
   "note": "Optics can foul; same type as the PMS5003",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "PMS5003",
@@ -2792,46 +3440,62 @@ export default [
   "type": "Particulate Matter",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 2,
+  "maint": "Low (5)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "under 80 mA",
+   "Idle: under 20 mA standby"
+  ],
   "price": "US$16.40",
   "links": [
+   [
+    "PDF",
+    "/datasheets/HPMA115.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C2992355"
    ]
   ],
-  "note": "",
+  "note": "No published drift figure",
   "specs": [],
-  "info": "HPMA115S0-HLO"
+  "info": "HPMA115S0-HLO",
+  "estimated": true
  },
  {
   "name": "BAM 1020 (Met One)",
   "type": "Particulate Matter",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 5,
+  "maint": "High (4)",
   "drift": "Not found",
   "power": [],
   "price": "",
   "links": [],
   "note": "Regulatory reference instrument, US$20,000 or more",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "BMP384",
   "type": "Pressure",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "Good (2.5)",
   "drift": "±0.7 hPa/12 months",
-  "power": [],
+  "power": [
+   "Idle: 2 uA sleep",
+   "1.65-3.6V"
+  ],
   "price": "US$2.53",
   "links": [
+   [
+    "PDF",
+    "/datasheets/BMP384.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C5577555"
@@ -2845,18 +3509,25 @@ export default [
   "type": "Pressure",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "Good (2.5)",
   "drift": "±1 hPa/yr",
-  "power": [],
+  "power": [
+   "Idle: 0.02 uA standby",
+   "1.8-3.6V"
+  ],
   "price": "US$4.19",
   "links": [
+   [
+    "PDF",
+    "/datasheets/MS560702BA03.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C97627"
    ]
   ],
-  "note": "",
+  "note": "Drifts several times more per year than our picks",
   "specs": []
  },
  {
@@ -2864,18 +3535,25 @@ export default [
   "type": "Pressure",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "Good (2.5)",
   "drift": "±1 hPa/yr",
-  "power": [],
+  "power": [
+   "Idle: 0.01 uA standby",
+   "1.5-3.6V"
+  ],
   "price": "US$6.84",
   "links": [
+   [
+    "PDF",
+    "/datasheets/MS563702BA03.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C3033010"
    ]
   ],
-  "note": "",
+  "note": "Drifts several times more per year than our picks",
   "specs": []
  },
  {
@@ -2883,12 +3561,20 @@ export default [
   "type": "Pressure",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "Good (2.5)",
   "drift": "±1 hPa/yr",
-  "power": [],
+  "power": [
+   "down to 1.7 uA",
+   "Idle: 0.9 uA power-down",
+   "1.7-3.6V"
+  ],
   "price": "US$4.75",
   "links": [
+   [
+    "PDF",
+    "/datasheets/LPS28DFWTR.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C3263277"
@@ -2902,12 +3588,20 @@ export default [
   "type": "Pressure",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "Good (2.5)",
   "drift": "1 hPa/yr; solder ±0.5",
-  "power": [],
+  "power": [
+   "down to 4 uA",
+   "Idle: 0.9 uA power-down",
+   "1.7-3.6V"
+  ],
   "price": "US$5.27",
   "links": [
+   [
+    "PDF",
+    "/datasheets/LPS27HHWTR.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C3010792"
@@ -2921,12 +3615,20 @@ export default [
   "type": "Pressure",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "Good (2.5)",
   "drift": "±1 hPa",
-  "power": [],
+  "power": [
+   "down to 3 uA",
+   "Idle: 1 uA power-down",
+   "1.7-3.6V"
+  ],
   "price": "US$2.39",
   "links": [
+   [
+    "PDF",
+    "/datasheets/LPS33WTR.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C3210737"
@@ -2940,18 +3642,25 @@ export default [
   "type": "Pressure",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "Good (2.5)",
   "drift": "±1 hPa/yr",
-  "power": [],
+  "power": [
+   "210 uA while measuring",
+   "Idle: 1 uA"
+  ],
   "price": "US$1.38",
   "links": [
+   [
+    "PDF",
+    "/datasheets/ICP-10111.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C5772344"
    ]
   ],
-  "note": "",
+  "note": "Drifts several times more per year than our picks",
   "specs": []
  },
  {
@@ -2959,13 +3668,13 @@ export default [
   "type": "Pressure",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "Good (2.5)",
   "drift": "±1 hPa",
   "power": [],
   "price": "",
   "links": [],
-  "note": "",
+  "note": "Drifts several times more per year than our picks",
   "specs": []
  },
  {
@@ -2973,18 +3682,26 @@ export default [
   "type": "Pressure",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 2,
+  "maint": "High (4)",
   "drift": "±1.5 hPa after 1 year",
-  "power": [],
+  "power": [
+   "1.3 mA peak",
+   "Idle: under 0.1 uA",
+   "1.8-3.6V"
+  ],
   "price": "US$1.26",
   "links": [
+   [
+    "PDF",
+    "/datasheets/HP203B.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C138665"
    ]
   ],
-  "note": "",
+  "note": "Drifts several times more per year than our picks",
   "specs": []
  },
  {
@@ -2995,9 +3712,15 @@ export default [
   "stability": 4,
   "maint": "Excellent (1.5)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "1.5-3.6V"
+  ],
   "price": "US$9.38",
   "links": [
+   [
+    "PDF",
+    "/datasheets/MS583730BA01.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C2887941"
@@ -3012,48 +3735,62 @@ export default [
   "type": "Pressure",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "Very Good (2)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "4.5 uA",
+   "Idle: 0.5 uA power-down",
+   "1.7-3.6V"
+  ],
   "price": "US$4.63",
   "links": [
+   [
+    "PDF",
+    "/datasheets/LPS25HBTR.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C87898"
    ]
   ],
-  "note": "",
+  "note": "Maker advises a one-point calibration after soldering",
   "specs": [],
-  "info": "LPS25HB"
+  "info": "LPS25HB",
+  "estimated": true
  },
  {
   "name": "HSFPAR004A",
   "type": "Pressure",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 2,
+  "maint": "Medium (3)",
   "drift": "Not found",
   "power": [],
   "price": "US$2.68",
   "links": [
    [
+    "PDF",
+    "/datasheets/HSFPAR004A.pdf"
+   ],
+   [
     "Listing",
     "https://jlcpcb.com/partdetail/C470800"
    ]
   ],
-  "note": "",
+  "note": "No published drift figure",
   "specs": [],
-  "info": "HSFPAR004A"
+  "info": "HSFPAR004A",
+  "estimated": true
  },
  {
   "name": "ILPS28QS",
   "type": "Pressure",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "Good (2.5)",
   "drift": "Not found",
   "power": [],
   "price": "US$7.09",
@@ -3063,17 +3800,18 @@ export default [
     "https://jlcpcb.com/partdetail/C5267414"
    ]
   ],
-  "note": "",
+  "note": "No published drift figure",
   "specs": [],
-  "info": "ILPS28QS"
+  "info": "ILPS28QS",
+  "estimated": true
  },
  {
   "name": "MPL3115A2R1",
   "type": "Pressure",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "Good (2.5)",
   "drift": "Not found",
   "power": [],
   "price": "US$6.27",
@@ -3083,17 +3821,18 @@ export default [
     "https://jlcpcb.com/partdetail/C54429"
    ]
   ],
-  "note": "",
+  "note": "No published drift figure",
   "specs": [],
-  "info": "MPL3115A2R1"
+  "info": "MPL3115A2R1",
+  "estimated": true
  },
  {
   "name": "HSPPAD132A",
   "type": "Pressure",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "Good (2.5)",
   "drift": "Not found",
   "power": [],
   "price": "US$12.04",
@@ -3103,17 +3842,18 @@ export default [
     "https://jlcpcb.com/partdetail/C351181"
    ]
   ],
-  "note": "",
+  "note": "No published drift figure",
   "specs": [],
-  "info": "HSPPAD132A"
+  "info": "HSPPAD132A",
+  "estimated": true
  },
  {
   "name": "ICP-10125",
   "type": "Pressure",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 3,
+  "maint": "Good (2.5)",
   "drift": "Not found",
   "power": [],
   "price": "US$6.38",
@@ -3125,7 +3865,8 @@ export default [
   ],
   "note": "Waterproof",
   "specs": [],
-  "info": "ICP-10125"
+  "info": "ICP-10125",
+  "estimated": true
  },
  {
   "name": "BMP280",
@@ -3176,9 +3917,16 @@ export default [
   "stability": 2,
   "maint": "High (4)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "480 uA",
+   "Idle: 0.8 uA shutdown"
+  ],
   "price": "US$3.41",
   "links": [
+   [
+    "PDF",
+    "/datasheets/VEML6075.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C75329"
@@ -3195,9 +3943,17 @@ export default [
   "stability": 1,
   "maint": "Medium (3.5)",
   "drift": "Estimates UV from visible/IR",
-  "power": [],
+  "power": [
+   "4.3 mA while measuring",
+   "Idle: under 0.5 uA standby",
+   "1.71-3.6V"
+  ],
   "price": "US$6.60",
   "links": [
+   [
+    "PDF",
+    "/datasheets/SI1145.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C3678548"
@@ -3211,19 +3967,24 @@ export default [
   "type": "UV",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "Not found",
   "power": [],
   "price": "US$14.63",
   "links": [
+   [
+    "PDF",
+    "/datasheets/GUVA-S12SD.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C7200747"
    ]
   ],
   "note": "Analogue output, needs an extra converter",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "ML8511",
@@ -3347,19 +4108,28 @@ export default [
   "type": "VOC and Gas",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 2,
+  "maint": "High (4)",
   "drift": "Pressure ±1 hPa/yr; gas-score drift 0.012 F1/yr",
-  "power": [],
+  "power": [
+   "3.1 uA at 1 Hz (pressure and temperature)",
+   "Idle: 0.11 uA sleep",
+   "1.71-3.6V"
+  ],
   "price": "US$9.92",
   "links": [
+   [
+    "PDF",
+    "/datasheets/BME690.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C42431867"
    ]
   ],
-  "note": "",
-  "specs": []
+  "note": "Gas readings are relative scores, not concentrations",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "BME688",
@@ -3369,15 +4139,23 @@ export default [
   "stability": 2,
   "maint": "High (4)",
   "drift": "Pressure ±1.0 hPa/yr; gas-score drift 0.012 F1/yr",
-  "power": [],
+  "power": [
+   "3.1 uA at 1 Hz (pressure and temperature)",
+   "Idle: 0.15 uA sleep",
+   "1.71-3.6V"
+  ],
   "price": "US$11.50",
   "links": [
+   [
+    "PDF",
+    "/datasheets/BME688.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C3664478"
    ]
   ],
-  "note": "",
+  "note": "Gas readings are relative scores, not concentrations",
   "specs": []
  },
  {
@@ -3418,27 +4196,36 @@ export default [
   "type": "VOC and Gas",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 2,
+  "maint": "High (4)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "79 mA peak",
+   "Idle: 10 uA deep sleep",
+   "1.71-1.98V"
+  ],
   "price": "US$5.70",
   "links": [
+   [
+    "PDF",
+    "/datasheets/ENS160.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C3659288"
    ]
   ],
-  "note": "",
-  "specs": []
+  "note": "Relative gas readings, not concentrations; needs a warm-up and ongoing baseline correction",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "ENS161",
   "type": "VOC and Gas",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 2,
+  "maint": "High (4)",
   "drift": "Not found",
   "power": [],
   "price": "US$0.50",
@@ -3448,54 +4235,70 @@ export default [
     "https://jlcpcb.com/partdetail/C20416840"
    ]
   ],
-  "note": "",
-  "specs": []
+  "note": "Relative gas readings, not concentrations; needs a warm-up and ongoing baseline correction",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "AGS10",
   "type": "VOC and Gas",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 2,
+  "maint": "High (4)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "28 mA"
+  ],
   "price": "US$1.62",
   "links": [
+   [
+    "PDF",
+    "/datasheets/AGS10.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C3012632"
    ]
   ],
-  "note": "",
-  "specs": []
+  "note": "Relative gas readings, not concentrations; needs a warm-up and ongoing baseline correction",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "ZMOD4410AI1R",
   "type": "VOC and Gas",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 2,
+  "maint": "High (4)",
   "drift": "Not found",
-  "power": [],
+  "power": [
+   "Idle: 450 nA sleep",
+   "1.7-3.6V"
+  ],
   "price": "US$12.39",
   "links": [
+   [
+    "PDF",
+    "/datasheets/ZMOD4410.pdf"
+   ],
    [
     "Listing",
     "https://jlcpcb.com/partdetail/C5342493"
    ]
   ],
-  "note": "",
-  "specs": []
+  "note": "Relative gas readings, not concentrations; needs a warm-up and ongoing baseline correction",
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "SFA40",
   "type": "VOC and Gas",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 2,
+  "maint": "High (4)",
   "drift": "Not found",
   "power": [],
   "price": "US$23.34",
@@ -3506,7 +4309,8 @@ export default [
    ]
   ],
   "note": "Formaldehyde",
-  "specs": []
+  "specs": [],
+  "estimated": true
  },
  {
   "name": "Gravity gas probes (NO2, CO, O3)",
@@ -3555,19 +4359,24 @@ export default [
   "type": "Multi-Sensor Modules",
   "priority": "No",
   "status": "Untested",
-  "stability": null,
-  "maint": null,
+  "stability": 4,
+  "maint": "Very Good (2)",
   "drift": "Not found",
   "power": [],
   "price": "US$62.47",
   "links": [
    [
+    "PDF",
+    "/datasheets/SEN6x.pdf"
+   ],
+   [
     "Listing",
     "https://jlcpcb.com/partdetail/C55491212"
    ]
   ],
-  "note": "",
+  "note": "Datasheet life over 10 years; the formaldehyde sensor over 6",
   "specs": [],
-  "info": "SEN69C"
+  "info": "SEN69C",
+  "estimated": true
  }
 ]

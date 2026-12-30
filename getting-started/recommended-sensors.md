@@ -25,7 +25,7 @@ Priorities 0, 1 and 2 are below. [All Sensors](/getting-started/all-sensors) lis
 - **Power** is for the bare sensor at 25°C: while measuring, idle and supply voltage. Breakout boards add regulators and LEDs that often draw more.
 - **Price** in NZ$ is a typical module; in US$ it is a single chip at JLCPCB (December 2026).
 
-"Not rated" means we have not given the sensor a score.
+We have not measured any sensor's drift. Scores apply the two tables below to what each maker publishes and to reviews. **(est.)** means the maker publishes no drift figure, so the score is judged from comparable sensors and from what the datasheet asks of the owner.
 
 ### Maintenance Score Definitions
 
