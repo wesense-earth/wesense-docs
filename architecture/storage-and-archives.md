@@ -227,7 +227,7 @@ The archive tree is maintained by the storage broker and served over HTTP. Each 
 
 Every station builds its own archive files from the readings it holds. Two stations covering the same area can hold slightly different readings for a day: one was restarted, or a government source delivered late. They close that gap by exchanging **signed readings**, and each builds the file itself. Files are never merged by copying them.
 
-**The rule:** a `readings.parquet` is only ever replaced by one that holds all of its rows and more. A row is one signed copy of a reading, identified by its signature.
+**The rule:** a `readings.parquet` is only ever replaced by one that holds all of its readings. A row is one signed copy of a reading, identified by its signature. A copy that cannot be verified gives way to a verified copy of the same reading, and only if the verified one keeps every value the other holds.
 
 ### How a file is built
 
@@ -238,6 +238,18 @@ A file for one region-day is:
 3. every verified row from a peer that it lacks.
 
 Rows are written in a fixed order (reading ID, then signature). The bytes also depend on the Parquet writer, so the storage broker pins one version of `pyarrow`: stations holding the same rows and running the same version write the same bytes and the same BLAKE3 hash. When a peer's file differs and has nothing to add, a station writes its own file again if its writer would produce other bytes. If there is nothing to add or rewrite, nothing is written. A row that leaves the database, through the 3-year TTL or any other change, stays in the file.
+
+### Changing the file format
+
+The storage broker records the format it writes (the `pyarrow` version and the column names) in `data/archives/format.txt`. When the format differs, for example after an upgrade, it writes every file it holds again in the current one before its next archive cycle. Rows are carried over as they are; a column an older file lacks is left empty. A station leaves a file alone if it has columns that station does not know.
+
+Files keep one path per region-day, so a format change replaces files rather than adding versions beside them. Stations that have not upgraded keep their own copies until they do.
+
+### Signing readings that cannot be verified
+
+A station may hold readings with no public key, no signature, or stored values that no longer match the signature. `scripts/sign_history.py` signs them as stored, with a key used only for this, so they can be verified, archived and accepted by peers. Such a signature says that the station vouches for the reading, not that it was signed when it was taken; the ingester ID of the history key tells them apart.
+
+Run it on one station only, the one that holds the readings: copies signed by two stations are both kept. Back up the readings table first, run `scripts/repair_signed_fields.py --apply` to recover original signatures where possible, then `sign_history.py --apply`, and `sign_history.py --files --apply` once the archive cycle that follows has finished. It is a dry run without `--apply`.
 
 ### Late readings
 
@@ -276,7 +288,7 @@ With many stations there is still one file per region-day: stations that hold th
 - Stations running different `pyarrow` versions can hold the same rows in files with different hashes. No rows are copied between them; they match once both run the same version.
 - A row with no public key of its own can be verified only by a station whose trust list has the key. Its own station archives it even without the key; peers refuse it, so those files can differ between stations.
 - `manifest.json` and `trust_snapshot.json` describe the file as written by the station that holds them. They differ between stations.
-- A station leaves a file unchanged if it has columns that station does not know (written by a newer version), or lacks signed columns (an earlier file format).
+- A station leaves a file unchanged if it has columns that station does not know (written by a newer version).
 - Verification shows that a row is what its key signed. It does not show that the key should be trusted, the same as for live readings.
 - The hashes for one region-day are sent as a single list: 32 bytes per row held.
 

@@ -247,7 +247,7 @@ Once all pieces are in place, `docker compose pull && docker compose restart` on
 
 ### Archive Schema Versioning
 
-Each Parquet archive's manifest records `parquet_schema_version` (e.g., `"v1"`). Schema-aware consumers check the version before importing. Archives only gain rows — old archives with old schemas coexist with new archives indefinitely. Adding a new column doesn't invalidate old archives; they just lack that column, which consumers handle by filling with defaults. **Archives are never rewritten just to backfill a new column** — that doesn't scale to millions of nodes.
+Each Parquet archive's manifest records `parquet_schema_version` (e.g., `"v1"`). Schema-aware consumers check the version before importing. Archives never lose a reading, and old schemas coexist with new ones: a file lacking a column is still valid, and consumers fill it with defaults. **Archives are never rewritten just to backfill a new column** — that doesn't scale to millions of nodes.
 
 ### Signing Payload Versioning
 
@@ -354,11 +354,11 @@ See [Signing Payload Versioning](#signing-payload-versioning) for the versions, 
 
 ### Archive Schema Versioning
 
-Each Parquet archive's manifest records `parquet_schema_version` (e.g., `"v1"`). Schema-aware consumers check the version before importing. Archives only gain rows — old archives with old schemas coexist with new archives indefinitely. Adding a new column doesn't invalidate old archives; they just lack that column, which consumers handle by filling with defaults.
+Each Parquet archive's manifest records `parquet_schema_version` (e.g., `"v1"`). Schema-aware consumers check the version before importing. Archives never lose a reading, and old schemas coexist with new ones: a file lacking a column is still valid, and consumers fill it with defaults.
 
 **Archives are never rewritten just to backfill a new column.** At scale this doesn't work. Instead:
 
-- Old archives stay as they were; if one gains rows, its earlier rows have the new column empty
+- A station that changes its file format writes its files again, with the new column empty for the rows that never had it
 - New archives (built after the column was added) include the new column
 - Consumers querying across both get the new column filled with defaults for old archives, and actual values for new archives
 
