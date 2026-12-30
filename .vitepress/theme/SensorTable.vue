@@ -16,7 +16,7 @@ const value = {
   priority: s => priorityOrder.indexOf(s.priority),
   status: s => statusOrder.indexOf(s.status),
   stability: s => s.stability,
-  maint: s => (s.maint ? Number(s.maint.match(/\(([\d.]+)/)[1]) : null)
+  maint: s => Number(s.maint.match(/\(([\d.]+)/)[1])
 }
 const columns = [
   ['name', 'Sensor, Status'],
@@ -30,13 +30,9 @@ const columns = [
 ]
 if (all) columns[0][1] = 'Sensor'
 
-// Sensors without a score sort last in either direction.
 function compare (key, direction, a, b) {
   const x = value[key](a)
   const y = value[key](b)
-  if (x === y) return 0
-  if (x === null) return 1
-  if (y === null) return -1
   return direction * (typeof x === 'string' ? x.localeCompare(y, 'en', { numeric: true }) : x - y)
 }
 
@@ -80,8 +76,8 @@ const rows = computed(() => {
         <td v-if="all">{{ s.status }}</td>
         <td v-if="all">{{ s.type }}</td>
         <td v-if="all">{{ s.priority }}</td>
-        <td>{{ s.stability ? `${s.stability}-star` : 'Not rated' }}</td>
-        <td>{{ s.maint ?? 'Not rated' }}</td>
+        <td>{{ s.stability }}-star{{ s.estimated ? ' (est.)' : '' }}</td>
+        <td>{{ s.maint }}</td>
         <td>{{ s.drift }}</td>
         <td><template v-for="(line, i) in s.power" :key="i"><br v-if="i">{{ line }}</template><template v-if="!s.power.length">—</template></td>
         <td>
