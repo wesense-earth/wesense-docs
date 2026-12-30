@@ -133,11 +133,9 @@ A board that sleeps between readings (`deep_sleep=1`, over WiFi) gets a command 
 
 ## CO2 Calibration Tips
 
-### SCD30 / SCD4x — When to Calibrate
+### SCD30 / SCD4x
 
-- **Recommended approach**: Enable ASC and place the sensor where it gets at least 1 hour of fresh air (~400ppm) daily. ASC takes 7 days to find its initial baseline.
-- **Manual calibration**: Place the sensor outdoors in fresh air for 2+ minutes, then send the calibrate command with `400` as the payload.
-- **Never calibrate indoors** — indoor CO2 varies too much for a reliable reference point.
+See [CO2 Calibration](/getting-started/co2-calibration). The SCD30 takes the same `calibrate`, `asc_enable` and `asc_disable` commands as the SCD4x, under `sensor/scd30/`.
 
 ### CM1106-C — ABC Considerations
 

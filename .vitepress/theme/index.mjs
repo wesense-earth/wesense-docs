@@ -2,6 +2,7 @@ import { h, nextTick, watch } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import { useData } from 'vitepress'
 import { createMermaidRenderer } from 'vitepress-mermaid-renderer'
+import SensorInfo from './SensorInfo.vue'
 import './custom.css'
 
 const MIN_FRAME = 320 // the renderer's own default frame height
@@ -49,6 +50,7 @@ const menu = (place) => () => h('div', { class: place }, [h('wesense-menu', { sk
 
 export default {
   extends: DefaultTheme,
+  enhanceApp: ({ app }) => app.component('SensorInfo', SensorInfo),
   Layout: () => {
     const { isDark } = useData()
 

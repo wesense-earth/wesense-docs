@@ -10,6 +10,8 @@ When selecting sensors for WeSense, we prioritise in this order:
 
 3. **Accuracy** - Only matters after maintenance and stability are satisfied. The difference between +-0.2C and +-0.3C is irrelevant if both sensors are stable.
 
+Select the **i** beside a sensor to see its drift, maintenance, temporary errors, permanent damage and evidence. "Not found" means we found no statement either way. [Calibration and Contamination](/getting-started/sensor-accuracy) explains how sensors lose accuracy and how to fix them.
+
 Read [Why Durability Over Accuracy](/data/why-durability-over-accuracy) for the detailed evidence behind this approach.
 
 ### Maintenance Score Definitions
@@ -39,28 +41,28 @@ Read [Why Durability Over Accuracy](/data/why-durability-over-accuracy) for the 
 
 | Sensor | Type | Calibration | Stability | Maint Score | Price (NZD) |
 |--------|------|-------------|-----------|-------------|-------------|
-| **TMP117** | Temp | None | 5-star | Excellent (1) | $20-26 |
+| **TMP117** <SensorInfo s="TMP117"/> | Temp | None | 5-star | Excellent (1) | $20-26 |
 
 Priority 0 sensors are special affordable best-in-class sensors with lifetime drift avoidance, no maintenance, zero calibration requirements and higher accuracy than Priority 1 sensors.
 
 ## Recommended Sensors (Priority 1)
 
-These are the sensors we recommend for new builds. All have zero ongoing maintenance and minimal or no drift. These are excellent sensors and are what we recommend you buy if you can afford them.
+These are the sensors we recommend for new builds. All have zero ongoing maintenance and minimal or no drift, except that CO2 sensors need [fresh air or an occasional calibration](/getting-started/co2-calibration). These are excellent sensors and are what we recommend you buy if you can afford them.
 
 | Sensor | Type | Calibration | Stability | Maint Score | Price (NZD) |
 |--------|------|-------------|-----------|-------------|-------------|
-| **SHT45** | Temp + Humidity | None | 5-star | Excellent (1) | $11-22 |
-| **SCD30** | CO2 | One-time FRC recommended | 5-star | Excellent (1.5) | $15-20 |
-| **SPS30** | PM2.5/PM10 | None | 5-star | Excellent (1) | $43 |
-| **INA226** | Power | None | 5-star | Excellent (1) | $4-10 |
-| **MS5611** | Pressure | None | 4-star | Very Good (2) | $7 |
-| **TSL2591** | Light | None | 4-star | Very Good (2) | $4-8 |
-| **LTR-390UV** | UV | None | 4-star | Very Good (2) | $12 |
-| **INMP441** | Noise | None (needs DSP) | 3-star | High (4)* | $2-6 |
+| **SHT45** <SensorInfo s="SHT45"/> | Temp + Humidity | None | 5-star | Excellent (1) | $11-22 |
+| **SCD30** <SensorInfo s="SCD30"/> | CO2 | One-time FRC recommended | 5-star | Excellent (1.5) | $15-20 |
+| **SPS30** <SensorInfo s="SPS30"/> | PM2.5/PM10 | None | 5-star | Excellent (1) | $43 |
+| **INA226** <SensorInfo s="INA226"/> | Power | None | 5-star | Excellent (1) | $4-10 |
+| **BMP390** <SensorInfo s="BMP390"/> | Pressure | One-time offset (optional) | 4-star | Very Good (2) | $5-12 |
+| **TSL2591** <SensorInfo s="TSL2591"/> | Light | None | 4-star | Very Good (2) | $4-8 |
+| **LTR-390UV** <SensorInfo s="LTR-390UV"/> | UV | None | 4-star | Very Good (2) | $12 |
+| **INMP441** <SensorInfo s="INMP441"/> | Noise | None (needs DSP) | 3-star | High (4)* | $2-6 |
 
 *Noise sensors have no zero-maintenance option due to DSP requirements. Component is stable.
 
-**Note on 4-star stability:** MS5611, TSL2591, and LTR-390UV have 4-star stability because no 5-star zero-calibration option exists in their categories. They are still zero-maintenance but may exhibit very minor drift over many years.
+**Note on 4-star stability:** BMP390, TSL2591, and LTR-390UV have 4-star stability because no 5-star option exists in their categories. They are still zero-maintenance but may exhibit very minor drift over many years.
 
 ### Air Quality Monitoring
 
@@ -68,9 +70,9 @@ Air quality can be measured several ways. We recommend CO2 and PM as primary ind
 
 | Metric | What It Measures | Best Sensor | Stability | Recommended? |
 |--------|------------------|-------------|-----------|--------------|
-| **CO2** | Indoor ventilation quality | SCD30 | 5-star | YES - Primary indicator |
-| **PM2.5/PM10** | Particulate pollution (dust, smoke, pollen) | SPS30 | 5-star | YES - Primary indicator |
-| **VOC Index** | Volatile organic compounds | SGP41 | 2-star | NO - See "Supported But Not Recommended" |
+| **CO2** | Indoor ventilation quality | SCD30 <SensorInfo s="SCD30"/> | 5-star | YES - Primary indicator |
+| **PM2.5/PM10** | Particulate pollution (dust, smoke, pollen) | SPS30 <SensorInfo s="SPS30"/> | 5-star | YES - Primary indicator |
+| **VOC Index** | Volatile organic compounds | SGP41 <SensorInfo s="SGP41"/> | 2-star | NO - See "Supported But Not Recommended" |
 
 ---
 
@@ -80,11 +82,12 @@ These sensors work well but have minor caveats compared to Priority 1 options. H
 
 | Sensor | Type | Calibration | Stability | Caveat | Price (NZD) |
 |--------|------|-------------|-----------|--------|-------------|
-| **BMP390** | Pressure | One-time offset | 4-star | Requires one-time offset calibration using local pressure data. Best accuracy once calibrated. | $5-12 |
-| **SCD40/41** | CO2 | One-time FRC recommended | 4-star | PAS technology, slightly less stable than SCD30's dual-channel NDIR. | $20-53 |
-| **SHT41** | Temp + Humidity | None | 5-star | Same stability as SHT45, just lower accuracy. Budget option. | $4-8 |
-| **SEN55** | Multi (PM/VOC/NOx/T/H) | None | 4-star | All-in-one convenience. No CO2. VOC/NOx components have drift caveats. | $65-80 |
-| **INA219** | Power | None | 5-star | Same stability as INA226, lower precision. Budget option. | $1-5 |
+| **MS5611** <SensorInfo s="MS5611"/> | Pressure | None | 4-star | Drifts about six times more per year than the BMP390, by their datasheets. | $7 |
+| **SCD40/41** <SensorInfo s="SCD4x"/> | CO2 | One-time FRC recommended | 4-star | PAS technology, slightly less stable than SCD30's dual-channel NDIR. | $20-53 |
+| **SHT41** <SensorInfo s="SHT41"/> | Temp + Humidity | None | 5-star | Same stability as SHT45, just lower accuracy. Budget option. | $4-8 |
+| **SHT40** <SensorInfo s="SHT40"/> | Temp + Humidity | None | 5-star | Same stability and typical accuracy as SHT41, with a wider worst-case humidity error. | US$3-8 |
+| **SEN55** <SensorInfo s="SEN55"/> | Multi (PM/VOC/NOx/T/H) | None | 4-star | All-in-one convenience. No CO2. VOC/NOx components have drift caveats. | $65-80 |
+| **INA219** <SensorInfo s="INA219"/> | Power | None | 5-star | Same stability as INA226, lower precision. Budget option. | $1-5 |
 
 ---
 
@@ -94,14 +97,14 @@ These sensors are supported by the firmware and we will log data from them if pr
 
 | Sensor | Type | Maint Score | Stability | Why Not Recommended |
 |--------|------|-------------|-----------|---------------------|
-| **SGP41** | VOC/NOx | High (4) | 2-star | Provides relative index only, not absolute measurements. Relies on algorithmic compensation. Useful for detecting sudden changes but not reliable for long-term absolute readings. |
-| **SGP40** | VOC | High (4) | 2-star | Same as SGP41 but without NOx. |
-| **BME680** | VOC + T/H/P | Medium (3.5) | 2-star | VOC requires 48h burn-in and BSEC library. T/H/P sensors are low priority compared to dedicated sensors. |
-| **PMS5003** | PM | Low (4.5) | 2-star | Drifts due to optical fouling. Requires periodic cleaning. Lifespan limited by internal fan. Use SPS30 instead. |
-| **SDS011** | PM | Low (4.5) | 2-star | Same drift and cleaning issues as PMS5003. |
-| **AHT20** | T/H | Low (4.5) | 2-star | Moderate drift. Poor long-term confidence. Use SHT4x instead. |
-| **BMP280** | Pressure | Good (2) | 3-star | High solder drift risk. Needs one-time offset calibration. Use MS5611 or BMP390 instead. |
-| **CM1106-C** | CO2 | Low (5) | 1-star | Single-channel NDIR with ABC. Not recommended for 24/7 indoor spaces where fresh air exposure cannot be guaranteed. |
+| **SGP41** <SensorInfo s="SGP41"/> | VOC/NOx | High (4) | 2-star | Provides relative index only, not absolute measurements. Relies on algorithmic compensation. Useful for detecting sudden changes but not reliable for long-term absolute readings. |
+| **SGP40** <SensorInfo s="SGP40"/> | VOC | High (4) | 2-star | Same as SGP41 but without NOx. |
+| **BME680** <SensorInfo s="BME680"/> | VOC + T/H/P | Medium (3.5) | 2-star | VOC requires 48h burn-in and BSEC library. T/H/P sensors are low priority compared to dedicated sensors. |
+| **PMS5003** <SensorInfo s="PMS5003"/> | PM | Low (4.5) | 2-star | Drifts due to optical fouling. Requires periodic cleaning. Lifespan limited by internal fan. Use SPS30 instead. |
+| **SDS011** <SensorInfo s="SDS011"/> | PM | Low (4.5) | 2-star | Same drift and cleaning issues as PMS5003. |
+| **AHT20** <SensorInfo s="AHT20"/> | T/H | Low (4.5) | 2-star | Moderate drift. Poor long-term confidence. Use SHT4x instead. |
+| **BMP280** <SensorInfo s="BMP280"/> | Pressure | Good (2) | 3-star | High solder drift risk. Needs one-time offset calibration. Use BMP390 or MS5611 instead. |
+| **CM1106-C** <SensorInfo s="CM1106-C"/> | CO2 | Low (5) | 1-star | Single-channel NDIR with ABC. Not recommended for 24/7 indoor spaces where fresh air exposure cannot be guaranteed. |
 
 ---
 
@@ -111,34 +114,46 @@ These sensors are supported by the firmware and we will log data from them if pr
 
 ### Temperature and Humidity
 
-#### SHT45 (Sensirion) — Recommended
+#### SHT45 (Sensirion) — Recommended <SensorInfo s="SHT45"/>
 
 <!-- IMAGE: /images/sensors/sht45-breakout.jpg — Photo of SHT45 breakout board -->
 The best integrated temperature and humidity sensor. Zero maintenance, factory calibrated for life.
 
 | Specification | Value |
 |--------------|-------|
-| Temperature Accuracy | +-0.2C |
-| Humidity Accuracy | +-1.8% RH |
+| Temperature Accuracy | +-0.1C typical |
+| Humidity Accuracy | +-1.0% RH typical |
 | Stability | 5-star (zero drift) |
 | I2C Address | 0x44 (fixed) |
 | Power | 3.3V, <1mA |
 | Calibration | Factory calibrated, immediate use |
 
-#### SHT41 (Sensirion) — Budget Alternative
+#### SHT41 (Sensirion) — Budget Alternative <SensorInfo s="SHT41"/>
 Same excellent stability as SHT45, slightly lower accuracy. Good budget option.
 
 | Specification | Value |
 |--------------|-------|
-| Temperature Accuracy | +-0.3C |
-| Humidity Accuracy | +-3% RH |
+| Temperature Accuracy | +-0.2C typical |
+| Humidity Accuracy | +-1.8% RH typical, +-2.5% maximum (mid-range) |
 | Stability | 5-star (zero drift) |
 | I2C Address | 0x44 (fixed) |
 | Power | 3.3V, <1mA |
 | Calibration | Factory calibrated, immediate use |
 
-#### TMP117 (Texas Instruments) — Precision Temperature
-Only needed if you specifically require +-0.1C medical-grade precision. For most applications, SHT45 is sufficient.
+#### SHT40 (Sensirion) — Budget Alternative <SensorInfo s="SHT40"/>
+Same stability and typical accuracy as SHT41. Individual parts may be further out on humidity.
+
+| Specification | Value |
+|--------------|-------|
+| Temperature Accuracy | +-0.2C typical |
+| Humidity Accuracy | +-1.8% RH typical, +-3.5% maximum (mid-range) |
+| Stability | 5-star (zero drift) |
+| I2C Address | 0x44 (most parts) |
+| Power | 3.3V, <1mA |
+| Calibration | Factory calibrated, immediate use |
+
+#### TMP117 (Texas Instruments) — Precision Temperature <SensorInfo s="TMP117"/>
+Only needed if you specifically require a guaranteed (maximum) +-0.1C. For most applications, SHT45 is sufficient.
 
 | Specification | Value |
 |--------------|-------|
@@ -152,7 +167,7 @@ Only needed if you specifically require +-0.1C medical-grade precision. For most
 
 > **Note:** Temperature-only sensor. Pair with SHT45 for humidity measurement.
 
-#### AHT20 (Aosong) — Not Recommended
+#### AHT20 (Aosong) — Not Recommended <SensorInfo s="AHT20"/>
 
 | Specification | Value |
 |--------------|-------|
@@ -167,7 +182,7 @@ Only needed if you specifically require +-0.1C medical-grade precision. For most
 
 ### CO2 Sensors
 
-#### SCD30 (Sensirion) — Recommended
+#### SCD30 (Sensirion) — Recommended <SensorInfo s="SCD30"/>
 Dual-channel NDIR CO2 sensor with superior long-term stability. The dual-channel design provides hardware-level drift compensation.
 
 | Specification | Value |
@@ -182,7 +197,7 @@ Dual-channel NDIR CO2 sensor with superior long-term stability. The dual-channel
 
 **Why SCD30 over SCD4x:** The dual-channel NDIR technology provides hardware-level drift compensation, making it more stable long-term than the SCD4x's photoacoustic sensing.
 
-#### SCD4x (Sensirion) — Alternative
+#### SCD4x (Sensirion) — Alternative <SensorInfo s="SCD4x"/>
 Photoacoustic CO2 sensor. Smaller form factor than SCD30, slightly less stable long-term.
 
 | Specification | Value |
@@ -195,7 +210,7 @@ Photoacoustic CO2 sensor. Smaller form factor than SCD30, slightly less stable l
 | Technology | Photoacoustic Sensing (PAS) |
 | Calibration | 7 days ASC; one-time FRC recommended at install |
 
-#### CM1106-C (Winsen) — Not Recommended
+#### CM1106-C (Winsen) — Not Recommended <SensorInfo s="CM1106-C"/>
 
 | Specification | Value |
 |--------------|-------|
@@ -213,8 +228,20 @@ Photoacoustic CO2 sensor. Smaller form factor than SCD30, slightly less stable l
 
 ### Pressure Sensors
 
-#### MS5611 (TE Connectivity) — Recommended
-High-resolution barometric pressure sensor. Truly zero-maintenance with no calibration required.
+#### BMP390L (Bosch) — Recommended <SensorInfo s="BMP390"/>
+The lowest rated drift here: +-0.16 hPa over 12 months. Soldering shifts its reading by up to 0.8 hPa, once; an offset correction removes that. The WeSense firmware has no pressure offset setting, so a node reads with the shift in place.
+
+| Specification | Value |
+|--------------|-------|
+| Pressure Accuracy | +-0.03 hPa relative |
+| Pressure Range | 300-1250 hPa |
+| Stability | 4-star |
+| I2C Address | 0x76 or 0x77 |
+| Power | 3.3V, ~3.2uA |
+| Calibration | One-time offset, optional |
+
+#### MS5611 (TE Connectivity) — Alternative <SensorInfo s="MS5611"/>
+High-resolution barometric pressure sensor with no calibration required. Its rated drift, +-1 hPa per year, is higher than the BMP390's.
 
 | Specification | Value |
 |--------------|-------|
@@ -225,21 +252,7 @@ High-resolution barometric pressure sensor. Truly zero-maintenance with no calib
 | Power | 3.3V |
 | Calibration | Factory calibrated, no user action needed |
 
-#### BMP390L (Bosch) — Alternative
-Best-in-class accuracy, but requires one-time offset calibration after assembly.
-
-| Specification | Value |
-|--------------|-------|
-| Pressure Accuracy | +-0.03 hPa (+-3 Pa) |
-| Pressure Range | 300-1250 hPa |
-| Stability | 4-star |
-| I2C Address | 0x76 or 0x77 |
-| Power | 3.3V, ~3.2uA |
-| Calibration | One-time offset calibration recommended |
-
-> **Note:** Requires one-time offset calibration using local pressure/altitude data to mitigate solder-induced offset. Once calibrated, no further maintenance needed.
-
-#### BMP280 (Bosch) — Not Recommended
+#### BMP280 (Bosch) — Not Recommended <SensorInfo s="BMP280"/>
 
 | Specification | Value |
 |--------------|-------|
@@ -247,13 +260,13 @@ Best-in-class accuracy, but requires one-time offset calibration after assembly.
 | Stability | 3-star (solder drift risk) |
 | I2C Address | 0x76 or 0x77 |
 
-> **Warning:** High risk of solder-induced drift. Use MS5611 or BMP390 instead.
+> **Warning:** High risk of solder-induced drift. Use BMP390 or MS5611 instead.
 
 ---
 
 ### Particulate Matter Sensors
 
-#### SPS30 (Sensirion) — Recommended
+#### SPS30 (Sensirion) — Recommended <SensorInfo s="SPS30"/>
 Laser-scattering particulate matter sensor with built-in contamination resistance and 10+ year lifetime.
 
 | Specification | Value |
@@ -267,7 +280,7 @@ Laser-scattering particulate matter sensor with built-in contamination resistanc
 | Lifetime | 10+ years |
 | Calibration | Factory calibrated, no maintenance |
 
-#### PMS5003 (Plantower) — Not Recommended
+#### PMS5003 (Plantower) — Not Recommended <SensorInfo s="PMS5003"/>
 
 | Specification | Value |
 |--------------|-------|
@@ -282,7 +295,7 @@ Laser-scattering particulate matter sensor with built-in contamination resistanc
 
 ### Air Quality Sensors
 
-#### SGP41 (Sensirion) — Not Recommended
+#### SGP41 (Sensirion) — Not Recommended <SensorInfo s="SGP41"/>
 
 | Specification | Value |
 |--------------|-------|
@@ -294,7 +307,7 @@ Laser-scattering particulate matter sensor with built-in contamination resistanc
 
 > **Warning:** Provides relative index values only, not absolute concentrations. For reliable air quality monitoring, use CO2 (SCD30) and PM (SPS30) sensors instead.
 
-#### BME680 (Bosch) — Not Recommended
+#### BME680 (Bosch) — Not Recommended <SensorInfo s="BME680"/>
 
 | Specification | Value |
 |--------------|-------|
@@ -310,7 +323,7 @@ Laser-scattering particulate matter sensor with built-in contamination resistanc
 
 ### Light Sensors
 
-#### TSL2591 (ams-OSRAM) — Recommended
+#### TSL2591 (ams-OSRAM) — Recommended <SensorInfo s="TSL2591"/>
 
 | Specification | Value |
 |--------------|-------|
@@ -324,7 +337,7 @@ Laser-scattering particulate matter sensor with built-in contamination resistanc
 
 ### UV Sensors
 
-#### LTR-390UV (Lite-On) — Recommended
+#### LTR-390UV (Lite-On) — Recommended <SensorInfo s="LTR-390UV"/>
 
 | Specification | Value |
 |--------------|-------|
@@ -338,7 +351,7 @@ Laser-scattering particulate matter sensor with built-in contamination resistanc
 
 ### Power Monitoring
 
-#### INA226 (Texas Instruments) — Recommended
+#### INA226 (Texas Instruments) — Recommended <SensorInfo s="INA226"/>
 
 | Specification | Value |
 |--------------|-------|
@@ -348,7 +361,7 @@ Laser-scattering particulate matter sensor with built-in contamination resistanc
 | I2C Address | 0x40-0x4F (configurable) |
 | Calibration | Factory calibrated, no maintenance |
 
-#### INA219 (Texas Instruments) — Budget Alternative
+#### INA219 (Texas Instruments) — Budget Alternative <SensorInfo s="INA219"/>
 
 | Specification | Value |
 |--------------|-------|
@@ -363,7 +376,7 @@ Laser-scattering particulate matter sensor with built-in contamination resistanc
 
 ### Noise Sensors
 
-#### INMP441 (InvenSense) — Recommended
+#### INMP441 (InvenSense) — Recommended <SensorInfo s="INMP441"/>
 
 | Specification | Value |
 |--------------|-------|
@@ -382,10 +395,10 @@ Sensirion offers all-in-one modules that combine multiple sensors into a single 
 
 | Module | Sensors | CO2? | T/H Grade | Price (NZD) |
 |--------|---------|------|-----------|-------------|
-| **SEN54** | PM + VOC + NOx + T/H | No | Standard (+-0.45C, +-4.5%RH) | $45-55 |
-| **SEN55** | PM + VOC + NOx + T/H | No | Premium (+-0.2C, +-1.5%RH) | $50-65 |
-| **SEN66** | PM + VOC + NOx + CO2 + T/H | Yes (SCD4x-based) | Standard | $70-85 |
-| **SEN68** | PM + VOC + NOx + CO2 + T/H | Yes (SCD4x-based) | Premium | $80-100 |
+| **SEN54** <SensorInfo s="SEN54"/> | PM + VOC + NOx + T/H | No | Standard (+-0.45C, +-4.5%RH) | $45-55 |
+| **SEN55** <SensorInfo s="SEN55"/> | PM + VOC + NOx + T/H | No | Premium (+-0.2C, +-1.5%RH) | $50-65 |
+| **SEN66** <SensorInfo s="SEN66"/> | PM + VOC + NOx + CO2 + T/H | Yes (SCD4x-based) | Standard | $70-85 |
+| **SEN68** <SensorInfo s="SEN68"/> | PM + VOC + NOx + CO2 + T/H | Yes (SCD4x-based) | Premium | $80-100 |
 
 All SEN modules are factory calibrated with no ongoing maintenance. The CO2-equipped modules (SEN66/68) benefit from one-time FRC on installation.
 
@@ -397,30 +410,30 @@ For battery and solar builds. Figures are typical values from the manufacturers'
 
 | Sensor | Supply | While measuring | Asleep / idle | Notes |
 |--------|--------|-----------------|---------------|-------|
-| **TMP117** | 1.8-5.5V | 135 uA (3.5 uA average at 1 reading/s) | 0.15 uA | |
-| **SHT45 / SHT41** | 1.08-3.6V | 320 uA (2.2 uA average at 1 reading/s) | 0.08 uA | Heater off. The heater draws up to 100 mA |
-| **AHT20** | 2.0-5.5V | 23 uA | 0.25 uA max | |
-| **SCD30** | 3.3-5.5V | 19 mA average (1 reading/2s), 75 mA peak | Not specified | |
-| **SCD40 / SCD41** | 2.4-5.5V | 15 mA (every 5s), 3.2 mA (every 30s), 0.45 mA (every 5 min, SCD41 only) | Not specified | At 3.3V. 175 mA peak |
-| **CM1106-C** | 4.5-5.5V | Under 45 mA | Not specified | |
-| **MS5611** | 1.8-3.6V | 0.9-12.5 uA at 1 reading/s (by oversampling) | 0.02 uA | 1.4 mA peak |
-| **BMP390** | 1.65-3.6V | 3.2-46 uA at 1 reading/s (by oversampling) | 1.4 uA | |
-| **BMP280** | 1.71-3.6V | 2.8 uA at 1 reading/s | 0.1 uA | |
-| **BME680** | 1.71-3.6V | 3.7 uA at 1 reading/s without gas. With gas: 0.09 mA (every 300s), 0.9 mA (every 3s), 12 mA (every 1s) | 0.15 uA | |
-| **SPS30** | 4.5-5.5V | 55 mA, 80 mA while the fan starts | 38 uA sleep, 330 uA idle | Needs 8-30s to start; longer in clean air |
-| **PMS5003** | 4.5-5.5V | Up to 100 mA | Up to 200 uA | |
-| **SDS011** | 5V | 70 mA | Under 4 mA | |
-| **SEN54** | 4.5-5.5V | 63 mA (6.5 mA gas and T/H only) | 0.7 mA | |
-| **SEN55** | 4.5-5.5V | 63 mA (6.8 mA gas and T/H only) | 2.6 mA | |
-| **SEN66** | 3.3V | 90 mA | 3.3 mA | |
-| **SEN68** | 3.3V | 75 mA | 3.3 mA | |
-| **SGP40** | 1.7-3.6V | 2.6 mA | 34 uA | |
-| **SGP41** | 1.7-3.6V | 3.0 mA | 34 uA | |
-| **TSL2591** | 2.7-3.6V | 275 uA | 2.3 uA | |
-| **LTR-390UV** | 1.7-3.6V | 110 uA | 1 uA | At 2.8V |
-| **INA226** | 2.7-5.5V | 330 uA | 0.5 uA | |
-| **INA219** | 3.0-5.5V | 0.7 mA | 6 uA | |
-| **INMP441** | 1.62-3.63V | 2.2 mA | 4.5 uA | At 3.3V |
+| **TMP117** <SensorInfo s="TMP117"/> | 1.8-5.5V | 135 uA (3.5 uA average at 1 reading/s) | 0.15 uA | |
+| **SHT45 / SHT41 / SHT40** <SensorInfo s="SHT45"/> | 1.08-3.6V | 320 uA (2.2 uA average at 1 reading/s) | 0.08 uA | Heater off. The heater draws up to 100 mA |
+| **AHT20** <SensorInfo s="AHT20"/> | 2.0-5.5V | 23 uA | 0.25 uA max | |
+| **SCD30** <SensorInfo s="SCD30"/> | 3.3-5.5V | 19 mA average (1 reading/2s), 75 mA peak | Not specified | |
+| **SCD40 / SCD41** <SensorInfo s="SCD4x"/> | 2.4-5.5V | 15 mA (every 5s), 3.2 mA (every 30s), 0.45 mA (every 5 min, SCD41 only) | Not specified | At 3.3V. 175 mA peak |
+| **CM1106-C** <SensorInfo s="CM1106-C"/> | 4.5-5.5V | Under 45 mA | Not specified | |
+| **MS5611** <SensorInfo s="MS5611"/> | 1.8-3.6V | 0.9-12.5 uA at 1 reading/s (by oversampling) | 0.02 uA | 1.4 mA peak |
+| **BMP390** <SensorInfo s="BMP390"/> | 1.65-3.6V | 3.2-46 uA at 1 reading/s (by oversampling) | 1.4 uA | |
+| **BMP280** <SensorInfo s="BMP280"/> | 1.71-3.6V | 2.8 uA at 1 reading/s | 0.1 uA | |
+| **BME680** <SensorInfo s="BME680"/> | 1.71-3.6V | 3.7 uA at 1 reading/s without gas. With gas: 0.09 mA (every 300s), 0.9 mA (every 3s), 12 mA (every 1s) | 0.15 uA | |
+| **SPS30** <SensorInfo s="SPS30"/> | 4.5-5.5V | 55 mA, 80 mA while the fan starts | 38 uA sleep, 330 uA idle | Needs 8-30s to start; longer in clean air |
+| **PMS5003** <SensorInfo s="PMS5003"/> | 4.5-5.5V | Up to 100 mA | Up to 200 uA | |
+| **SDS011** <SensorInfo s="SDS011"/> | 5V | 70 mA | Under 4 mA | |
+| **SEN54** <SensorInfo s="SEN54"/> | 4.5-5.5V | 63 mA (6.5 mA gas and T/H only) | 0.7 mA | |
+| **SEN55** <SensorInfo s="SEN55"/> | 4.5-5.5V | 63 mA (6.8 mA gas and T/H only) | 2.6 mA | |
+| **SEN66** <SensorInfo s="SEN66"/> | 3.3V | 90 mA | 3.3 mA | |
+| **SEN68** <SensorInfo s="SEN68"/> | 3.3V | 75 mA | 3.3 mA | |
+| **SGP40** <SensorInfo s="SGP40"/> | 1.7-3.6V | 2.6 mA | 34 uA | |
+| **SGP41** <SensorInfo s="SGP41"/> | 1.7-3.6V | 3.0 mA | 34 uA | |
+| **TSL2591** <SensorInfo s="TSL2591"/> | 2.7-3.6V | 275 uA | 2.3 uA | |
+| **LTR-390UV** <SensorInfo s="LTR-390UV"/> | 1.7-3.6V | 110 uA | 1 uA | At 2.8V |
+| **INA226** <SensorInfo s="INA226"/> | 2.7-5.5V | 330 uA | 0.5 uA | |
+| **INA219** <SensorInfo s="INA219"/> | 3.0-5.5V | 0.7 mA | 6 uA | |
+| **INMP441** <SensorInfo s="INMP441"/> | 1.62-3.63V | 2.2 mA | 4.5 uA | At 3.3V |
 
 Particulate sensors use far more than anything else because of the fan. On a battery, run one briefly every 10-15 minutes and sleep it in between.
 
