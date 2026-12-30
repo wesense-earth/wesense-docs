@@ -143,7 +143,7 @@ Sensors worth considering: drift close to the Priority 1 pick or already support
 | **LPS22HH** <SensorInfo s="LPS22HH"/><br>Untested | ±0.33 hPa/yr; solder ±0.5 | — | US$5.20 | [PDF](/datasheets/LPS22HH.pdf) · [Listing](https://jlcpcb.com/partdetail/C2827824) |  |
 | **BMP388** <SensorInfo s="BMP388"/><br>Supported, untested<br>4-star | ±0.33 hPa/12 months | — | — | [PDF](/datasheets/BMP388.pdf) | One-time offset (optional). About twice the BMP390's rated drift. |
 | **SPL16-001**<br>Untested | 0.5 hPa/12 months | — | US$3.63 | [Listing](https://jlcpcb.com/partdetail/C2684430) |  |
-| **MS5611** <SensorInfo s="MS5611"/><br>Tested<br>4-star | ±1 hPa/yr | 0.9-12.5 uA at 1 reading/s (by oversampling)<br>Idle: 0.02 uA<br>1.8-3.6V. 1.4 mA peak | NZ$7 | [PDF](/datasheets/MS5611.pdf) · [Listing](https://jlcpcb.com/partdetail/C15639) | Drifts about six times more per year than the BMP390, by their datasheets. |
+| **MS5611 (GY-63)** <SensorInfo s="MS5611"/><br>Tested<br>4-star | ±1 hPa/yr | 0.9-12.5 uA at 1 reading/s (by oversampling)<br>Idle: 0.02 uA<br>1.8-3.6V. 1.4 mA peak | NZ$7 | [PDF](/datasheets/MS5611.pdf) · [Listing](https://jlcpcb.com/partdetail/C15639) | The breakout board marked GY-63 is an MS5611. Drifts about six times more per year than the BMP390, by their datasheets. |
 
 #### Light
 
@@ -483,7 +483,7 @@ The lowest rated drift here: +-0.16 hPa over 12 months. Soldering shifts its rea
 | Power | 3.3V, ~3.2uA |
 | Calibration | One-time offset, optional |
 
-#### MS5611 (TE Connectivity) — Alternative <SensorInfo s="MS5611"/>
+#### MS5611 / GY-63 (TE Connectivity) — Alternative <SensorInfo s="MS5611"/>
 High-resolution barometric pressure sensor with no calibration required. Its rated drift, +-1 hPa per year, is higher than the BMP390's.
 
 | Specification | Value |
