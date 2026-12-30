@@ -370,3 +370,6 @@
   font-family: 'DM Sans', system-ui, sans-serif;
   font-size: 14px;
 }
+
+/* The full sensor list is a wide table. */
+.all-sensors .VPDoc .container, .all-sensors .VPDoc .content-container { max-width: none !important; }
