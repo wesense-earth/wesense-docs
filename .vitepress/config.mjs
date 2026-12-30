@@ -51,6 +51,7 @@ export default defineConfig({
         items: [
           { text: 'Quick Start', link: '/getting-started/quick-start' },
           { text: 'Recommended Sensors', link: '/getting-started/recommended-sensors' },
+          { text: 'Calibration and Contamination', link: '/getting-started/sensor-accuracy' },
         ],
       },
       {
