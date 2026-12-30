@@ -135,4 +135,4 @@ During calibration, sensor data may be suppressed to prevent inaccurate readings
 
 ## Datasheets
 
-Each sensor's datasheet is linked from its row on the [Recommended Sensors](/getting-started/recommended-sensors#sensors-by-priority) page.
+Each sensor's datasheet is linked from its row in [All Sensors](/getting-started/all-sensors).
