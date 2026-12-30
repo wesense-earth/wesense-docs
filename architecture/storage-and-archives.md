@@ -237,7 +237,7 @@ A file for one region-day is:
 2. every verified reading in ClickHouse that it lacks, plus
 3. every verified row from a peer that it lacks.
 
-Rows are written in a fixed order (reading ID, then signature), so stations holding the same rows write the same bytes and the same BLAKE3 hash. If there is nothing to add, nothing is written. A row that leaves the database, through the 3-year TTL or any other change, stays in the file.
+Rows are written in a fixed order (reading ID, then signature). The bytes also depend on the Parquet writer, so the storage broker pins one version of `pyarrow`: stations holding the same rows and running the same version write the same bytes and the same BLAKE3 hash. When a peer's file differs and has nothing to add, a station writes its own file again if its writer would produce other bytes. If there is nothing to add or rewrite, nothing is written. A row that leaves the database, through the 3-year TTL or any other change, stays in the file.
 
 ### Late readings
 
@@ -273,6 +273,8 @@ With many stations there is still one file per region-day: stations that hold th
 
 ### Limits
 
+- Stations running different `pyarrow` versions can hold the same rows in files with different hashes. No rows are copied between them; they match once both run the same version.
+- A row with no public key of its own can be verified only by a station whose trust list has the key. Its own station archives it even without the key; peers refuse it, so those files can differ between stations.
 - `manifest.json` and `trust_snapshot.json` describe the file as written by the station that holds them. They differ between stations.
 - A station leaves a file unchanged if it has columns that station does not know (written by a newer version), or lacks signed columns (an earlier file format).
 - Verification shows that a row is what its key signed. It does not show that the key should be trusted, the same as for live readings.
@@ -572,7 +574,7 @@ Dedup happens at three levels:
 
 1. **ClickHouse** — `ReplacingMergeTree(timestamp)` with `FINAL` in archive queries. Same reading from multiple ingesters (via P2P) produces the same `reading_id` (SHA-256 of device_id + timestamp + reading_type + value). Only one row survives.
 
-2. **Parquet determinism** — archive sorted by `reading_id` then signature, ZSTD compressed, no dictionary encoding. The same rows always produce the same Parquet bytes, so stations holding the same rows hold byte-identical files.
+2. **Parquet determinism** — archive sorted by `reading_id` then signature, ZSTD compressed, no dictionary encoding. The same rows written by the same `pyarrow` version produce the same Parquet bytes.
 
 3. **BLAKE3 content-addressing** — identical Parquet files produce the same BLAKE3 hash, and iroh stores one blob per hash. Files that differ are reconciled row by row, not copied (see [Keeping Archives Complete](#keeping-archives-complete)).
 
