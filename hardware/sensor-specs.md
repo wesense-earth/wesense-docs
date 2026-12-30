@@ -68,8 +68,8 @@ The firmware uses a priority system when multiple sensors measure the same param
 ### Pressure
 | Priority | Sensor | Stability | Notes |
 |----------|--------|-----------|-------|
-| 1 | MS5611 | 4-star | Zero calibration, excellent stability |
-| 2 | BMP390 | 4-star | Best accuracy, needs one-time offset |
+| 1 | BMP390 | 4-star | Lowest rated drift; one-time offset optional |
+| 2 | MS5611 | 4-star | Zero calibration, higher rated drift |
 | 3 | BME280 | 3-star | Integrated T/H/P |
 | 4 | BMP280 | 3-star | Budget, solder drift risk |
 | 5 | BME680 | 2-star | Not recommended for pressure |
