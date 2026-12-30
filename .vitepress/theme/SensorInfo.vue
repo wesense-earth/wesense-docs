@@ -1,13 +1,13 @@
 <script setup>
 import { ref, useId } from 'vue'
 import { withBase } from 'vitepress'
-import { headings, sensors } from './sensorNotes.js'
+import { headings, links, sensors } from './sensorNotes.js'
 
 const props = defineProps({ s: { type: String, required: true } })
 const values = sensors[props.s]
 if (!values) throw new Error(`No sensor note for "${props.s}": add it to sensorNotes.js`)
 
-const co2 = /^(SCD|SEN6|CM1106)/.test(props.s)
+const co2 = /^(SCD|SEN66|CM1106)/.test(props.s)
 const id = useId()
 const button = ref()
 const tip = ref()
@@ -53,6 +53,7 @@ function leave() {
     <span :id="id" ref="tip" popover @toggle="closed">
       <strong>{{ s }}</strong>
       <span v-for="(heading, n) in headings" :key="heading"><b>{{ heading }}</b>{{ values[n] }}</span>
+      <a v-for="[label, url] in links[s]" :key="url" :href="url" target="_blank" rel="noreferrer">{{ label }} ↗</a>
       <a v-if="co2" :href="withBase('/getting-started/co2-calibration')">CO2 calibration →</a>
       <a v-else :href="withBase('/getting-started/sensor-accuracy')">Calibration, contamination and fixes →</a>
     </span>
