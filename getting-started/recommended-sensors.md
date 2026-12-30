@@ -56,7 +56,7 @@ Every sensor we have compared is in one of the four priority groups below.
 
 Priority 0 sensors are special affordable best-in-class sensors with lifetime drift avoidance, no maintenance, zero calibration requirements and higher accuracy than Priority 1 sensors.
 
-| Sensor | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
+| Sensor, Status | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
 |--------|------------------------|-------|-------|------------------|-------|
 | **TMP117** <SensorInfo s="TMP117"/><br>Tested<br>*Temperature Only* | 5-star<br>Excellent (1) | ±0.03 °C after 1000 h at 150 °C | 135 uA (3.5 uA average at 1 reading/s)<br>Idle: 0.15 uA<br>1.8-5.5V | NZ$20-26<br>[PDF](/datasheets/TMP117.pdf) · [Listing](https://jlcpcb.com/partdetail/C699536) | Temperature only; pair it with a humidity sensor |
 
@@ -64,7 +64,7 @@ Priority 0 sensors are special affordable best-in-class sensors with lifetime dr
 
 These are the sensors we recommend for new builds. All have zero ongoing maintenance and minimal or no drift, except that CO2 sensors need [fresh air or an occasional calibration](/getting-started/co2-calibration). These are excellent sensors and are what we recommend you buy if you can afford them.
 
-| Sensor | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
+| Sensor, Status | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
 |--------|------------------------|-------|-------|------------------|-------|
 | **SHT45** <SensorInfo s="SHT45"/><br>Tested<br>*Temperature and Humidity* | 5-star<br>Excellent (1) | RH <0.2 %/yr, T <0.03 °C/yr | 320 uA (2.2 uA average at 1 reading/s)<br>Idle: 0.08 uA<br>1.08-3.6V. Heater off. The heater draws up to 100 mA | NZ$11-22<br>[PDF](/datasheets/SHT4x.pdf) · [Listing](https://jlcpcb.com/partdetail/C5360602) | Filtered version (AD1F) recommended |
 | **SCD30** <SensorInfo s="SCD30"/><br>Tested<br>*CO2* | 5-star<br>Excellent (1.5) | ±50 ppm over lifetime with calibration | 19 mA average (1 reading/2s), 75 mA peak<br>Idle: not specified<br>3.3-5.5V | NZ$15-20<br>[PDF](/datasheets/SCD30.pdf) · [Listing](https://jlcpcb.com/partdetail/C1519271) | One-time FRC recommended. Dual-channel NDIR, for indoor air quality |
@@ -87,7 +87,7 @@ Sensors worth considering: drift close to the Priority 1 pick or already support
 
 #### Temperature and Humidity
 
-| Sensor | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
+| Sensor, Status | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
 |--------|------------------------|-------|-------|------------------|-------|
 | **SHT41** <SensorInfo s="SHT41"/><br>Tested | 5-star<br>Excellent (1) | RH <0.2 %/yr, T <0.03 °C/yr | 320 uA (2.2 uA average at 1 reading/s)<br>Idle: 0.08 uA<br>1.08-3.6V. Heater off. The heater draws up to 100 mA | NZ$4-8<br>[PDF](/datasheets/SHT4x.pdf) · [Listing](https://jlcpcb.com/partdetail/C7461861) | Same stability as SHT45, just lower accuracy. Budget option. |
 | **SHT43**<br>Supported, untested | Not rated | RH <0.2 %/yr, T <0.01 °C/yr | — | US$8.42<br>[PDF](/datasheets/SHT4x.pdf) · [Listing](https://jlcpcb.com/partdetail/C7461864) | Calibration traceable to ISO 17025 |
@@ -108,7 +108,7 @@ Sensors worth considering: drift close to the Priority 1 pick or already support
 
 #### Temperature Only
 
-| Sensor | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
+| Sensor, Status | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
 |--------|------------------------|-------|-------|------------------|-------|
 | **MAX31889**<br>Untested | Not rated | 0.015 °C after 1000 h at 70 °C | — | US$7.57<br>[Listing](https://jlcpcb.com/partdetail/C7460595) | Accelerated test, not comparable with the TI figures |
 | **TMP116**<br>Untested | Not rated | ±0.02 °C after 300 h at 150 °C | — | US$2.41<br>[Listing](https://jlcpcb.com/partdetail/C2691433) | Shorter test than TMP117 and TMP119 |
@@ -119,7 +119,7 @@ Sensors worth considering: drift close to the Priority 1 pick or already support
 
 #### CO2
 
-| Sensor | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
+| Sensor, Status | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
 |--------|------------------------|-------|-------|------------------|-------|
 | **SCD41** <SensorInfo s="SCD4x"/><br>Tested | 4-star<br>Very Good (1.5) | ±(5 ppm + 0.5 %)/yr with ASC | 15 mA (every 5s), 3.2 mA (every 30s), 0.45 mA (every 5 min, SCD41 only)<br>Idle: not specified<br>2.4-5.5V. At 3.3V. 175 mA peak | NZ$20-53<br>[PDF](/datasheets/SCD4x.pdf) · [Listing](https://jlcpcb.com/partdetail/C3659362) | One-time FRC recommended. PAS technology, slightly less stable than SCD30's dual-channel NDIR. |
 | **SCD40** <SensorInfo s="SCD4x"/><br>Tested | 4-star<br>Very Good (1.5) | ±(5 ppm + 0.5 %) extra after five years with ASC | 15 mA (every 5s), 3.2 mA (every 30s), 0.45 mA (every 5 min, SCD41 only)<br>Idle: not specified<br>2.4-5.5V. At 3.3V. 175 mA peak | NZ$20-53<br>[PDF](/datasheets/SCD4x.pdf) · [Listing](https://jlcpcb.com/partdetail/C3659421) | One-time FRC recommended. PAS technology, slightly less stable than SCD30's dual-channel NDIR. |
@@ -128,13 +128,13 @@ Sensors worth considering: drift close to the Priority 1 pick or already support
 
 #### Particulate Matter
 
-| Sensor | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
+| Sensor, Status | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
 |--------|------------------------|-------|-------|------------------|-------|
 | **SEN50**<br>Untested | Not rated | Max 1.25 µg/m³/yr (1.25 % above 100) | — | US$16.49<br>[PDF](/datasheets/SEN5x.pdf) · [Listing](https://jlcpcb.com/partdetail/C7000490) |  |
 
 #### Pressure
 
-| Sensor | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
+| Sensor, Status | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
 |--------|------------------------|-------|-------|------------------|-------|
 | **BMP581** <SensorInfo s="BMP581"/><br>Untested | Not rated | ±0.1 hPa/yr; solder ±0.3 | — | US$2.21<br>[PDF](/datasheets/BMP581.pdf) · [Listing](https://jlcpcb.com/partdetail/C5362283) | Not protected against liquid. The WeSense firmware does not read it yet |
 | **BMP580** <SensorInfo s="BMP580"/><br>Untested | Not rated | ±0.1 hPa/yr | — | US$1.21<br>[Listing](https://jlcpcb.com/partdetail/C22391138) | No public datasheet; figure from Bosch's website. The WeSense firmware does not read it yet |
@@ -149,7 +149,7 @@ Sensors worth considering: drift close to the Priority 1 pick or already support
 
 #### Light
 
-| Sensor | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
+| Sensor, Status | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
 |--------|------------------------|-------|-------|------------------|-------|
 | **VEML7700**<br>Untested | 2-star<br>High (4) | Not found | — | US$1.08<br>[Listing](https://jlcpcb.com/partdetail/C504893) | Reported erratic above 70,000 lux |
 | **VEML6030**<br>Untested | Not rated | Not found | — | US$0.78<br>[Listing](https://jlcpcb.com/partdetail/C132182) |  |
@@ -167,13 +167,13 @@ Sensors worth considering: drift close to the Priority 1 pick or already support
 
 #### UV
 
-| Sensor | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
+| Sensor, Status | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
 |--------|------------------------|-------|-------|------------------|-------|
 | **AS7331**<br>Untested | Not rated | Not found | — | US$4.91<br>[Listing](https://jlcpcb.com/partdetail/C5793699) | Separate UVA, UVB and UVC channels |
 
 #### Noise
 
-| Sensor | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
+| Sensor, Status | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
 |--------|------------------------|-------|-------|------------------|-------|
 | **ICS-43434**<br>Untested | Not rated | Not found | — | US$4.25<br>[Listing](https://jlcpcb.com/partdetail/C5656610) | I2S only. |
 | **ICS-43432**<br>Untested | Not rated | Not found | — | US$9.52<br>[Listing](https://jlcpcb.com/partdetail/C574021) | I2S only. |
@@ -186,7 +186,7 @@ Sensors worth considering: drift close to the Priority 1 pick or already support
 
 #### Power Monitoring
 
-| Sensor | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
+| Sensor, Status | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
 |--------|------------------------|-------|-------|------------------|-------|
 | **INA260AIPWR**<br>Untested | Not rated | ±0.15 % after 1000 h at 150 °C | — | US$6.98<br>[Listing](https://jlcpcb.com/partdetail/C2155885) | Built-in shunt |
 | **INA228**<br>Untested | Not rated | Not found | — | US$5.67<br>[Listing](https://jlcpcb.com/partdetail/C2887910) | 85 V, with energy counter |
@@ -206,7 +206,7 @@ Sensors worth considering: drift close to the Priority 1 pick or already support
 
 #### Multi-Sensor Modules
 
-| Sensor | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
+| Sensor, Status | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
 |--------|------------------------|-------|-------|------------------|-------|
 | **SEN55** <SensorInfo s="SEN55"/><br>Untested | 4-star<br>Very Good (1.5) | PM 1.25 µg/m³/yr | 63 mA (6.8 mA gas and T/H only)<br>Idle: 2.6 mA<br>4.5-5.5V | NZ$65-80<br>[PDF](/datasheets/SEN5x.pdf) · [Listing](https://jlcpcb.com/partdetail/C7000491) | All-in-one convenience. No CO2. VOC/NOx components have drift caveats. |
 | **SEN65**<br>Untested | Not rated | PM 1.25 µg/m³/yr | — | US$24.18<br>[Listing](https://jlcpcb.com/partdetail/C52202591) | PM, VOC, NOx, humidity, temperature |
@@ -222,7 +222,7 @@ Sensors with more drift than the alternatives, no drift figure where others publ
 
 #### Temperature and Humidity
 
-| Sensor | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
+| Sensor, Status | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
 |--------|------------------------|-------|-------|------------------|-------|
 | **FHT40-DD**<br>Untested | Not rated | RH <0.3 %/yr | — | US$0.96<br>[Listing](https://jlcpcb.com/partdetail/C51901045) |  |
 | **GXHTC3C**<br>Untested | Not rated | RH <0.5 %/yr, T <0.02 °C/yr | — | US$0.74<br>[Listing](https://jlcpcb.com/partdetail/C2913568) |  |
@@ -242,7 +242,7 @@ Sensors with more drift than the alternatives, no drift figure where others publ
 
 #### Temperature Only
 
-| Sensor | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
+| Sensor, Status | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
 |--------|------------------------|-------|-------|------------------|-------|
 | **AS6221** <SensorInfo s="AS6221"/><br>Untested | Not rated | Not found | — | US$1.51<br>[Listing](https://jlcpcb.com/partdetail/C3663150) |  |
 | **ADT7420** <SensorInfo s="ADT7420"/><br>Untested | Not rated | Not found | — | US$10.30<br>[Listing](https://jlcpcb.com/partdetail/C89843) |  |
@@ -255,7 +255,7 @@ Sensors with more drift than the alternatives, no drift figure where others publ
 
 #### CO2
 
-| Sensor | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
+| Sensor, Status | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
 |--------|------------------------|-------|-------|------------------|-------|
 | **Sunrise 006-0-0008** <SensorInfo s="Sunrise 006-0-0008"/><br>Untested | Not rated | Not found | — | — | Sold by CO2Meter at about US$59. Maker claims a life over 15 years (web figure) |
 | **CM1107N** <SensorInfo s="CM1107N"/><br>Untested | Not rated | Not found | — | — | Dual-beam NDIR, self-correction off by default. [Datasheet](https://endrich.com/Datenblätter/Sensoren/Gassensoren/CM1107N.pdf) claims a life of 10 years or more |
@@ -271,7 +271,7 @@ Sensors with more drift than the alternatives, no drift figure where others publ
 
 #### Particulate Matter
 
-| Sensor | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
+| Sensor, Status | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
 |--------|------------------------|-------|-------|------------------|-------|
 | **BMV080** <SensorInfo s="BMV080"/><br>Untested | Not rated | Not found | — | US$15.19<br>[Listing](https://jlcpcb.com/partdetail/C17389571) | No fan, very small |
 | **SN-GCJA5**<br>Untested | Not rated | Not found | — | — | Listed as obsolete |
@@ -284,7 +284,7 @@ Sensors with more drift than the alternatives, no drift figure where others publ
 
 #### Pressure
 
-| Sensor | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
+| Sensor, Status | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
 |--------|------------------------|-------|-------|------------------|-------|
 | **BMP384**<br>Untested | Not rated | ±0.7 hPa/12 months | — | US$2.53<br>[Listing](https://jlcpcb.com/partdetail/C5577555) | Gel-filled |
 | **MS560702BA03-50**<br>Untested | Not rated | ±1 hPa/yr | — | US$4.19<br>[Listing](https://jlcpcb.com/partdetail/C97627) |  |
@@ -307,7 +307,7 @@ Sensors with more drift than the alternatives, no drift figure where others publ
 
 #### UV
 
-| Sensor | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
+| Sensor, Status | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
 |--------|------------------------|-------|-------|------------------|-------|
 | **VEML6075**<br>Untested | 2-star<br>High (4) | Not found | — | US$3.41<br>[Listing](https://jlcpcb.com/partdetail/C75329) | Discontinued |
 | **SI1145**<br>Untested | 1-star<br>Medium (3.5) | Estimates UV from visible/IR | — | US$6.60<br>[Listing](https://jlcpcb.com/partdetail/C3678548) | Estimates UV from visible and infrared light; not a UV sensor |
@@ -316,20 +316,20 @@ Sensors with more drift than the alternatives, no drift figure where others publ
 
 #### Noise
 
-| Sensor | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
+| Sensor, Status | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
 |--------|------------------------|-------|-------|------------------|-------|
 | **I2C decibel meter module**<br>Untested | 2-star<br>Very High (5) | Not found | — | — | Ready-made dB(A) module, about US$30 to 50 |
 | **MAX9814**<br>Untested | 3-star<br>Medium (3) | Not found | — | — | analogue only. Analogue microphone amplifier |
 
 #### Power Monitoring
 
-| Sensor | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
+| Sensor, Status | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
 |--------|------------------------|-------|-------|------------------|-------|
 | **ACS712**<br>Untested | 1-star<br>Medium (3.5) | Not found | — | — | analogue only. Analogue Hall sensor, noisy, needs offset calibration |
 
 #### VOC and Gas
 
-| Sensor | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
+| Sensor, Status | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
 |--------|------------------------|-------|-------|------------------|-------|
 | **SGP41** <SensorInfo s="SGP41"/><br>Supported, untested | 2-star<br>High (4) | Relative index only | 3.0 mA<br>Idle: 34 uA<br>1.7-3.6V | US$7.16<br>[PDF](/datasheets/SGP41.pdf) · [Listing](https://jlcpcb.com/partdetail/C3659325) | Provides relative index only, not absolute measurements. Relies on algorithmic compensation. Useful for detecting sudden changes but not reliable for long-term absolute readings. |
 | **SGP40** <SensorInfo s="SGP40"/><br>Untested | 2-star<br>High (4) | Relative index only | 2.6 mA<br>Idle: 34 uA<br>1.7-3.6V | US$7.49<br>[PDF](/datasheets/SGP40.pdf) · [Listing](https://jlcpcb.com/partdetail/C2874215) | Same as SGP41 but without NOx. |
@@ -347,7 +347,7 @@ Sensors with more drift than the alternatives, no drift figure where others publ
 
 #### Multi-Sensor Modules
 
-| Sensor | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
+| Sensor, Status | Stability, Maint Score | Drift | Power | Price, Datasheet | Notes |
 |--------|------------------------|-------|-------|------------------|-------|
 | **SEN69C** <SensorInfo s="SEN69C"/><br>Untested | Not rated | Not found | — | US$62.47<br>[Listing](https://jlcpcb.com/partdetail/C55491212) |  |
 
