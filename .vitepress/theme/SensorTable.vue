@@ -35,6 +35,11 @@ for (const type of new Set(sensors.map(s => s.type))) {
 const usual = (a, b) => !!pickTested[b.type] - !!pickTested[a.type] || a.type.localeCompare(b.type) ||
   (rank[a.name] ?? Infinity) - (rank[b.name] ?? Infinity) || better(a, b)
 
+// Says whether the firmware reads it. Testing is only promised for picks and their cheaper equals.
+const label = s => s.status === 'Tested' ? 'Supported and tested'
+  : s.status === 'Supported, untested' ? 'Supported, to be tested'
+    : rank[s.name] === 1 || (rank[s.name] && s.cheaper) ? 'Support planned' : 'Not yet supported'
+
 const columns = [
   ['name', 'Type, Sensor, Status'],
   ...(all ? [['status', 'Status'], ['type', 'Type'], ['priority', 'Priority']] : []),
@@ -87,9 +92,9 @@ const rows = computed(() => sensors
           <template v-if="!all"><strong class="kind">{{ s.type }}</strong><br></template>
           <component :is="all ? 'strong' : 'span'">{{ s.name }}<template v-if="s.alias"> ({{ s.alias }})</template></component> <SensorInfo v-if="s.info" :s="s.info" />
           <template v-if="rank[s.name]"><br><strong v-if="rank[s.name] === 1">Our pick</strong><template v-else>Choice {{ rank[s.name] }}<template v-if="s.cheaper">, cheaper</template></template></template>
-          <template v-if="!all"><br><em>{{ s.status }}</em></template>
+          <template v-if="!all"><br><em>{{ label(s) }}</em></template>
         </td>
-        <td v-if="all">{{ s.status }}</td>
+        <td v-if="all">{{ label(s) }}</td>
         <td v-if="all">{{ s.type }}</td>
         <td v-if="all">{{ s.priority }}</td>
         <td>{{ s.stability }}-star<small v-if="s.estimated">judged (est.)</small><small v-else>{{ s.years }}, {{ s.how }}</small></td>

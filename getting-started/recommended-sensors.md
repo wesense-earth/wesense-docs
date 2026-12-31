@@ -6,7 +6,7 @@ outline: [2, 3]
 
 One sensor for each thing you want to measure. Shaded rows are sensors we have tested.
 
-Some of these picks are not in the WeSense firmware yet. We aim to test them and add support, so check the status under each name before you buy.
+Some of these picks are not in the WeSense firmware yet. They are marked **Support planned**: we aim to add and test them, so check the status under each name before you buy.
 
 This page changes as sensors change: new parts appear, old ones are discontinued, and testing or new evidence can move a sensor up or down.
 
@@ -73,7 +73,10 @@ Every sensor that meets a row is listed there, numbered within its type: **Our p
 
 ### Reading the Tables
 
-- **Tested**: run by WeSense; these rows are shaded green. **Supported, untested**: the firmware has a driver for it, but we have not run it. **Untested**: neither, so the firmware does not read it yet. We aim to test the sensors we recommend and add support for them.
+- **Supported and tested**: the firmware reads it and we have run it; these rows are shaded green.
+- **Supported, to be tested**: the firmware reads it, but we have not run it.
+- **Support planned**: a pick, or a cheaper equal, that the firmware does not read yet. We aim to add and test it.
+- **Not yet supported**: the firmware does not read it.
 - **Drift** is the maker's figure, not one we have measured.
 - **Power** is for the bare sensor at 25°C: while measuring, idle and supply voltage. Breakout boards add regulators and LEDs that often draw more.
 - **Price** is given two ways. **Chip** is one bare part at JLCPCB in US$, for putting on your own board. **Board** is a ready-made module in NZ$, mostly AliExpress listings (December 2026); a Qwiic board costs more but saves you soldering, which can shift a sensor's reading. A cheaper chip does not always mean a cheaper board. A cheaper backup sits under the sensor it can replace.
