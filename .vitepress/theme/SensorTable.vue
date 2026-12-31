@@ -4,7 +4,7 @@ import { withBase } from 'vitepress'
 import sensors from './sensorList.js'
 import SensorInfo from './SensorInfo.vue'
 
-// With a priority: that priority's sensors. Without: every sensor, with type and priority columns.
+// With a priority: that priority's sensors. "pick": the first choice of each type. Without: every sensor, with type and priority columns.
 const props = defineProps({ priority: String })
 const all = props.priority === undefined
 
@@ -19,6 +19,22 @@ const value = {
   stability: s => s.stability,
   maint: s => s.maint
 }
+// Choice 1, 2, 3... within each type: priority, the lead part, its cheaper equals, then tested, stars and years.
+const years = s => parseInt(s.years) || 0
+const better = (a, b) => value.priority(a) - value.priority(b) || !!a.under - !!b.under ||
+  !!b.cheaper - !!a.cheaper || value.status(a) - value.status(b) || b.stability - a.stability || years(b) - years(a)
+const rank = {}
+const pickTested = {}
+for (const type of new Set(sensors.map(s => s.type))) {
+  sensors.filter(s => s.type === type && s.priority !== 'None').sort(better).forEach((s, i) => {
+    rank[s.name] = i + 1
+    if (!i) pickTested[type] = s.status === 'Tested'
+  })
+}
+// Default order: types with a tested pick first, then by type, then by choice.
+const usual = (a, b) => !!pickTested[b.type] - !!pickTested[a.type] || a.type.localeCompare(b.type) ||
+  (rank[a.name] ?? Infinity) - (rank[b.name] ?? Infinity) || better(a, b)
+
 const columns = [
   ['name', 'Type, Sensor, Status'],
   ...(all ? [['status', 'Status'], ['type', 'Type'], ['priority', 'Priority']] : []),
@@ -50,15 +66,9 @@ function mark (key) {
   return i < 0 ? '↕' : `${sorts.value[i].direction > 0 ? '↑' : '↓'}${i + 1}`
 }
 
-const rows = computed(() => {
-  const order = [...sorts.value, { key: 'type', direction: 1 }, { key: 'stability', direction: -1 }, { key: 'maint', direction: 1 }]
-  const sorted = sensors
-    .filter(s => all || s.priority === props.priority)
-    .sort((a, b) => order.reduce((result, s) => result || compare(s.key, s.direction, a, b), 0))
-  if (all) return sorted
-  // A cheaper option stays directly under the part it stands in for.
-  return sorted.filter(s => !s.under).flatMap(s => [s, ...sorted.filter(o => o.under === s.name)])
-})
+const rows = computed(() => sensors
+  .filter(s => all || (props.priority === 'pick' ? rank[s.name] === 1 : s.priority === props.priority))
+  .sort((a, b) => sorts.value.reduce((result, s) => result || compare(s.key, s.direction, a, b), 0) || usual(a, b)))
 </script>
 
 <template>
@@ -76,7 +86,7 @@ const rows = computed(() => {
         <td>
           <template v-if="!all"><strong class="kind">{{ s.type }}</strong><br></template>
           <component :is="all ? 'strong' : 'span'">{{ s.name }}<template v-if="s.alias"> ({{ s.alias }})</template></component> <SensorInfo v-if="s.info" :s="s.info" />
-          <template v-if="s.under"><br>{{ s.cheaper ? 'Cheaper backup' : 'Backup' }} to the {{ s.under }}</template>
+          <template v-if="rank[s.name]"><br><strong v-if="rank[s.name] === 1">Our pick</strong><template v-else>Choice {{ rank[s.name] }}<template v-if="s.cheaper">, cheaper</template></template></template>
           <template v-if="!all"><br><em>{{ s.status }}</em></template>
         </td>
         <td v-if="all">{{ s.status }}</td>
