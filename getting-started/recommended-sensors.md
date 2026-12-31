@@ -4,49 +4,71 @@ outline: [2, 3]
 
 ## Sensor Selection Philosophy
 
-When selecting sensors for WeSense, we prioritise in this order:
+A WeSense map is built from many sensors that nobody looks after. What matters is that each one keeps reading the same way for years, so we choose on two things before accuracy:
 
-1. **Zero Maintenance** - Consumer sensors must work out of the box and stay accurate for years. If a sensor drifts, requires periodic calibration, or needs cleaning, it is not suitable for consumer deployment.
+- **Stability**: how long you can leave a sensor before its readings have drifted further than we accept.
+- **Maintenance**: what you have to do to keep it that way.
 
-2. **Long-Term Stability** - Drift is the enemy. A sensor that is +-1C accurate but never drifts beats a +-0.1C sensor that drifts +-2C over a year.
+Accuracy comes after both. A sensor that is slightly off but never moves is more use than a very accurate one that wanders.
 
-3. **Accuracy** - Only matters after maintenance and stability are satisfied. The difference between +-0.2C and +-0.3C is irrelevant if both sensors are stable.
+Select the **i** beside a sensor to see its drift, maintenance, temporary errors, permanent damage and evidence. "Not found" means we found no statement either way. [Calibration and Contamination](/getting-started/sensor-accuracy) explains how sensors lose accuracy and how to fix them, and [Why Durability Over Accuracy](/data/why-durability-over-accuracy) gives the evidence behind this approach.
 
-Select the **i** beside a sensor to see its drift, maintenance, temporary errors, permanent damage and evidence. "Not found" means we found no statement either way. [Calibration and Contamination](/getting-started/sensor-accuracy) explains how sensors lose accuracy and how to fix them.
+### Stability Stars
 
-Read [Why Durability Over Accuracy](/data/why-durability-over-accuracy) for the detailed evidence behind this approach.
+| Stars | Stays within our limits for |
+|---|---|
+| 5-star | 25 years or more |
+| 4-star | 10 years or more |
+| 3-star | 5 years or more |
+| 2-star | 1 year or more |
+| 1-star | less than 1 year |
+
+### Maintenance Score
+
+| Score | What you do |
+|---|---|
+| **0** | Nothing, ever |
+| **1** | One thing, once, at setup |
+| **2** | Something now and then |
+| **3** | Something regularly |
+
+### How the Years Are Worked Out
+
+**The years are our own calculated estimates.** We have not tested any sensor over these periods, and no maker promises them. They come from the maker's drift figure and a limit we chose for how far a reading may wander:
+
+| Reading | Limit |
+|---|---|
+| Humidity | ±5 %RH |
+| Temperature | ±1 °C |
+| Pressure | ±2 hPa |
+| CO2 | ±100 ppm |
+| Particulates (PM) | ±10 µg/m³ |
+
+- **A drift per year:** limit divided by drift. 0.2 %RH per year against 5 %RH gives 25 years. This assumes drift builds up evenly.
+- **An oven test:** some temperature makers give the drift after hours in a hot oven instead. We convert the test to the same ageing at 25 °C with the Arrhenius equation, using an activation energy of 0.5 eV, a cautious assumption. 1000 hours at 150 °C comes to about 35 years. We count only the period the test covers and do not extend it.
+- **CO2 figures that start later:** the SCD4x figure applies after five years, so we add those five, and take a reading of 500 ppm.
+- **A sensor that measures several things** gets the shortest of its results. Shifts from soldering happen once and are not counted.
+
+**(est.)** marks a score we have judged instead of calculated, from datasheets and reviews. It is used where there is no figure to work from. Nobody publishes one we can set a limit against for light, UV, noise, power monitoring or gas sensors.
+
+### What Each Priority Needs
+
+| Priority | Stability | Maintenance |
+|---|---|---|
+| **0: Best in class** | 5-star, calculated | 0 |
+| **1: Recommended** | 4-star or better | 0 or 1 |
+| **2: Recommended** | 3-star | 0 or 1 |
+
+Every sensor that meets a row is listed there. The first of each type is our lead choice and the others are **backups**, which meet the same row. A judged score can reach Priority 1 at best, and only for the types that have no figures at all; for the other types a sensor without a figure is not listed. All-in-one modules, reference instruments and obsolete parts are left out. Sensors that need attention again and again are never recommended.
 
 ### Reading the Tables
 
-Priorities 0, 1 and 2 are below. [All Sensors](/getting-started/all-sensors) lists every sensor we have compared, and can be sorted by column.
-
-- **Tested**: run by WeSense. **Supported, untested**: the firmware has a driver for it, but we have not run it. **Untested**: neither.
-- **Drift** is the maker's figure, not one we have measured. Accelerated tests (hours at high temperature) cannot be compared with per-year figures. "Not found" does not mean the part does not drift.
+- **Tested**: run by WeSense; these rows are shaded green. **Supported, untested**: the firmware has a driver for it, but we have not run it. **Untested**: neither.
+- **Drift** is the maker's figure, not one we have measured.
 - **Power** is for the bare sensor at 25°C: while measuring, idle and supply voltage. Breakout boards add regulators and LEDs that often draw more.
-- **Price** in NZ$ is a typical module; in US$ it is a single chip at JLCPCB (December 2026).
+- **Price** is given two ways. **Chip** is one bare part at JLCPCB in US$, for putting on your own board. **Board** is a ready-made module in NZ$, mostly AliExpress listings (December 2026); a Qwiic board costs more but saves you soldering, which can shift a sensor's reading. A cheaper chip does not always mean a cheaper board. A cheaper backup sits under the sensor it can replace.
 
-We have not measured any sensor's drift. Scores apply the two tables below to what each maker publishes and to reviews. **(est.)** means the maker publishes no drift figure, so the score is judged from comparable sensors and from what the datasheet asks of the owner.
-
-### Maintenance Score Definitions
-
-| Score | Meaning | In Practice |
-|-------|---------|-------------|
-| **Excellent (1)** | Factory calibrated for life | Plug in and forget forever. No user action ever needed. |
-| **Very Good (2)** | Factory calibrated, minor caveat | Either needs one-time setup, OR has 4-star stability instead of 5-star. |
-| **Good (2-2.5)** | Generally stable | May have minor drift over many years. Acceptable for most uses. |
-| **Medium (3-3.5)** | Requires attention | Needs algorithmic compensation OR has known drift. Check periodically. |
-| **High (4)** | Ongoing compensation | Provides relative measurements only. Not recommended for consumer deployment. |
-| **Low (4.5-5)** | High maintenance | Drifts significantly. Requires periodic cleaning or calibration. Not recommended. |
-
-### Stability Star Definitions
-
-| Stars | Meaning | In Practice |
-|-------|---------|-------------|
-| 5-star | Medical/Industrial grade | Essentially zero drift. Will read the same in 5 years as day one. |
-| 4-star | Excellent for deployment | Very low drift. Acceptable for long-term unattended operation. |
-| 3-star | Good with caveats | Some drift expected over years. May need periodic verification. |
-| 2-star | Noticeable drift | Requires algorithmic compensation or periodic recalibration. |
-| 1-star | Significant drift | Not suitable for unattended deployment. |
+[All Sensors](/getting-started/all-sensors) lists every sensor we have compared, and can be sorted by column.
 
 ---
 
@@ -54,28 +76,18 @@ We have not measured any sensor's drift. Scores apply the two tables below to wh
 
 ### Priority 0: Best in Class
 
-Priority 0 sensors are special affordable best-in-class sensors with lifetime drift avoidance, no maintenance, zero calibration requirements and higher accuracy than Priority 1 sensors.
-
 <SensorTable priority="0" />
 
 ### Priority 1: Recommended
 
-These are the sensors we recommend for new builds. All have zero ongoing maintenance and minimal or no drift, except that CO2 sensors need [fresh air or an occasional calibration](/getting-started/co2-calibration). These are excellent sensors and are what we recommend you buy if you can afford them.
-
 <SensorTable priority="1" />
 
-*Noise sensors have no zero-maintenance option due to DSP requirements. Component is stable.
-
-**Note on 4-star stability:** the TSL2591 and LTR-390UV makers publish no drift figure, and nothing we have found supports a 5-star score for any light or UV sensor. They are still zero-maintenance.
-
-Particulate sensors use far more power than anything else because of the fan. On a battery, run one briefly every 10-15 minutes and sleep it in between.
+CO2 sensors need [fresh air or a calibration](/getting-started/co2-calibration) once when you set them up.
 
 ### Priority 2: Recommended
 
-The best of the alternatives. The untested ones are the next to order and try; the WeSense firmware does not read most of them yet. The board marked GY-63 is an MS5611, which is in [All Sensors](/getting-started/all-sensors).
-
 <SensorTable priority="2" />
 
-## All Sensors
+Particulate sensors use far more power than anything else because of the fan. On a battery, run one briefly every 10-15 minutes and sleep it in between.
 
-Every other sensor we have compared, including the ones we do not recommend and why, is in [All Sensors](/getting-started/all-sensors).
+The board marked GY-63 is an MS5611. It drifts too much for these lists and is in [All Sensors](/getting-started/all-sensors).

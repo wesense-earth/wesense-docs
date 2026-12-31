@@ -89,7 +89,7 @@ export const sensors = {
   BMP390: note('±0.16 hPa over 12 months', 'One offset correction after soldering, which shifts it up to 0.8 hPa', none, none, datasheet),
   BMP388: note('±0.33 hPa over 12 months', 'One offset correction after soldering, which shifts it up to 1.0 hPa', none, none, datasheet),
   BMP581: note('±0.1 hPa over a year', nothing, 'Offset after soldering, about ±0.3 hPa', 'Bosch says to keep liquids and small particles off it', datasheet),
-  BMP580: note('±0.1 hPa over 12 months (maker\'s web page; the sale listing gives no drift figure)', nothing, none, none, 'No public datasheet. Sold as JLCPCB C22391138, which claims ±0.75 hPa absolute and ±0.06 hPa relative accuracy'),
+  BMP580: note('±0.1 hPa over 12 months (typical)', nothing, none, none, 'Bosch datasheet marked confidential, as published by the seller. Sold as JLCPCB C22391138, which claims ±0.75 hPa absolute and ±0.06 hPa relative accuracy'),
   BMP585: note('±0.15 hPa over a year', nothing, 'Offset after soldering, about ±0.35 hPa', 'Survives household chemicals, but Bosch says to avoid contact with liquids', datasheet),
   LPS22HH: note('±0.33 hPa per year', nothing, 'Offset after soldering, about ±0.5 hPa', none, datasheet),
   BMP280: note('±1.0 hPa over 12 months', 'One-time offset calibration', none, 'Soldering can shift the offset (-0.5 to +2 hPa)', datasheet),
