@@ -6,7 +6,7 @@ outline: [2, 3]
 
 One sensor for each thing you want to measure. Shaded rows are sensors we have tested.
 
-Some of these picks are not in the WeSense firmware yet. They are marked **Support planned**: we aim to add and test them, so check the status under each name before you buy.
+Check the status under each name before you buy. The SPS30, INA226, TSL2591, LTR-390UV, BMP581, BMP580, BMP585 and IM73D122 need firmware newer than `v1.0.0-alpha.24`; the [web flasher](https://wesense.earth/flasher/) offers released versions.
 
 This page changes as sensors change: new parts appear, old ones are discontinued, and testing or new evidence can move a sensor up or down.
 
