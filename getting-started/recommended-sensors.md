@@ -2,6 +2,16 @@
 outline: [2, 3]
 ---
 
+## What to Buy
+
+One sensor for each thing you want to measure. Shaded rows are sensors we have tested.
+
+Some of these picks are not in the WeSense firmware yet. We aim to test them and add support, so check the status under each name before you buy.
+
+This page changes as sensors change: new parts appear, old ones are discontinued, and testing or new evidence can move a sensor up or down.
+
+<SensorTable priority="pick" />
+
 ## Sensor Selection Philosophy
 
 A WeSense map is built from many sensors that nobody looks after. What matters is that each one keeps reading the same way for years, so we choose on two things before accuracy:
@@ -59,11 +69,11 @@ Select the **i** beside a sensor to see its drift, maintenance, temporary errors
 | **1: Recommended** | 4-star or better | 0 or 1 |
 | **2: Recommended** | 3-star | 0 or 1 |
 
-Every sensor that meets a row is listed there. The first of each type is our lead choice and the others are **backups**, which meet the same row. A judged score can reach Priority 1 at best, and only for the types that have no figures at all; for the other types a sensor without a figure is not listed. All-in-one modules, reference instruments and obsolete parts are left out. Sensors that need attention again and again are never recommended.
+Every sensor that meets a row is listed there, numbered within its type: **Our pick**, then choice 2, 3 and so on. The numbers go by priority. **Our pick** is the best one we know of, whether or not we have tested it, and cheaper parts that are as stable come next. A judged score can reach Priority 1 at best, and only for the types that have no figures at all; for the other types a sensor without a figure is not listed. All-in-one modules, reference instruments and obsolete parts are left out. Sensors that need attention again and again are never recommended.
 
 ### Reading the Tables
 
-- **Tested**: run by WeSense; these rows are shaded green. **Supported, untested**: the firmware has a driver for it, but we have not run it. **Untested**: neither.
+- **Tested**: run by WeSense; these rows are shaded green. **Supported, untested**: the firmware has a driver for it, but we have not run it. **Untested**: neither, so the firmware does not read it yet. We aim to test the sensors we recommend and add support for them.
 - **Drift** is the maker's figure, not one we have measured.
 - **Power** is for the bare sensor at 25°C: while measuring, idle and supply voltage. Breakout boards add regulators and LEDs that often draw more.
 - **Price** is given two ways. **Chip** is one bare part at JLCPCB in US$, for putting on your own board. **Board** is a ready-made module in NZ$, mostly AliExpress listings (December 2026); a Qwiic board costs more but saves you soldering, which can shift a sensor's reading. A cheaper chip does not always mean a cheaper board. A cheaper backup sits under the sensor it can replace.
