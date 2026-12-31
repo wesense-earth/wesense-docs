@@ -125,9 +125,23 @@ The screen's LoRa page shows the speed in use, and the sensor's popup on the map
 
 ## Sensors
 
-Connected sensors are detected automatically. To ignore one, set its `no_` setting to `1`: `no_sht4x`, `no_tmp117`, `no_aht20`, `no_scd4x`, `no_scd30`, `no_cm1106`, `no_c8co2`, `no_sgp41`, `no_bmp280`, `no_bmp390`, `no_ms5611`, `no_bme680`, `no_pms5003`, `no_ina219`, `no_gps`, `no_pmu`, `no_display`.
+Connected sensors are detected automatically. To ignore one, set its `no_` setting to `1`: `no_sht4x`, `no_tmp117`, `no_aht20`, `no_scd4x`, `no_scd30`, `no_cm1106`, `no_c8co2`, `no_sgp41`, `no_bmp280`, `no_bmp390`, `no_ms5611`, `no_bme680`, `no_pms5003`, `no_ina219`, `no_bmp5`, `no_ina226`, `no_tsl2591`, `no_ltr390`, `no_sps30`, `no_gps`, `no_pmu`, `no_display`.
 
 `sht4x_model` forces the SHT4x model name; leave it empty to read it from the sensor. It can also be [set from My sensors](/getting-started/managing-your-sensor). `above_3000m` is for nodes above 3000 m.
+
+The board cannot tell a BMP580 from a BMP581. Set `bmp5_model` to the one fitted, or its readings are named BMP58x.
+
+The INA226 driver assumes a 0.1 ohm shunt, which measures up to 0.8 A. The SPS30 needs 5 V.
+
+### PDM microphone (noise)
+
+Set `mic_clk` and `mic_data` to the GPIO numbers the IM73D122 is wired to. Noise stays off until both are set (`-1` means none), and no board has a default.
+
+- **ESP32 and ESP32-S3 only.** The ESP32-C3 and C6 cannot turn PDM into audio samples: with the pins set they print a message on the serial monitor and send no noise reading.
+- A microphone has no ID, so whatever PDM microphone is on those pins is reported as an IM73D122.
+- Each reading is a one-second dB(A) sample, not a continuous average, and reads low above about 6 kHz.
+- Only the level is sent. No audio is stored or sent.
+- Under 15 dB(A) is treated as no microphone. A floating or miswired data pin can still give a believable but wrong level.
 
 ### Per-reading temperature and humidity switches
 

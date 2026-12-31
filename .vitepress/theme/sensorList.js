@@ -112,7 +112,7 @@ export default [
   "name": "SPS30",
   "type": "Particulate Matter",
   "priority": "2",
-  "status": "Untested",
+  "status": "Supported, untested",
   "stability": 3,
   "maint": 0,
   "drift": "PM max ±1.25 µg/m³/yr (±1.25 % above 100)",
@@ -131,7 +131,7 @@ export default [
     "https://jlcpcb.com/partdetail/C5900567"
    ]
   ],
-  "note": "Dust, smoke and pollen. The fan cleans itself weekly",
+  "note": "Dust, smoke and pollen. The fan cleans itself weekly. Needs 5 V",
   "specs": [
    "Measurements: PM1.0, PM2.5, PM4, PM10 (ug/m3)",
    "PM1/PM2.5 accuracy: ±(5 µg/m³ + 5 %) to 100 µg/m³, ±10 % above",
@@ -150,7 +150,7 @@ export default [
   "name": "INA226",
   "type": "Power Monitoring",
   "priority": "1",
-  "status": "Untested",
+  "status": "Supported, untested",
   "stability": 5,
   "maint": 0,
   "drift": "Not found",
@@ -169,7 +169,7 @@ export default [
     "https://jlcpcb.com/partdetail/C49851"
    ]
   ],
-  "note": "Voltage, current and power monitor with a 16-bit ADC",
+  "note": "Voltage, current and power monitor with a 16-bit ADC. The firmware assumes a 0.1 ohm shunt",
   "specs": [
    "Bus Voltage: 0-36V",
    "Resolution: 16-bit ADC",
@@ -222,7 +222,7 @@ export default [
   "name": "TSL2591",
   "type": "Light",
   "priority": "1",
-  "status": "Untested",
+  "status": "Supported, untested",
   "stability": 4,
   "maint": 0,
   "drift": "Not found",
@@ -257,7 +257,7 @@ export default [
   "name": "LTR-390UV",
   "type": "UV",
   "priority": "1",
-  "status": "Untested",
+  "status": "Supported, untested",
   "stability": 4,
   "maint": 0,
   "drift": "Not found",
@@ -1164,7 +1164,7 @@ export default [
   "name": "BMP581",
   "type": "Pressure",
   "priority": "1",
-  "status": "Untested",
+  "status": "Supported, untested",
   "stability": 4,
   "maint": 1,
   "drift": "±0.1 hPa/yr; solder ±0.3",
@@ -1182,7 +1182,7 @@ export default [
     "https://jlcpcb.com/partdetail/C5362283"
    ]
   ],
-  "note": "Lowest drift we have found. Not protected against liquid. The WeSense firmware does not read it yet, so use the BMP390 until it does",
+  "note": "Lowest drift we have found. Not protected against liquid. Set bmp5_model to BMP581",
   "specs": [],
   "info": "BMP581",
   "chip": "US$2.23",
@@ -1194,7 +1194,7 @@ export default [
   "name": "BMP580",
   "type": "Pressure",
   "priority": "1",
-  "status": "Untested",
+  "status": "Supported, untested",
   "stability": 4,
   "maint": 1,
   "drift": "±0.1 hPa/yr; solder ±0.3",
@@ -1212,7 +1212,7 @@ export default [
     "https://jlcpcb.com/partdetail/C22391138"
    ]
   ],
-  "note": "Same drift and solder figures as the BMP581. Its datasheet is marked confidential by Bosch. The WeSense firmware does not read it yet",
+  "note": "Same drift and solder figures as the BMP581. Its datasheet is marked confidential by Bosch. Set bmp5_model to BMP580",
   "specs": [],
   "info": "BMP580",
   "chip": "US$1.21",
@@ -1316,7 +1316,7 @@ export default [
   "name": "BMP585",
   "type": "Pressure",
   "priority": "1",
-  "status": "Untested",
+  "status": "Supported, untested",
   "stability": 4,
   "maint": 1,
   "drift": "±0.15 hPa/yr (Bosch website: ±0.2)",
@@ -1334,7 +1334,7 @@ export default [
     "https://jlcpcb.com/partdetail/C18184976"
    ]
   ],
-  "note": "Gel-filled, liquid resistant. The WeSense firmware does not read it yet",
+  "note": "Gel-filled, liquid resistant",
   "specs": [],
   "info": "BMP585",
   "chip": "US$3.61",
@@ -1973,7 +1973,7 @@ export default [
   "name": "IM73D122",
   "type": "Noise",
   "priority": "2",
-  "status": "Untested",
+  "status": "Supported, untested",
   "stability": 3,
   "maint": 0,
   "drift": "Not found",
@@ -1990,7 +1990,7 @@ export default [
     "https://jlcpcb.com/partdetail/C5563886"
    ]
   ],
-  "note": "Digital PDM output (ESP32 and ESP32-S3 read it, C3 and C6 do not), IP57. Needs signal processing to give decibels",
+  "note": "Digital PDM microphone, IP57. ESP32 and ESP32-S3 only, and you set its pins: see Firmware Configuration",
   "specs": [],
   "chip": "US$2.57",
   "board": "",
