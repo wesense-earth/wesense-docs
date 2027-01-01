@@ -19,17 +19,21 @@ const value = {
   stability: s => s.stability,
   maint: s => s.maint
 }
-// Choice 1, 2, 3... within each type: priority, the lead part, its cheaper equals, then tested, stars and years.
+// Order within each type: priority, the lead part, its cheaper equals, then tested, stars and years.
+// Cheaper equals are not numbered, so choice 2 is the next best part.
 const years = s => parseInt(s.years) || 0
 const better = (a, b) => value.priority(a) - value.priority(b) || !!a.under - !!b.under ||
   !!b.cheaper - !!a.cheaper || value.status(a) - value.status(b) || b.stability - a.stability || years(b) - years(a)
 const rank = {}
 const pickTested = {}
+const choice = {}
 for (const type of new Set(sensors.map(s => s.type))) {
   sensors.filter(s => s.type === type && s.priority !== 'None').sort(better).forEach((s, i) => {
     rank[s.name] = i + 1
     if (!i) pickTested[type] = s.status === 'Tested'
   })
+  sensors.filter(s => rank[s.name] && s.type === type && (rank[s.name] === 1 || !s.cheaper))
+    .sort((a, b) => rank[a.name] - rank[b.name]).forEach((s, i) => { choice[s.name] = i + 1 })
 }
 // Default order: types with a tested pick first, then by type, then by choice.
 const usual = (a, b) => !!pickTested[b.type] - !!pickTested[a.type] || a.type.localeCompare(b.type) ||
@@ -39,6 +43,12 @@ const usual = (a, b) => !!pickTested[b.type] - !!pickTested[a.type] || a.type.lo
 const label = s => s.status === 'Tested' ? 'Supported and tested'
   : s.status === 'Supported, untested' ? 'Supported, to be tested'
     : rank[s.name] === 1 || (rank[s.name] && s.cheaper) ? 'Support planned' : 'Not yet supported'
+
+// Typical error once the years are up: starting accuracy plus drift. Without a recorded accuracy, the drift alone.
+const error = s => s.at?.map(([unit, start, yearly, fixed = 0]) => {
+  const drift = yearly * parseInt(s.years) + fixed
+  return `±${+((start ?? 0) + drift).toPrecision(2)} ${unit}${start === null ? ' drift' : ''}`
+}).join(', ')
 
 const columns = [
   ['name', 'Type, Sensor, Status'],
@@ -91,13 +101,13 @@ const rows = computed(() => sensors
         <td>
           <template v-if="!all"><strong class="kind">{{ s.type }}</strong><br></template>
           <component :is="all ? 'strong' : 'span'">{{ s.name }}<template v-if="s.alias"> ({{ s.alias }})</template></component> <SensorInfo v-if="s.info" :s="s.info" />
-          <template v-if="rank[s.name]"><br><strong v-if="rank[s.name] === 1">Our pick</strong><template v-else>Choice {{ rank[s.name] }}<template v-if="s.cheaper">, cheaper</template></template></template>
+          <template v-if="rank[s.name]"><br><strong v-if="rank[s.name] === 1">Our pick</strong><template v-else-if="s.cheaper">Cheaper alternative to {{ s.under }}</template><template v-else>Choice {{ choice[s.name] }}</template></template>
           <template v-if="!all"><br><em>{{ label(s) }}</em></template>
         </td>
         <td v-if="all">{{ label(s) }}</td>
         <td v-if="all">{{ s.type }}</td>
         <td v-if="all">{{ s.priority }}</td>
-        <td>{{ s.stability }}-star<small v-if="s.estimated">judged (est.)</small><small v-else>{{ s.years }}, {{ s.how }}</small></td>
+        <td>{{ s.stability }}-star<small v-if="s.estimated">judged (est.)</small><small v-else>{{ s.years }}<template v-if="s.years && s.basis !== 'rated'"> ({{ s.basis ?? 'typical' }})</template>, {{ s.how }}</small><small v-if="error(s)">then {{ error(s) }}</small></td>
         <td>{{ s.maint }}<small>{{ maintenance[s.maint] }}</small></td>
         <td>{{ s.drift }}</td>
         <td><template v-for="(line, i) in s.power" :key="i"><br v-if="i">{{ line }}</template><template v-if="!s.power.length">—</template></td>

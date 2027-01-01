@@ -35,7 +35,10 @@ export default [
   "chip": "US$1.48",
   "board": "NZ$10-28",
   "years": "35 years",
-  "how": "oven test"
+  "how": "oven test",
+  "at": [
+   ["°C", 0.05, 0, 0.03]
+  ]
  },
  {
   "name": "SHT45",
@@ -69,7 +72,11 @@ export default [
   "chip": "",
   "board": "NZ$10-17",
   "years": "25 years",
-  "how": "yearly figure"
+  "how": "yearly figure",
+  "at": [
+   ["%RH", 1, 0.2],
+   ["°C", 0.1, 0.03]
+  ]
  },
  {
   "name": "SCD30",
@@ -106,7 +113,11 @@ export default [
   "chip": "US$53.01",
   "board": "NZ$20-50; Qwiic NZ$47-50",
   "years": "15 years",
-  "how": "yearly figure"
+  "how": "rated lifetime",
+  "at": [
+   ["ppm", 45, 0, 50]
+  ],
+  "basis": "rated"
  },
  {
   "name": "SPS30",
@@ -144,7 +155,11 @@ export default [
   "chip": "",
   "board": "NZ$36-44",
   "years": "8 years",
-  "how": "yearly figure"
+  "how": "yearly figure",
+  "at": [
+   ["µg/m³", 5, 1.25]
+  ],
+  "basis": "maximum"
  },
  {
   "name": "INA226",
@@ -216,7 +231,10 @@ export default [
   "board": "NZ$5-12",
   "years": "12 years",
   "how": "yearly figure",
-  "under": "BMP581"
+  "under": "BMP581",
+  "at": [
+   ["hPa", 0.5, 0.16]
+  ]
  },
  {
   "name": "TSL2591",
@@ -356,7 +374,11 @@ export default [
   "years": "25 years",
   "how": "yearly figure",
   "under": "SHT45",
-  "cheaper": true
+  "cheaper": true,
+  "at": [
+   ["%RH", 1.8, 0.2],
+   ["°C", 0.2, 0.03]
+  ]
  },
  {
   "name": "SHT43",
@@ -386,7 +408,11 @@ export default [
   "board": "NZ$97-146 (demo board)",
   "years": "25 years",
   "how": "yearly figure",
-  "under": "SHT45"
+  "under": "SHT45",
+  "at": [
+   ["%RH", 1.8, 0.2],
+   ["°C", null, 0.01]
+  ]
  },
  {
   "name": "HDC3022",
@@ -417,7 +443,11 @@ export default [
   "board": "NZ$51-54",
   "years": "26 years",
   "how": "yearly figure",
-  "under": "SHT45"
+  "under": "SHT45",
+  "at": [
+   ["%RH", 0.5, 0.19],
+   ["°C", 0.1, 0.03]
+  ]
  },
  {
   "name": "HDC3020",
@@ -448,7 +478,11 @@ export default [
   "board": "",
   "years": "26 years",
   "how": "yearly figure",
-  "under": "SHT45"
+  "under": "SHT45",
+  "at": [
+   ["%RH", 0.5, 0.19],
+   ["°C", 0.1, 0.03]
+  ]
  },
  {
   "name": "SHT40",
@@ -484,7 +518,11 @@ export default [
   "years": "25 years",
   "how": "yearly figure",
   "under": "SHT45",
-  "cheaper": true
+  "cheaper": true,
+  "at": [
+   ["%RH", 1.8, 0.2],
+   ["°C", 0.2, 0.03]
+  ]
  },
  {
   "name": "SHT31",
@@ -512,7 +550,11 @@ export default [
   "chip": "US$4.59",
   "board": "",
   "years": "20 years",
-  "how": "yearly figure"
+  "how": "yearly figure",
+  "at": [
+   ["%RH", 2, 0.25],
+   ["°C", 0.2, 0.03]
+  ]
  },
  {
   "name": "SHT35",
@@ -541,7 +583,11 @@ export default [
   "board": "",
   "years": "20 years",
   "how": "yearly figure",
-  "under": "SHT31"
+  "under": "SHT31",
+  "at": [
+   ["%RH", 1.5, 0.25],
+   ["°C", 0.1, 0.03]
+  ]
  },
  {
   "name": "SHT85",
@@ -570,7 +616,11 @@ export default [
   "board": "",
   "years": "20 years",
   "how": "yearly figure",
-  "under": "SHT31"
+  "under": "SHT31",
+  "at": [
+   ["%RH", 1.5, 0.25],
+   ["°C", 0.1, 0.03]
+  ]
  },
  {
   "name": "SHTC3",
@@ -601,7 +651,11 @@ export default [
   "board": "",
   "years": "20 years",
   "how": "yearly figure",
-  "under": "SHT31"
+  "under": "SHT31",
+  "at": [
+   ["%RH", 2, 0.25],
+   ["°C", 0.2, 0.02]
+  ]
  },
  {
   "name": "SHT20",
@@ -631,7 +685,11 @@ export default [
   "board": "",
   "years": "20 years",
   "how": "yearly figure",
-  "under": "SHT31"
+  "under": "SHT31",
+  "at": [
+   ["%RH", 3, 0.25],
+   ["°C", 0.3, 0.02]
+  ]
  },
  {
   "name": "SHT21",
@@ -661,7 +719,11 @@ export default [
   "board": "",
   "years": "20 years",
   "how": "yearly figure",
-  "under": "SHT31"
+  "under": "SHT31",
+  "at": [
+   ["%RH", 2, 0.25],
+   ["°C", 0.3, 0.02]
+  ]
  },
  {
   "name": "HDC2010",
@@ -691,7 +753,10 @@ export default [
   "board": "",
   "years": "20 years",
   "how": "yearly figure",
-  "under": "SHT31"
+  "under": "SHT31",
+  "at": [
+   ["%RH", 2, 0.25]
+  ]
  },
  {
   "name": "HDC1080",
@@ -721,7 +786,10 @@ export default [
   "board": "",
   "years": "20 years",
   "how": "yearly figure",
-  "under": "SHT31"
+  "under": "SHT31",
+  "at": [
+   ["%RH", 2, 0.25]
+  ]
  },
  {
   "name": "ENS210",
@@ -752,7 +820,11 @@ export default [
   "board": "",
   "years": "20 years",
   "how": "yearly figure",
-  "under": "SHT31"
+  "under": "SHT31",
+  "at": [
+   ["%RH", 2, 0.25],
+   ["°C", null, 0.005]
+  ]
  },
  {
   "name": "SI7021",
@@ -782,7 +854,10 @@ export default [
   "board": "",
   "years": "20 years",
   "how": "yearly figure",
-  "under": "SHT31"
+  "under": "SHT31",
+  "at": [
+   ["%RH", 2, 0.25]
+  ]
  },
  {
   "name": "GXHT30C",
@@ -812,7 +887,11 @@ export default [
   "board": "",
   "years": "20 years",
   "how": "yearly figure",
-  "under": "SHT31"
+  "under": "SHT31",
+  "at": [
+   ["%RH", 3, 0.25],
+   ["°C", 0.3, 0.03]
+  ]
  },
  {
   "name": "MAX31889",
@@ -872,7 +951,10 @@ export default [
   "chip": "US$2.41",
   "board": "",
   "years": "10 years",
-  "how": "oven test"
+  "how": "oven test",
+  "at": [
+   ["°C", 0.1, 0, 0.02]
+  ]
  },
  {
   "name": "TMP119",
@@ -903,7 +985,10 @@ export default [
   "board": "NZ$18-39",
   "years": "35 years",
   "how": "oven test",
-  "under": "TMP117"
+  "under": "TMP117",
+  "at": [
+   ["°C", 0.03, 0, 0.03]
+  ]
  },
  {
   "name": "STS40",
@@ -933,7 +1018,10 @@ export default [
   "board": "",
   "years": "33 years",
   "how": "yearly figure",
-  "under": "TMP117"
+  "under": "TMP117",
+  "at": [
+   ["°C", 0.2, 0.03]
+  ]
  },
  {
   "name": "STS35",
@@ -962,7 +1050,11 @@ export default [
   "board": "",
   "years": "33 years",
   "how": "yearly figure",
-  "under": "TMP117"
+  "under": "TMP117",
+  "at": [
+   ["°C", 0.1, 0.03]
+  ],
+  "basis": "maximum"
  },
  {
   "name": "TMP1075DR",
@@ -993,7 +1085,10 @@ export default [
   "board": "",
   "years": "17 years",
   "how": "oven test",
-  "under": "TMP116"
+  "under": "TMP116",
+  "at": [
+   ["°C", 0.25, 0, 0.0625]
+  ]
  },
  {
   "name": "SCD41",
@@ -1031,7 +1126,10 @@ export default [
   "board": "NZ$28-45; Qwiic NZ$45",
   "years": "18 years",
   "how": "yearly figure",
-  "under": "SCD30"
+  "under": "SCD30",
+  "at": [
+   ["ppm", 62.5, 0, 97.5]
+  ]
  },
  {
   "name": "SCD40",
@@ -1069,7 +1167,10 @@ export default [
   "board": "NZ$28-45; Qwiic NZ$45",
   "years": "18 years",
   "how": "yearly figure",
-  "under": "SCD30"
+  "under": "SCD30",
+  "at": [
+   ["ppm", 75, 0, 97.5]
+  ]
  },
  {
   "name": "SCD43",
@@ -1098,7 +1199,10 @@ export default [
   "board": "",
   "years": "18 years",
   "how": "yearly figure",
-  "under": "SCD30"
+  "under": "SCD30",
+  "at": [
+   ["ppm", 45, 0, 97.5]
+  ]
  },
  {
   "name": "PASCO2V01",
@@ -1127,7 +1231,10 @@ export default [
   "board": "",
   "years": "20 years",
   "how": "yearly figure",
-  "under": "SCD30"
+  "under": "SCD30",
+  "at": [
+   ["ppm", 45, 5]
+  ]
  },
  {
   "name": "SEN50",
@@ -1158,7 +1265,11 @@ export default [
   "board": "",
   "years": "8 years",
   "how": "yearly figure",
-  "under": "SPS30"
+  "under": "SPS30",
+  "at": [
+   ["µg/m³", 5, 1.25]
+  ],
+  "basis": "maximum"
  },
  {
   "name": "BMP581",
@@ -1188,7 +1299,10 @@ export default [
   "chip": "US$2.23",
   "board": "NZ$12-35; Qwiic NZ$21",
   "years": "20 years",
-  "how": "yearly figure"
+  "how": "yearly figure",
+  "at": [
+   ["hPa", 0.3, 0.1]
+  ]
  },
  {
   "name": "BMP580",
@@ -1220,7 +1334,10 @@ export default [
   "years": "20 years",
   "how": "yearly figure",
   "under": "BMP581",
-  "cheaper": true
+  "cheaper": true,
+  "at": [
+   ["hPa", 0.3, 0.1]
+  ]
  },
  {
   "name": "ICP-20100",
@@ -1279,7 +1396,10 @@ export default [
   "board": "",
   "years": "20 years",
   "how": "yearly figure",
-  "under": "BMP581"
+  "under": "BMP581",
+  "at": [
+   ["hPa", 0.3, 0.1]
+  ]
  },
  {
   "name": "SPL07-003",
@@ -1310,7 +1430,10 @@ export default [
   "board": "",
   "years": "20 years",
   "how": "yearly figure",
-  "under": "BMP581"
+  "under": "BMP581",
+  "at": [
+   ["hPa", 0.3, 0.1]
+  ]
  },
  {
   "name": "BMP585",
@@ -1341,7 +1464,10 @@ export default [
   "board": "",
   "years": "13 years",
   "how": "yearly figure",
-  "under": "BMP581"
+  "under": "BMP581",
+  "at": [
+   ["hPa", 0.3, 0.15]
+  ]
  },
  {
   "name": "LPS22HH",
@@ -1373,7 +1499,10 @@ export default [
   "board": "",
   "years": "6 years",
   "how": "yearly figure",
-  "under": "BMP388"
+  "under": "BMP388",
+  "at": [
+   ["hPa", 0.5, 0.33]
+  ]
  },
  {
   "name": "BMP388",
@@ -1400,7 +1529,10 @@ export default [
   "chip": "",
   "board": "",
   "years": "6 years",
-  "how": "yearly figure"
+  "how": "yearly figure",
+  "at": [
+   ["hPa", 0.5, 0.33]
+  ]
  },
  {
   "name": "SPL16-001",
@@ -2764,7 +2896,10 @@ export default [
   "board": "",
   "years": "16 years",
   "how": "yearly figure",
-  "under": "SHT31"
+  "under": "SHT31",
+  "at": [
+   ["%RH", 1.8, 0.3]
+  ]
  },
  {
   "name": "GXHTC3C",
@@ -2795,7 +2930,11 @@ export default [
   "board": "",
   "years": "10 years",
   "how": "yearly figure",
-  "under": "SHT31"
+  "under": "SHT31",
+  "at": [
+   ["%RH", 3, 0.5],
+   ["°C", 0.3, 0.02]
+  ]
  },
  {
   "name": "HTU21D",
@@ -2825,7 +2964,11 @@ export default [
   "board": "",
   "years": "10 years",
   "how": "yearly figure",
-  "under": "SHT31"
+  "under": "SHT31",
+  "at": [
+   ["%RH", 2, 0.5],
+   ["°C", 0.3, 0.04]
+  ]
  },
  {
   "name": "HTS221",
@@ -2856,7 +2999,11 @@ export default [
   "board": "",
   "years": "10 years",
   "how": "yearly figure",
-  "under": "SHT31"
+  "under": "SHT31",
+  "at": [
+   ["%RH", 3.5, 0.5],
+   ["°C", 0.5, 0.05]
+  ]
  },
  {
   "name": "BME280",
@@ -2917,7 +3064,11 @@ export default [
   "board": "",
   "years": "5 years",
   "how": "yearly figure",
-  "under": "AHT20"
+  "under": "AHT20",
+  "at": [
+   ["%RH", 3, 1],
+   ["°C", 0.5, 0.04]
+  ]
  },
  {
   "name": "AHT20",
@@ -2952,7 +3103,11 @@ export default [
   "chip": "US$0.79",
   "board": "",
   "years": "5 years",
-  "how": "yearly figure"
+  "how": "yearly figure",
+  "at": [
+   ["%RH", 2, 1],
+   ["°C", 0.3, 0.1]
+  ]
  },
  {
   "name": "AHT25",
@@ -2983,7 +3138,11 @@ export default [
   "board": "",
   "years": "5 years",
   "how": "yearly figure",
-  "under": "AHT20"
+  "under": "AHT20",
+  "at": [
+   ["%RH", 2, 1],
+   ["°C", 0.3, 0.1]
+  ]
  },
  {
   "name": "CHT20MEMS",
@@ -3014,7 +3173,11 @@ export default [
   "board": "",
   "years": "5 years",
   "how": "yearly figure",
-  "under": "AHT20"
+  "under": "AHT20",
+  "at": [
+   ["%RH", 2, 1],
+   ["°C", 0.3, 0.1]
+  ]
  },
  {
   "name": "GXHT40AD",
@@ -3045,7 +3208,11 @@ export default [
   "board": "",
   "years": "16 years",
   "how": "yearly figure",
-  "under": "SHT31"
+  "under": "SHT31",
+  "at": [
+   ["%RH", 1.8, 0.3],
+   ["°C", 0.2, 0.03]
+  ]
  },
  {
   "name": "AHT30",
@@ -3072,7 +3239,11 @@ export default [
   "board": "",
   "years": "5 years",
   "how": "yearly figure",
-  "under": "AHT20"
+  "under": "AHT20",
+  "at": [
+   ["%RH", 2, 1],
+   ["°C", 0.3, 0.1]
+  ]
  },
  {
   "name": "CHT40MEMS",
@@ -3187,7 +3358,10 @@ export default [
   "board": "",
   "years": "17 years",
   "how": "oven test",
-  "under": "TMP116"
+  "under": "TMP116",
+  "at": [
+   ["°C", 0.2, 0, 0.0073]
+  ]
  },
  {
   "name": "ADT7422",
@@ -3218,7 +3392,10 @@ export default [
   "board": "",
   "years": "17 years",
   "how": "oven test",
-  "under": "TMP116"
+  "under": "TMP116",
+  "at": [
+   ["°C", 0.1, 0, 0.0073]
+  ]
  },
  {
   "name": "MCP9808",
@@ -3276,7 +3453,10 @@ export default [
   "board": "",
   "years": "35 years",
   "how": "oven test",
-  "under": "TMP117"
+  "under": "TMP117",
+  "at": [
+   ["°C", 0.1, 0, 0.125]
+  ]
  },
  {
   "name": "P3T1755",
