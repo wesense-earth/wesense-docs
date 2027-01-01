@@ -30,8 +30,9 @@ The factory image covers the whole start of flash, so it also clears the board's
 | Board | Image |
 |---|---|
 | ESP32 DevKit / WROOM-32, T-Beam v0.7 and v1.x | `esp32` |
-| ESP32-S3 DevKit, T-Beam T3 S3 v1.2 | `esp32s3` |
+| ESP32-S3 DevKit, T-Beam T3 S3 v1.2, RAK3312 WisBlock | `esp32s3` |
 | ESP32-C3 | `esp32c3` |
+| ESP32-C5 DevKit | `esp32c5` |
 | ESP32-C6, DFRobot Beetle ESP32-C6, WeSense solar node | `esp32c6` |
 
 ## Building from source

@@ -41,6 +41,7 @@ A new board waits until the settings it needs are filled in: `country`, `subdivi
 | `node_info`, `node_info_url` | Optional public description and link |
 | `beetle_c6` | `1` for a DFRobot Beetle ESP32-C6 |
 | `tbeam_t3s3` | `1` if a T-Beam T3 S3 is not detected |
+| `rak3312` | `1` for a RAK3312 WisBlock |
 
 ## Network
 

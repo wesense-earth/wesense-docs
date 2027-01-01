@@ -220,6 +220,35 @@ GND              →    GND
 
 ---
 
+## RAK3312 WisBlock
+
+An ESP32-S3 with an SX1262 LoRa radio on a RAKwireless WisBlock base board. Choose **RAK3312 WisBlock** in the flasher, which sets `rak3312=1`.
+
+| Function | GPIO |
+|---|---|
+| I2C1 (sensor slots), SDA / SCL | 9 / 40 |
+| I2C2, SDA / SCL | 17 / 18 |
+| PMS5003 or CM1106-C, RX / TX | 44 / 43 |
+| LoRa SCK / MISO / MOSI | 5 / 3 / 6 |
+| LoRa NSS / RST / DIO1 / BUSY | 7 / 8 / 47 / 48 |
+| LoRa antenna switch power | 4 |
+| Sensor power (3V3_S) | 14 |
+| Battery sense | 1 |
+| LED (green) | 46 |
+
+The sensor supply stays on during deep sleep.
+
+## ESP32-C5
+
+The pins of the Espressif ESP32-C5-DevKitC-1.
+
+| Function | GPIO |
+|---|---|
+| I2C, SDA / SCL | 0 / 1 |
+| Second I2C (low-power controller, fixed pins), SDA / SCL | 2 / 3 |
+| PMS5003 or CM1106-C, RX / TX | 12 / 11 |
+| Boot button | 28 |
+
 ## T-Beam v1.x (Lilygo)
 
 Classic LoRaWAN board with built-in 18650 battery holder, solar charge controller, and GPS.
@@ -336,6 +365,7 @@ The firmware reports the charge of a single lithium cell as a percentage. It pic
 | DFRobot Beetle ESP32-C6 | GPIO 0 | `beetle_c6=1` and `battery=1` |
 | Other ESP32-C6, including the WeSense solar node | GPIO 0 | `battery=1` |
 | T-Beam T3 S3 v1.2 | GPIO 1 | `battery=1` |
+| RAK3312 WisBlock | GPIO 1 | `battery=1` |
 | T-Beam v1.x with AXP2101 (v1.2) | PMU | `battery=1` |
 | T-Beam v1.x with AXP192 (v1.0, v1.1) | Not supported | The serial monitor reports that the PMU failed to initialise |
 | ESP32 DevKit, ESP32-C3, ESP32-S3 generic | None | Add your own divider, then `battery=1` and `battery_pin` |
