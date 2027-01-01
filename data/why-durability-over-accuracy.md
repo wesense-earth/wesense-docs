@@ -14,7 +14,7 @@ A sensor calibrated to laboratory accuracy today will drift. The question is not
 - Any design that requires periodic calibration will fail at scale
 - An "accurate" sensor that drifts unchecked gives worse data than a stable sensor that was never calibrated
 
-The contrast is stark. The [Sensirion SHT4x datasheet](https://sensirion.com/media/documents/33FD6951/67EB9032/HT_DS_Datasheet_SHT4x_5.pdf) specifies humidity drift of less than 0.25 %RH/year and temperature drift of less than 0.03 °C/year — essentially negligible over a 5-year deployment. Compare that to budget sensors like the AHT20, which don't publish long-term drift specifications at all — a telling omission.
+The contrast is stark. The [Sensirion SHT4x datasheet](https://sensirion.com/media/documents/33FD6951/67EB9032/HT_DS_Datasheet_SHT4x_5.pdf) specifies typical humidity drift of less than 0.2 %RH/year and typical temperature drift of less than 0.03 °C/year — essentially negligible over a 5-year deployment. Compare that to budget sensors like the AHT20, which don't publish long-term drift specifications at all — a telling omission.
 
 For CO2, the [Sensirion SCD30](https://sensirion.com/media/documents/4EAF6AF8/61652C3C/Sensirion_CO2_Sensors_SCD30_Datasheet.pdf) uses dual-channel NDIR technology that provides hardware-level drift compensation, making it inherently stable without user intervention. Single-channel sensors like the MH-Z19B and CM1106-C rely entirely on ABC (Automatic Baseline Correction) algorithms that assume regular exposure to fresh outdoor air — an assumption that fails in 24/7 indoor spaces like bedrooms or offices.
 
