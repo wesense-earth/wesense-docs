@@ -98,8 +98,9 @@ This lets you move a sensor to a new location without reflashing the firmware.
 |---------|--------|---------|
 | `system/restart` | Restart the device | — (3-second delay for safety) |
 | `system/update` | Check for a firmware update now, if [updates](/getting-started/firmware-update) are turned on | Any |
+| `system/update_mode` | Choose whether the sensor checks for updates by itself each day, or only when you send `system/update`. Not available when updates are [turned off](/getting-started/firmware-update), which only USB can undo | `daily` or `manual` |
 | `system/power` | Set whether the sensor runs from a battery. Turns battery monitoring on or off, without a restart | `battery` or `mains` |
-| `system/status` | Get firmware version, power source, uptime, memory, connectivity and LoRaWAN speed | — |
+| `system/status` | Get firmware version, power source, update setting, uptime, memory, connectivity and LoRaWAN speed | — |
 | `system/syslog_enable` | Enable remote syslog | — |
 | `system/syslog_disable` | Disable remote syslog | — |
 | `system/syslog_status` | Check syslog status | — |

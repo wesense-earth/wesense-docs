@@ -16,13 +16,15 @@ Choose with the `update_mode` setting:
 
 | `update_mode` | Behaviour |
 |---|---|
-| `0` (default) | Never updates over the air |
-| `1` | Looks for a new release when you send the command |
+| `1` (default) | Looks for a new release when you send the command |
 | `2` | Also checks by itself, five minutes after starting and then daily |
+| `0` | Never updates over the air |
+
+`system/update_mode` with `daily` or `manual` switches between `2` and `1` as often as you like, and `system/status` shows which is set. `0` can only be set, and undone, over USB.
 
 The command is `system/update`, sent from [My sensors](/getting-started/managing-your-sensor#my-sensors), so it needs an [owner key](/getting-started/firmware-configuration#owning-your-boards) on the board. It only means "check now": it cannot choose what gets installed.
 
-Releases are downloaded from GitHub and must be signed with the WeSense release key. Turning updates on means trusting WeSense to publish firmware for your sensor. If you would rather not, leave them off, or use your own server.
+Releases are downloaded from GitHub and must be signed with the WeSense release key. Updating means trusting WeSense to publish firmware for your sensor. If you would rather not, set `update_mode=0`, or use your own server.
 
 The sensor needs WiFi and MQTT on. A sensor that sleeps between readings updates while it is awake, and with automatic updates on it checks once a day. LoRaWAN-only sensors update by USB: firmware is far too big to send over LoRa.
 
@@ -39,7 +41,7 @@ The sensor reports on `<sensor topic>/status/command`. New firmware runs on tria
 | Installing build … | Wait; the sensor restarts when the download finishes |
 | passed its trial | Nothing |
 | rolled back | The message says how long the new firmware ran, whether it reached MQTT, any sensor it did not find and what ended it: `crash`, `watchdog`, `brownout (power dipped)`, `restart by the firmware` (including the 10-minute limit) or `power cycle`. `system/status` repeats it until an update passes |
-| Updates are off | Set `update_mode` |
+| Updates are off | Set `update_mode` to `1` or `2` over USB |
 | battery too low | Charge it; the limit is 3.7 V. A sensor that no longer has a battery: send `mains` to [`system/power`](/getting-started/managing-your-sensor) |
 | Could not read the release list, Download failed | The message gives the connection error. Check the sensor's internet access, or your server |
 | signature is wrong | Check `update_key` matches the key you signed with |
